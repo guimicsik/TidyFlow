@@ -5,99 +5,80 @@
   var presetManager = new PresetManager(csInterface);
   var isPPro = presetManager.isPremierePro();
   var hostAppName = presetManager.getHostDisplayName();
+  var i18n = window.TidyFlowI18n || null;
+  function t(key, vars) {
+    return i18n ? i18n.t(key, vars, csInterface) : key;
+  }
 
-  if (isPPro) {
-    document.title = "TidyFlow — Preset Builder (Premiere Pro)";
+  function applyHostEditorTexts() {
+    document.title = t(isPPro ? "editor.window_title_ppro" : "editor.window_title_ae");
     var treeToolbarTitle = document.getElementById("treeToolbarTitle");
     if (treeToolbarTitle) {
-      treeToolbarTitle.textContent =
-        "Estrutura da Árvore de Pastas (Clique na cor para Label PPro • Clique nas regras para filtrar)";
+      var tbKey = isPPro ? "editor.toolbar_title_ppro" : "editor.toolbar_title_ae";
+      treeToolbarTitle.setAttribute("data-i18n", tbKey);
+      treeToolbarTitle.textContent = t(tbKey);
     }
-    var ruleSectionHostTitle = document.getElementById("ruleSectionHostTitle");
-    if (ruleSectionHostTitle) {
-      ruleSectionHostTitle.textContent = "1. Formatos";
-    }
+    if (!isPPro) return;
+
     var lblTypeMainComp = document.getElementById("lblTypeMainComp");
     if (lblTypeMainComp) {
-      lblTypeMainComp.textContent = "Sequência Principal";
+      lblTypeMainComp.setAttribute("data-i18n", "editor.type_main_comp_ppro");
+      lblTypeMainComp.textContent = t("editor.type_main_comp_ppro");
     }
     var tileTypeMainComp = document.getElementById("tileTypeMainComp");
     if (tileTypeMainComp) {
-      tileTypeMainComp.setAttribute(
-        "data-tooltip",
-        "Sequências finais de edição que não estão inseridas dentro de nenhuma outra sequência."
-      );
+      tileTypeMainComp.setAttribute("data-tooltip", t("editor.type_main_comp_ppro_tip"));
     }
     var lblTypePreComps = document.getElementById("lblTypePreComps");
     if (lblTypePreComps) {
-      lblTypePreComps.textContent = "Sequências Aninhadas";
+      lblTypePreComps.setAttribute("data-i18n", "editor.type_precomps_ppro");
+      lblTypePreComps.textContent = t("editor.type_precomps_ppro");
     }
     var tileTypePreComps = document.getElementById("tileTypePreComps");
     if (tileTypePreComps) {
-      tileTypePreComps.setAttribute(
-        "data-tooltip",
-        "Sequências secundárias ou multicâmera usadas dentro de outras sequências."
-      );
+      tileTypePreComps.setAttribute("data-tooltip", t("editor.type_precomps_ppro_tip"));
     }
     var tileTypeStillImages = document.getElementById("tileTypeStillImages");
     if (tileTypeStillImages) {
-      tileTypeStillImages.setAttribute(
-        "data-tooltip",
-        "Fotos, artes, ilustrações e logotipos estáticos (.png, .jpg, .jfif, .psd, .ai, .svg, .dng...)."
-      );
+      tileTypeStillImages.setAttribute("data-tooltip", t("editor.type_still_ppro_tip"));
     }
     var tileTypeVideos = document.getElementById("tileTypeVideos");
     if (tileTypeVideos) {
-      tileTypeVideos.setAttribute(
-        "data-tooltip",
-        "Gravações de câmera, clipes renderizados e sequências de imagem (.mp4, .mov, .prores, .mxf, .braw, .r3d...)."
-      );
+      tileTypeVideos.setAttribute("data-tooltip", t("editor.type_videos_ppro_tip"));
     }
     var tileTypeAudios = document.getElementById("tileTypeAudios");
     if (tileTypeAudios) {
-      tileTypeAudios.setAttribute(
-        "data-tooltip",
-        "Músicas, locuções e efeitos sonoros sem vídeo (.wav, .mp3, .aac, .m4a, .aif, .flac, .asnd, .ac3...)."
-      );
+      tileTypeAudios.setAttribute("data-tooltip", t("editor.type_audios_ppro_tip"));
     }
     var lblTypeSolids = document.getElementById("lblTypeSolids");
     if (lblTypeSolids) {
-      lblTypeSolids.textContent = "Itens Sintéticos";
+      lblTypeSolids.setAttribute("data-i18n", "editor.type_solids_ppro");
+      lblTypeSolids.textContent = t("editor.type_solids_ppro");
     }
     var tileTypeSolids = document.getElementById("tileTypeSolids");
     if (tileTypeSolids) {
-      tileTypeSolids.setAttribute(
-        "data-tooltip",
-        "Elementos gerados internamente no Premiere, como Color Matte, Adjustment Layer e Black Video."
-      );
+      tileTypeSolids.setAttribute("data-tooltip", t("editor.type_solids_ppro_tip"));
     }
     var lblTypeDataFiles = document.getElementById("lblTypeDataFiles");
     if (lblTypeDataFiles) {
-      lblTypeDataFiles.textContent = "Dados, MOGRT e Legendas";
+      lblTypeDataFiles.setAttribute("data-i18n", "editor.type_data_ppro");
+      lblTypeDataFiles.textContent = t("editor.type_data_ppro");
     }
     var tileTypeDataFiles = document.getElementById("tileTypeDataFiles");
     if (tileTypeDataFiles) {
-      tileTypeDataFiles.setAttribute(
-        "data-tooltip",
-        "Templates gráficos, legendas, tabelas e projetos importados (.mogrt, .srt, .vtt, .xml, .json, .prproj...)."
-      );
+      tileTypeDataFiles.setAttribute("data-tooltip", t("editor.type_data_ppro_tip"));
     }
     var lblRuleGroupByMainComp = document.getElementById("lblRuleGroupByMainComp");
     if (lblRuleGroupByMainComp) {
-      lblRuleGroupByMainComp.textContent = "Agrupar por Seq. Principal";
+      lblRuleGroupByMainComp.setAttribute("data-i18n", "editor.rule_group_main_ppro");
+      lblRuleGroupByMainComp.textContent = t("editor.rule_group_main_ppro");
     }
     var tileRuleGroupByMainComp = document.getElementById("tileRuleGroupByMainComp");
     if (tileRuleGroupByMainComp) {
-      tileRuleGroupByMainComp.setAttribute(
-        "data-tooltip",
-        "Separa as sequências aninhadas em subpastas com o nome da sequência principal onde são usadas."
-      );
-    }
-    var lblRulePsdBundles = document.getElementById("lblRulePsdBundles");
-    if (lblRulePsdBundles) {
-      lblRulePsdBundles.textContent = "Isolar PSD / AI";
+      tileRuleGroupByMainComp.setAttribute("data-tooltip", t("editor.rule_group_main_ppro_tip"));
     }
   }
+  applyHostEditorTexts();
 
   // Elementos DOM - Barra Superior
   var presetSelect = document.getElementById("presetSelect");
@@ -122,29 +103,22 @@
   var lblNumberAudioCategories = document.getElementById("lblNumberAudioCategories");
 
   var SOURCE_MODE_ORDER = ["both", "project", "disk", "off"];
-  var SOURCE_MODE_LABELS = {
-    both: "Origem: Ambos",
-    project: "Origem: Projeto",
-    disk: "Origem: Disco",
-    off: "Pasta de origem"
-  };
-  var SOURCE_MODE_MODAL_LABELS = {
-    both: "Origem: Ambos",
-    project: "Origem: Projeto",
-    disk: "Origem: Disco",
-    off: "Pasta de Origem: Off"
-  };
-  var SOURCE_MODE_PILL_LABELS = {
-    both: "Origem: Ambos",
-    project: "Origem: Projeto",
-    disk: "Origem: Disco"
-  };
-  var SOURCE_MODE_TOOLTIPS = {
-    both: "Modo Ambos: prioriza a pasta manual criada no projeto (AE/Premiere) e usa a pasta física do disco como fallback. Clique para mudar para 'Só Projeto'.",
-    project: "Modo Projeto: cria subpasta apenas para itens dentro de pastas manuais criadas no projeto (ignora pasta do disco). Clique para mudar para 'Só Disco'.",
-    disk: "Modo Disco: cria subpasta apenas com o nome da pasta física no disco (Windows/Mac). Clique para desligar.",
-    off: "Desligado: não cria subpastas de origem. Clique para ativar 'Ambos (Projeto + Disco)'."
-  };
+  function getSourceModeLabel(mode) {
+    if (mode === "project") return t("editor.source_mode_project");
+    if (mode === "disk") return t("editor.source_mode_disk");
+    if (mode === "off") return t("editor.source_mode_off");
+    return t("editor.source_mode_both");
+  }
+  function getSourceModeModalLabel(mode) {
+    if (mode === "off") return t("editor.source_mode_modal_off");
+    return getSourceModeLabel(mode);
+  }
+  function getSourceModeTooltip(mode) {
+    if (mode === "project") return t("editor.source_tip_project");
+    if (mode === "disk") return t("editor.source_tip_disk");
+    if (mode === "off") return t("editor.source_tip_off");
+    return t("editor.source_tip_both");
+  }
 
   function getNodeSourceMode(rules) {
     if (!rules) return "both";
@@ -161,11 +135,13 @@
     return SOURCE_MODE_ORDER[(idx + 1) % SOURCE_MODE_ORDER.length];
   }
 
-  var SOURCE_DROPDOWN_OPTIONS = [
-    { value: "both", label: "Ambos (Projeto + Disco)" },
-    { value: "project", label: "Só Pastas do Projeto" },
-    { value: "disk", label: "Só Pasta do Disco" }
-  ];
+  function getSourceDropdownOptions() {
+    return [
+      { value: "both", label: t("editor.source_opt_both") },
+      { value: "project", label: t("editor.source_opt_project") },
+      { value: "disk", label: t("editor.source_opt_disk") }
+    ];
+  }
 
   function ensureSplitSourceToggle(labelEl, chkEl, onSelectActiveMode) {
     if (!labelEl || !chkEl) return null;
@@ -177,7 +153,7 @@
     }
 
     labelEl.classList.add("tf-toggle--split");
-    var initialText = (faceEl.textContent || "Origem: Ambos").trim();
+    var initialText = (faceEl.textContent || t("editor.source_mode_both")).trim();
     faceEl.innerHTML = "";
 
     var mainSpan = document.createElement("span");
@@ -188,7 +164,7 @@
     arrowBtn.className = "tf-split-arrow";
     arrowBtn.setAttribute("role", "button");
     arrowBtn.setAttribute("tabindex", "0");
-    arrowBtn.title = "Escolher modo de Pasta de Origem (Ambos / Só Projeto / Só Disco)";
+    arrowBtn.title = t("editor.source_arrow_title");
     arrowBtn.innerHTML =
       '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M4 6l4 4 4-4"/>' +
@@ -213,7 +189,8 @@
 
     function renderMenu(activeSubMode, isOff) {
       menuEl.innerHTML = "";
-      for (var i = 0; i < SOURCE_DROPDOWN_OPTIONS.length; i++) {
+      var dropdownOpts = getSourceDropdownOptions();
+      for (var i = 0; i < dropdownOpts.length; i++) {
         (function (opt) {
           var isSelected = (!isOff && activeSubMode === opt.value);
           var item = document.createElement("div");
@@ -241,7 +218,7 @@
           });
 
           menuEl.appendChild(item);
-        })(SOURCE_DROPDOWN_OPTIONS[i]);
+        })(dropdownOpts[i]);
       }
     }
 
@@ -299,8 +276,8 @@
         setModalSourceFolderMode(chosenMode);
       });
       parentLbl.classList.toggle("active", norm !== "off");
-      parentLbl.setAttribute("data-tooltip", SOURCE_MODE_TOOLTIPS[norm] || "");
-      var labelText = SOURCE_MODE_MODAL_LABELS[displayMode] || "Origem: Ambos";
+      parentLbl.setAttribute("data-tooltip", getSourceModeTooltip(norm));
+      var labelText = getSourceModeModalLabel(displayMode);
       if (splitUi) {
         splitUi.setLabel(labelText);
       } else {
@@ -310,10 +287,10 @@
     }
     if (false && parentLbl) {
       parentLbl.classList.toggle("active", norm !== "off");
-      parentLbl.setAttribute("data-tooltip", SOURCE_MODE_TOOLTIPS[norm] || "");
+      parentLbl.setAttribute("data-tooltip", getSourceModeTooltip(norm));
       var faceEl = parentLbl.querySelector(".tf-toggle__face");
       if (faceEl) {
-        faceEl.textContent = SOURCE_MODE_MODAL_LABELS[norm] || "Pasta de Origem";
+        faceEl.textContent = getSourceModeModalLabel(norm);
       }
     }
   }
@@ -333,7 +310,7 @@
           modesFound[m] = true;
           modeList.push(m);
         }
-        nodeSummary.push(n.name + " (" + (SOURCE_MODE_LABELS[m] || m) + ")");
+        nodeSummary.push(n.name + " (" + getSourceModeLabel(m) + ")");
         walk(n.children);
       }
     }
@@ -360,30 +337,30 @@
         applyMasterSourceMode(chosenMode);
       });
       var displayMaster = (uniformMode === "off") ? lastMasterActive : uniformMode;
-      var textMaster = isPartial ? "Origem: Parcial" : (SOURCE_MODE_LABELS[displayMaster] || "Origem: Ambos");
+      var textMaster = isPartial ? t("editor.source_mode_partial") : getSourceModeLabel(displayMaster);
       if (masterSplit) {
         masterSplit.setLabel(textMaster);
       }
       if (isPartial) {
         lblGroupBySourceFolder.classList.add("partial");
-        lblGroupBySourceFolder.title =
-          "Parcial: " + nodeSummary.join(", ") + ". Clique no botão para desligar ou na seta ▾ para escolher o modo de todas.";
+        lblGroupBySourceFolder.title = t("editor.source_tip_partial", { summary: nodeSummary.join(", ") });
       } else {
         lblGroupBySourceFolder.classList.remove("partial");
-        lblGroupBySourceFolder.title = SOURCE_MODE_TOOLTIPS[uniformMode] || "";
+        lblGroupBySourceFolder.title = getSourceModeTooltip(uniformMode);
       }
+      var arrowEl = lblGroupBySourceFolder.querySelector(".tf-split-arrow");
+      if (arrowEl) arrowEl.title = t("editor.source_arrow_title");
     }
     if (false && lblGroupBySourceFolder) {
       var faceSpan = lblGroupBySourceFolder.querySelector(".tf-toggle__face");
       if (isPartial) {
         lblGroupBySourceFolder.classList.add("partial");
-        if (faceSpan) faceSpan.textContent = "Origem: Parcial";
-        lblGroupBySourceFolder.title =
-          "Parcial: " + nodeSummary.join(", ") + ". Clique para unificar todas em 'Origem: Ambos'.";
+        if (faceSpan) faceSpan.textContent = t("editor.source_mode_partial");
+        lblGroupBySourceFolder.title = t("editor.source_tip_partial", { summary: nodeSummary.join(", ") });
       } else {
         lblGroupBySourceFolder.classList.remove("partial");
-        if (faceSpan) faceSpan.textContent = SOURCE_MODE_LABELS[uniformMode] || "Pasta de origem";
-        lblGroupBySourceFolder.title = SOURCE_MODE_TOOLTIPS[uniformMode] || "";
+        if (faceSpan) faceSpan.textContent = getSourceModeLabel(uniformMode);
+        lblGroupBySourceFolder.title = getSourceModeTooltip(uniformMode);
       }
     }
   }
@@ -428,11 +405,11 @@
       if (chkNumberAudioCategories) chkNumberAudioCategories.disabled = true;
       if (lblSeparateAudioCategories) {
         lblSeparateAudioCategories.classList.add("is-disabled");
-        lblSeparateAudioCategories.title = "Disponível apenas no Premiere Pro (Essential Sound)";
+        lblSeparateAudioCategories.title = t("editor.esp_ppro_only_title");
       }
       if (lblNumberAudioCategories) {
         lblNumberAudioCategories.classList.add("is-disabled");
-        lblNumberAudioCategories.title = "Disponível apenas no Premiere Pro (Essential Sound)";
+        lblNumberAudioCategories.title = t("editor.esp_ppro_only_title");
       }
       return;
     }
@@ -520,7 +497,7 @@
   // Falha de escrita em disco nao pode virar "salvo com sucesso"
   function reportSaveError() {
     if (!presetManager.lastSaveError) return false;
-    setStatus("Erro ao salvar: " + presetManager.lastSaveError, "error");
+    setStatus(t("editor.status_save_error", { error: presetManager.lastSaveError }), "error");
     try {
       if (window.OrgLog) OrgLog.error("tree_editor.save", presetManager.lastSaveError);
     } catch (e) { }
@@ -690,46 +667,58 @@
     return custom;
   }
 
+  function getLabelDisplayName(lbl) {
+    if (!lbl) return "";
+    if (!i18n || i18n.getLanguage(csInterface) === "pt-BR") {
+      return lbl.ptName;
+    }
+    if (lbl.index === 0) return lbl.name;
+    var num = (typeof lbl.pproIndex === "number" && lbl.pproIndex >= 0) ? (lbl.pproIndex + 1) : lbl.index;
+    return num + ". " + lbl.name;
+  }
+
   // Renderiza o resumo de regras em pílulas visuais para cada pasta da árvore
   function buildRuleSummaryElements(node) {
     var rules = (node && node.rules) || {};
     var pills = [];
 
     var typeLabels = {
-      MainComp: isPPro ? "Seq. Principal" : "Comp Principal",
-      PreComps: isPPro ? "Nested Seqs" : "Pre-Comps",
-      StillImages: "Images",
-      Videos: "Footages",
-      ImageSequences: "Footages",
-      Audios: "Audios",
-      Solids: isPPro ? "Sintéticos/Solids" : "Solids",
-      DataFiles: isPPro ? "Data/MOGRT" : "Data/3D"
+      MainComp: { text: t(isPPro ? "editor.pill_main_comp_ppro" : "editor.pill_main_comp_ae"), tag: isPPro ? "Seq. Principal" : "Comp Principal" },
+      PreComps: { text: t(isPPro ? "editor.pill_precomps_ppro" : "editor.pill_precomps_ae"), tag: isPPro ? "Nested Seqs" : "Pre-Comps" },
+      StillImages: { text: t("editor.pill_images"), tag: "Images" },
+      Videos: { text: t("editor.pill_footages"), tag: "Footages" },
+      ImageSequences: { text: t("editor.pill_footages"), tag: "Footages" },
+      Audios: { text: t("editor.pill_audios"), tag: "Audios" },
+      Solids: { text: t(isPPro ? "editor.pill_solids_ppro" : "editor.pill_solids_ae"), tag: isPPro ? "Sintéticos/Solids" : "Solids" },
+      DataFiles: { text: t(isPPro ? "editor.pill_data_ppro" : "editor.pill_data_ae"), tag: isPPro ? "Data/MOGRT" : "Data/3D" }
     };
 
     var types = Array.isArray(rules.types) ? rules.types : [];
     var seenPillLabels = {};
     for (var i = 0; i < types.length; i++) {
-      var label = typeLabels[types[i]] || types[i];
-      if (!seenPillLabels[label]) {
-        seenPillLabels[label] = true;
-        pills.push({ text: label, cls: "" });
+      var info = typeLabels[types[i]];
+      var label = info ? info.text : types[i];
+      var designTag = info ? info.tag : types[i];
+      if (!seenPillLabels[designTag]) {
+        seenPillLabels[designTag] = true;
+        pills.push({ text: label, cls: "", designTag: designTag });
       }
     }
 
     if (rules.groupByMainComp && types.indexOf("PreComps") !== -1) {
-      pills.push({ text: "Agrupar por MainComp", cls: "pill-ext" });
+      pills.push({ text: t("editor.pill_group_main"), cls: "pill-ext", designTag: "Agrupar por MainComp" });
     }
     if (rules.handlePsdBundles) {
-      pills.push({ text: "Bundles PSD/AI", cls: "pill-ext" });
+      pills.push({ text: t("editor.pill_psd_bundles"), cls: "pill-ext", designTag: "Bundles PSD/AI" });
     }
     if (rules.groupSubfoldersByExt) {
-      pills.push({ text: "Subpastas: EXT", cls: "pill-ext" });
+      pills.push({ text: t("editor.pill_subfolders_ext"), cls: "pill-ext", designTag: "Subpastas: EXT" });
     }
     var nodeSrcMode = "off";
-    if (nodeSrcMode !== "off" && SOURCE_MODE_PILL_LABELS[nodeSrcMode]) {
-      pills.push({ text: SOURCE_MODE_PILL_LABELS[nodeSrcMode], cls: "pill-ext" });
+    if (nodeSrcMode !== "off") {
+      pills.push({ text: getSourceModeLabel(nodeSrcMode), cls: "pill-ext", designTag: "Origem: Ambos" });
     } else if (false && rules.groupBySourceFolder) {
-      pills.push({ text: "Pasta Origem", cls: "pill-ext" });
+      pills.push({ text: t("editor.pill_source_folder"), cls: "pill-ext", designTag: "Pasta Origem" });
     }
 
     var customExts = extractCustomExtsFromRules(rules);
@@ -738,16 +727,16 @@
       if (customExts.length > 4) {
         preview += " +" + (customExts.length - 4);
       }
-      pills.push({ text: preview, cls: "pill-ext" });
+      pills.push({ text: preview, cls: "pill-ext", designTag: preview });
     }
 
     if (rules.catchOthers) {
-      pills.push({ text: "Fallback: OTHERS", cls: "pill-fallback" });
+      pills.push({ text: t("editor.pill_fallback_others"), cls: "pill-fallback", designTag: "Fallback: OTHERS" });
     }
 
     if (rules.nameFilter && String(rules.nameFilter).trim() !== "") {
-      var prefix = rules.nameFilterMode === "regex" ? "Regex: " : "Nome: ";
-      pills.push({ text: prefix + rules.nameFilter, cls: "pill-name" });
+      var prefix = rules.nameFilterMode === "regex" ? t("editor.pill_regex_prefix") : t("editor.pill_name_prefix");
+      pills.push({ text: prefix + " " + rules.nameFilter, cls: "pill-name", designTag: "Nome: " + rules.nameFilter });
     }
 
     return pills;
@@ -784,7 +773,7 @@
           dragHandle.className = "drag-handle";
           dragHandle.setAttribute("data-tf-design", "folder-drag-handle");
           dragHandle.textContent = "⋮⋮";
-          dragHandle.title = "Clique e arraste para reordenar ou mover esta pasta";
+          dragHandle.title = t("editor.drag_title");
           dragHandle.setAttribute("draggable", "true");
 
           dragHandle.addEventListener("dragstart", function (ev) {
@@ -863,7 +852,7 @@
             }
 
             if (isDescendantOf(node, draggedInfo.node)) {
-              setStatus("Não é possível mover uma pasta para dentro de suas próprias subpastas.", "warning");
+              setStatus(t("editor.err_move_descendant"), "warning");
               clearAllDragOverIndicators();
               return;
             }
@@ -890,7 +879,7 @@
               }
               node.children.push(draggedInfo.node);
               collapsedNodeIds[node.id] = false; // expandir para ver o item solto
-              setStatus("Pasta '" + draggedInfo.node.name + "' movida para dentro de '" + node.name + "'.", "success");
+              setStatus(t("editor.status_moved_inside", { src: draggedInfo.node.name, dest: node.name }), "success");
             } else {
               // Localizar o novo índice do nó destino (caso a remoção tenha afetado a mesma lista de irmãos)
               var targetIdx = siblings.indexOf(node);
@@ -898,10 +887,10 @@
 
               if (dropMode === "before") {
                 siblings.splice(targetIdx, 0, draggedInfo.node);
-                setStatus("Pasta '" + draggedInfo.node.name + "' reposicionada antes de '" + node.name + "'.", "success");
+                setStatus(t("editor.status_moved_before", { src: draggedInfo.node.name, dest: node.name }), "success");
               } else {
                 siblings.splice(targetIdx + 1, 0, draggedInfo.node);
-                setStatus("Pasta '" + draggedInfo.node.name + "' reposicionada depois de '" + node.name + "'.", "success");
+                setStatus(t("editor.status_moved_after", { src: draggedInfo.node.name, dest: node.name }), "success");
               }
             }
 
@@ -918,7 +907,7 @@
           collapseBtn.setAttribute("data-tf-design", "folder-collapse");
           collapseBtn.className = "collapse-btn" + (hasChildren ? "" : " empty");
           collapseBtn.textContent = isCollapsed ? "▸" : "▾";
-          collapseBtn.title = isCollapsed ? "Expandir subpastas" : "Recolher subpastas";
+          collapseBtn.title = t(isCollapsed ? "editor.expand_subfolders" : "editor.collapse_subfolders");
           collapseBtn.addEventListener("click", function () {
             collapsedNodeIds[node.id] = !collapsedNodeIds[node.id];
             renderTree();
@@ -932,7 +921,7 @@
           swatchBtn.setAttribute("data-tf-design", "folder-label-swatch");
           swatchBtn.className = "label-swatch-btn";
           swatchBtn.style.backgroundColor = labelInfo.color;
-          swatchBtn.title = "Cor no " + hostAppName + ": " + labelInfo.ptName;
+          swatchBtn.title = t("editor.color_title", { host: hostAppName, color: getLabelDisplayName(labelInfo) });
           swatchBtn.addEventListener("click", function (ev) {
             ev.stopPropagation();
             openColorLabelPopover(node.id, swatchBtn);
@@ -951,10 +940,10 @@
             var mySeq = nodeSeqMap[node.id] || (idx + 1);
             var numStr = mySeq < 10 ? "0" + mySeq : String(mySeq);
             prefixBadge.textContent = usePrefix ? (numStr + "_") : "OFF";
-            prefixBadge.title = "Numeração: ATIVADA para esta pasta (" + (usePrefix ? numStr + "_" : "01_") + "). Clique para desativar a numeração desta pasta.";
+            prefixBadge.title = t("editor.prefix_on_title", { prefix: usePrefix ? numStr + "_" : "01_" });
           } else {
             prefixBadge.textContent = "OFF";
-            prefixBadge.title = "Numeração: DESATIVADA para esta pasta (nome puro, sem prefixo). Clique para ativar a numeração.";
+            prefixBadge.title = t("editor.prefix_off_title");
           }
 
           prefixBadge.addEventListener("click", function (ev) {
@@ -971,7 +960,7 @@
           nameInput.setAttribute("data-tf-design", "folder-name-input");
           nameInput.className = "folder-name-input";
           nameInput.value = node.name || "";
-          nameInput.placeholder = "Nome da pasta";
+          nameInput.placeholder = t("editor.folder_name_placeholder");
           nameInput.addEventListener("input", function () {
             node.name = nameInput.value;
             setDirty(true);
@@ -983,23 +972,21 @@
           rulesBtn.type = "button";
           rulesBtn.setAttribute("data-tf-design", "folder-rules-summary");
           rulesBtn.className = "rules-summary-btn";
-          rulesBtn.title = "Clique para configurar tipos de arquivo, extensões e filtros desta pasta";
+          rulesBtn.title = t("editor.rules_btn_title");
 
           var pills = buildRuleSummaryElements(node);
           if (pills.length === 0) {
             var emptyHint = document.createElement("span");
             emptyHint.className = "rule-empty-hint";
             emptyHint.setAttribute("data-tf-design", "folder-rules-empty");
-            emptyHint.textContent = hasChildren
-              ? "Pasta contêiner (clique p/ adicionar regras)"
-              : "Sem regras (clique p/ configurar filtros)";
+            emptyHint.textContent = t(hasChildren ? "editor.rules_empty_container" : "editor.rules_empty_leaf");
             rulesBtn.appendChild(emptyHint);
           } else {
             for (var p = 0; p < pills.length; p++) {
               var pillEl = document.createElement("span");
               pillEl.className = "rule-pill " + (pills[p].cls || "");
               pillEl.textContent = pills[p].text;
-              pillEl.setAttribute("data-tf-design", "tag-" + encodeURIComponent(pills[p].text));
+              pillEl.setAttribute("data-tf-design", "tag-" + encodeURIComponent(pills[p].designTag || pills[p].text));
               rulesBtn.appendChild(pillEl);
             }
           }
@@ -1018,7 +1005,7 @@
           btnUp.className = "tf-btn tf-btn--ghost tf-btn--mini row-btn";
           btnUp.setAttribute("data-tf-design", "folder-up");
           btnUp.textContent = "↑";
-          btnUp.title = "Mover pasta para cima";
+          btnUp.title = t("editor.move_up_title");
           btnUp.disabled = (idx === 0);
           btnUp.addEventListener("click", function () {
             if (idx > 0) {
@@ -1036,7 +1023,7 @@
           btnDown.className = "tf-btn tf-btn--ghost tf-btn--mini row-btn";
           btnDown.setAttribute("data-tf-design", "folder-down");
           btnDown.textContent = "↓";
-          btnDown.title = "Mover pasta para baixo";
+          btnDown.title = t("editor.move_down_title");
           btnDown.disabled = (idx === siblings.length - 1);
           btnDown.addEventListener("click", function () {
             if (idx < siblings.length - 1) {
@@ -1054,17 +1041,17 @@
           btnAddChild.className = "tf-btn tf-btn--ghost tf-btn--mini row-btn add-child";
           btnAddChild.setAttribute("data-tf-design", "folder-add");
           btnAddChild.textContent = "+";
-          btnAddChild.title = "Adicionar subpasta filha dentro de '" + node.name + "'";
+          btnAddChild.title = t("editor.add_child_title", { name: node.name });
           btnAddChild.addEventListener("click", function () {
             if (!Array.isArray(node.children)) {
               node.children = [];
             }
-            var newChild = presetManager.createEmptyNode("Subpasta", node.label || 0);
+            var newChild = presetManager.createEmptyNode(t("editor.default_subfolder_name"), node.label || 0);
             node.children.push(newChild);
             collapsedNodeIds[node.id] = false;
             setDirty(true);
             renderTree();
-            setStatus("Subpasta adicionada dentro de '" + node.name + "'.", "success");
+            setStatus(t("editor.status_child_added", { name: node.name }), "success");
           });
           actionsDiv.appendChild(btnAddChild);
 
@@ -1073,17 +1060,17 @@
           btnRemove.className = "tf-btn tf-btn--ghost tf-btn--mini row-btn remove-node";
           btnRemove.setAttribute("data-tf-design", "folder-remove");
           btnRemove.textContent = "−";
-          btnRemove.title = "Remover pasta '" + node.name + "'";
+          btnRemove.title = t("editor.remove_folder_title", { name: node.name });
           btnRemove.addEventListener("click", function () {
             var childCount = (node.children && node.children.length) ? node.children.length : 0;
             var msg = childCount > 0
-              ? "Deseja remover a pasta '" + node.name + "' e suas " + childCount + " subpasta(s)?"
-              : "Deseja remover a pasta '" + node.name + "' da estrutura?";
-            openConfirmModal("Remover Pasta", msg, function () {
+              ? t("editor.confirm_remove_with_children", { name: node.name, count: childCount })
+              : t("editor.confirm_remove_single", { name: node.name });
+            openConfirmModal(t("editor.confirm_remove_title"), msg, function () {
               siblings.splice(idx, 1);
               setDirty(true);
               renderTree();
-              setStatus("Pasta '" + node.name + "' removida.", "warning");
+              setStatus(t("editor.status_folder_removed", { name: node.name }), "warning");
             });
           });
           actionsDiv.appendChild(btnRemove);
@@ -1127,7 +1114,7 @@
           draggedNodeId = null;
           setDirty(true);
           renderTree();
-          setStatus("Pasta movida para o nível raiz.", "success");
+          setStatus(t("editor.status_moved_root"), "success");
         }
       }
     };
@@ -1151,7 +1138,7 @@
         dot.style.backgroundColor = lbl.color;
 
         var txt = document.createElement("span");
-        txt.textContent = lbl.ptName;
+        txt.textContent = getLabelDisplayName(lbl);
 
         item.appendChild(dot);
         item.appendChild(txt);
@@ -1281,7 +1268,7 @@
     updateClearExtsButtonVisibility();
 
     if (inpNewExtension) {
-      inpNewExtension.placeholder = modalCustomExts.length === 0 ? "Avulsa: exr, webp..." : "";
+      inpNewExtension.placeholder = modalCustomExts.length === 0 ? t("editor.ext_placeholder") : "";
     }
 
     for (var i = 0; i < modalCustomExts.length; i++) {
@@ -1295,7 +1282,7 @@
         var btnRem = document.createElement("button");
         btnRem.type = "button";
         btnRem.textContent = "×";
-        btnRem.title = "Remover formato '." + ext + "'";
+        btnRem.title = t("editor.remove_ext_title", { ext: ext });
         btnRem.addEventListener("click", function (ev) {
           ev.stopPropagation();
           modalCustomExts.splice(idx, 1);
@@ -1343,7 +1330,7 @@
     if (modalWorkingNameTags.length === 0) {
       var emptyMsg = document.createElement("span");
       emptyMsg.className = "rule-empty-hint";
-      emptyMsg.textContent = "Nenhuma palavra filtrada.";
+      emptyMsg.textContent = t("editor.name_filter_empty");
       nameTagsContainer.appendChild(emptyMsg);
       return;
     }
@@ -1359,7 +1346,7 @@
         var btnRem = document.createElement("button");
         btnRem.type = "button";
         btnRem.textContent = "×";
-        btnRem.title = "Remover palavra '" + word + "'";
+        btnRem.title = t("editor.remove_name_tag_title", { word: word });
         btnRem.addEventListener("click", function () {
           modalWorkingNameTags.splice(idx, 1);
           renderModalNameTags();
@@ -1402,7 +1389,7 @@
     var lblInfo = presetManager.getLabelInfo(node.label);
 
     rulesModalSwatch.style.backgroundColor = lblInfo.color;
-    rulesModalTitleText.textContent = "Regras e Filtros — Pasta: " + node.name;
+    rulesModalTitleText.textContent = t("editor.rules_modal_title", { name: node.name });
 
     var activeTypes = Array.isArray(rules.types) ? rules.types : [];
     for (var i = 0; i < ruleTypeCheckboxes.length; i++) {
@@ -1564,12 +1551,12 @@
     syncGroupBySourceToggleState();
     setDirty(true);
     renderTree();
-    setStatus("Regras aplicadas à pasta '" + found.node.name + "'.", "success");
+    setStatus(t("editor.status_rules_applied", { name: found.node.name }), "success");
   });
 
   // Modal de Confirmação
   function openConfirmModal(title, message, onConfirm) {
-    confirmModalTitle.textContent = title || "Confirmar Ação";
+    confirmModalTitle.textContent = title || t("editor.confirm_title");
     confirmModalMessage.textContent = message || "";
     pendingConfirmCallback = onConfirm;
     confirmModalBackdrop.classList.add("open");
@@ -1594,9 +1581,9 @@
 
   function openSaveAsModal(defaultSuggestedName) {
     saveAsModalMode = "saveAs";
-    if (lblSaveAsTitle) lblSaveAsTitle.textContent = "Salvar Como Novo Preset";
-    if (lblSaveAsInstruction) lblSaveAsInstruction.textContent = "Digite o nome do novo perfil (ex: Motion Design, VFX Pipeline):";
-    if (btnConfirmSaveAs) btnConfirmSaveAs.innerHTML = "<span>Salvar</span>";
+    if (lblSaveAsTitle) lblSaveAsTitle.textContent = t("editor.save_as_title");
+    if (lblSaveAsInstruction) lblSaveAsInstruction.textContent = t("editor.save_as_instruction");
+    if (btnConfirmSaveAs) btnConfirmSaveAs.innerHTML = "<span>" + t("editor.btn_save") + "</span>";
     inpSaveAsName.value = defaultSuggestedName || "";
     saveAsModalBackdrop.classList.add("open");
     setTimeout(function () {
@@ -1610,9 +1597,9 @@
       return;
     }
     saveAsModalMode = "rename";
-    if (lblSaveAsTitle) lblSaveAsTitle.textContent = "Renomear Preset";
-    if (lblSaveAsInstruction) lblSaveAsInstruction.textContent = "Digite o novo nome para o preset '" + currentPreset.presetName + "':";
-    if (btnConfirmSaveAs) btnConfirmSaveAs.innerHTML = "<span>Renomear</span>";
+    if (lblSaveAsTitle) lblSaveAsTitle.textContent = t("editor.rename_title");
+    if (lblSaveAsInstruction) lblSaveAsInstruction.textContent = t("editor.rename_instruction", { name: currentPreset.presetName });
+    if (btnConfirmSaveAs) btnConfirmSaveAs.innerHTML = "<span>" + t("editor.btn_rename") + "</span>";
     inpSaveAsName.value = currentPreset.presetName;
     saveAsModalBackdrop.classList.add("open");
     setTimeout(function () {
@@ -1633,11 +1620,11 @@
   function executeSaveAs() {
     var newName = inpSaveAsName.value.trim();
     if (!newName) {
-      setStatus("Digite um nome válido para o preset.", "warning");
+      setStatus(t("editor.status_invalid_preset_name"), "warning");
       return;
     }
     if (newName.toLowerCase() === PresetManager.DEFAULT_PRESET_NAME.toLowerCase() || newName.toLowerCase() === "[default]") {
-      setStatus("Escolha um nome diferente do preset padrão de fábrica.", "warning");
+      setStatus(t("editor.status_reserved_default_name"), "warning");
       return;
     }
 
@@ -1654,8 +1641,8 @@
       var renameWillOverwrite = (newName.toLowerCase() !== oldName.toLowerCase()) && presetManager.presetExists(newName);
       if (renameWillOverwrite) {
         openConfirmModal(
-          "Sobrescrever preset",
-          "Já existe um preset chamado '" + newName + "'. Deseja substituí-lo ao renomear '" + oldName + "'?",
+          t("editor.confirm_overwrite_title"),
+          t("editor.confirm_overwrite_rename", { newName: newName, oldName: oldName }),
           function () {
             doRenamePreset(oldName, newName);
           }
@@ -1673,8 +1660,8 @@
     }
     if (willOverwrite) {
       openConfirmModal(
-        "Sobrescrever preset",
-        "Já existe um preset chamado '" + newName + "'. Deseja substituí-lo pelo conteúdo atual do editor?",
+        t("editor.confirm_overwrite_title"),
+        t("editor.confirm_overwrite_save_as", { newName: newName }),
         function () {
           doSaveAs(newName);
         }
@@ -1701,7 +1688,7 @@
     presetManager.setActivePresetName(currentPreset.presetName);
     closeSaveAsModal();
     loadSelectedPresetIntoEditor(currentPreset.presetName);
-    setStatus("Preset renomeado para '" + currentPreset.presetName + "'.", "success");
+    setStatus(t("editor.status_renamed", { name: currentPreset.presetName }), "success");
     reportSaveWarning();
     try {
       if (window.parent && window.parent !== window && typeof window.parent.onPresetBuilderUpdated === "function") {
@@ -1717,7 +1704,7 @@
     if (reportSaveError()) return;
     closeSaveAsModal();
     loadSelectedPresetIntoEditor(currentPreset.presetName);
-    setStatus("Novo preset '" + currentPreset.presetName + "' salvo com sucesso!", "success");
+    setStatus(t("editor.status_saved_as", { name: currentPreset.presetName }), "success");
     reportSaveWarning();
     try {
       if (window.parent && window.parent !== window && typeof window.parent.onPresetBuilderUpdated === "function") {
@@ -1745,7 +1732,7 @@
     var applySwitch = function () {
       presetManager.setActivePresetName(targetName);
       loadSelectedPresetIntoEditor(targetName);
-      setStatus("Preset '" + targetName + "' carregado.", "");
+      setStatus(t("editor.status_loaded", { name: targetName }), "");
     };
 
     if (isDirty) {
@@ -1753,9 +1740,8 @@
       // preset real e a troca só acontece se o usuário confirmar.
       if (currentPreset) presetSelect.value = currentPreset.presetName;
       openConfirmModal(
-        "Alterações não salvas",
-        "O preset '" + (currentPreset ? currentPreset.presetName : "") +
-        "' tem alterações não salvas. Trocar de preset descarta essas alterações. Continuar?",
+        t("editor.confirm_unsaved_title"),
+        t("editor.confirm_unsaved_switch", { name: currentPreset ? currentPreset.presetName : "" }),
         applySwitch
       );
       return;
@@ -1772,7 +1758,7 @@
     // (árvore, regras, labels). Gravar neste ponto empurraria essas alterações para
     // o disco sem aviso. Marcamos como não salvo e deixamos o Salvar explícito.
     setDirty(true);
-    setStatus("Numeração atualizada. Use Salvar para gravar no preset.", "");
+    setStatus(t("editor.status_numbering_updated"), "");
   });
 
   function applyMasterSourceMode(targetMode) {
@@ -1799,12 +1785,12 @@
       currentPreset = presetManager.savePreset(currentPreset);
       if (!reportSaveError()) {
         setDirty(false);
-        setStatus("Pasta de origem (" + (SOURCE_MODE_LABELS[targetMode] || targetMode) + ") aplicada e salva no preset!", "success");
+        setStatus(t("editor.status_source_saved", { mode: getSourceModeLabel(targetMode) }), "success");
         return;
       }
     }
     setDirty(true);
-    setStatus("Pasta de origem atualizada (" + (SOURCE_MODE_LABELS[targetMode] || targetMode) + "). Use Salvar para gravar no preset.", "");
+    setStatus(t("editor.status_source_updated", { mode: getSourceModeLabel(targetMode) }), "");
   }
 
   if (chkGroupBySourceFolder) {
@@ -1832,7 +1818,7 @@
       syncGroupBySourceToggleState();
       renderTree();
       setDirty(true);
-      setStatus("Pasta de origem atualizada. Use Salvar para gravar no preset.", "");
+      setStatus(t("editor.status_source_updated", { mode: getSourceModeLabel(nextMasterMode) }), "");
     });
   }
 
@@ -1843,7 +1829,7 @@
       currentPreset.settings.separateAudioCategories = chkSeparateAudioCategories.checked;
       syncAudioSubToggleState();
       setDirty(true);
-      setStatus("Categorização de áudio atualizada. Use Salvar para gravar no preset.", "");
+      setStatus(t("editor.status_audio_cat_updated"), "");
     });
   }
 
@@ -1853,17 +1839,17 @@
       if (!currentPreset.settings) currentPreset.settings = {};
       currentPreset.settings.numberAudioCategories = chkNumberAudioCategories.checked;
       setDirty(true);
-      setStatus("Numeração das subpastas ESP atualizada. Use Salvar para gravar no preset.", "");
+      setStatus(t("editor.status_audio_num_updated"), "");
     });
   }
 
   btnAddTopFolder.addEventListener("click", function () {
     if (!currentPreset) return;
-    var newNode = presetManager.createEmptyNode("Nova Pasta", 8);
+    var newNode = presetManager.createEmptyNode(t("editor.default_new_folder_name"), 8);
     currentPreset.tree.push(newNode);
     setDirty(true);
     renderTree();
-    setStatus("Nova pasta raiz adicionada.", "success");
+    setStatus(t("editor.status_root_added"), "success");
   });
 
   // Salvar Preset Atual
@@ -1883,7 +1869,7 @@
     }
     setDirty(false);
     refreshPresetSelectDropdown(currentPreset.presetName);
-    setStatus("Preset '" + currentPreset.presetName + "' salvo em disco!", "success");
+    setStatus(t("editor.status_saved", { name: currentPreset.presetName }), "success");
     reportSaveWarning();
     try {
       if (window.parent && window.parent !== window && typeof window.parent.onPresetBuilderUpdated === "function") {
@@ -1904,13 +1890,13 @@
 
   btnResetDefault.addEventListener("click", function () {
     openConfirmModal(
-      "Restaurar Padrão de Fábrica",
-      "Deseja restaurar e carregar o preset '[Default]' original de fábrica?",
+      t("editor.confirm_reset_title"),
+      t("editor.confirm_reset_msg"),
       function () {
         var resetted = presetManager.resetDefaultPreset();
         presetManager.setActivePresetName(resetted.presetName);
         loadSelectedPresetIntoEditor(resetted.presetName);
-        setStatus("Preset padrão de fábrica restaurado.", "success");
+        setStatus(t("editor.status_reset_done"), "success");
       }
     );
   });
@@ -1927,20 +1913,20 @@
     }
     var nameToDel = currentPreset.presetName;
     openConfirmModal(
-      "Excluir Preset",
-      "Tem certeza que deseja excluir permanentemente o preset '" + nameToDel + "'?",
+      t("editor.confirm_delete_title"),
+      t("editor.confirm_delete_msg", { name: nameToDel }),
       function () {
         try {
           presetManager.deletePreset(nameToDel);
           loadSelectedPresetIntoEditor(PresetManager.DEFAULT_PRESET_NAME);
-          setStatus("Preset '" + nameToDel + "' excluído.", "warning");
+          setStatus(t("editor.status_deleted", { name: nameToDel }), "warning");
           try {
             if (window.parent && window.parent !== window && typeof window.parent.onPresetBuilderUpdated === "function") {
               window.parent.onPresetBuilderUpdated(PresetManager.DEFAULT_PRESET_NAME);
             }
           } catch (eSync3) { }
         } catch (err) {
-          setStatus("Erro ao excluir: " + err.message, "error");
+          setStatus(t("editor.status_delete_error", { error: err.message }), "error");
         }
       }
     );
@@ -1953,18 +1939,18 @@
 
     if (window.cep && window.cep.fs && typeof window.cep.fs.showSaveDialogEx === "function") {
       var res = window.cep.fs.showSaveDialogEx(
-        "Exportar Preset JSON",
+        t("editor.dialog_export_title"),
         presetManager.getPresetsFolderPath() || "",
         ["json"],
         safeFile,
-        "Arquivo JSON (*.json)"
+        t("editor.dialog_json_filter")
       );
       if (res && res.data) {
         try {
           presetManager.exportPresetToFile(currentPreset, res.data);
-          setStatus("Preset exportado para: " + res.data, "success");
+          setStatus(t("editor.status_exported_to", { path: res.data }), "success");
         } catch (e) {
-          setStatus("Falha ao exportar: " + e.message, "error");
+          setStatus(t("editor.status_export_error", { error: e.message }), "error");
         }
       }
       return;
@@ -1980,7 +1966,7 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    setStatus("Preset exportado com sucesso.", "success");
+    setStatus(t("editor.status_exported"), "success");
   });
 
   // Importa um preset de um JSON, pedindo confirmação antes de sobrescrever um
@@ -1990,19 +1976,19 @@
       try {
         var imported = presetManager.importPresetFromJsonString(raw, { overwrite: overwrite === true });
         loadSelectedPresetIntoEditor(imported.presetName);
-        setStatus("Preset '" + imported.presetName + "' importado com sucesso!", "success");
+        setStatus(t("editor.status_imported", { name: imported.presetName }), "success");
       } catch (e) {
         if (e && e.code === "PRESET_EXISTS") {
           openConfirmModal(
-            "Sobrescrever preset",
-            "Já existe um preset chamado '" + e.presetName + "'. Deseja sobrescrevê-lo com o arquivo importado?",
+            t("editor.confirm_overwrite_title"),
+            t("editor.confirm_overwrite_import", { name: e.presetName }),
             function () {
               attempt(true);
             }
           );
           return;
         }
-        setStatus("Erro ao importar JSON: " + e.message, "error");
+        setStatus(t("editor.status_import_error", { error: e.message }), "error");
       }
     };
     attempt(false);
@@ -2013,17 +1999,17 @@
       var res = window.cep.fs.showOpenDialogEx(
         false,
         false,
-        "Importar Preset JSON",
+        t("editor.dialog_import_title"),
         presetManager.getPresetsFolderPath() || "",
         ["json"],
-        "Arquivo JSON (*.json)"
+        t("editor.dialog_json_filter")
       );
       if (res && res.data && res.data.length > 0) {
         var filePath = res.data[0];
         try {
           importPresetJson(presetManager.fs.readFileSync(filePath, "utf8"));
         } catch (e) {
-          setStatus("Erro ao importar JSON: " + e.message, "error");
+          setStatus(t("editor.status_import_error", { error: e.message }), "error");
         }
       }
       return;
@@ -2046,10 +2032,10 @@
   btnOpenPresetsFolder.addEventListener("click", function () {
     var ok = presetManager.openPresetsFolder();
     if (ok) {
-      setStatus("Pasta de presets aberta no sistema.", "success");
+      setStatus(t("editor.status_folder_opened"), "success");
     } else {
       var pathStr = presetManager.getPresetsFolderPath();
-      setStatus(pathStr ? ("Pasta: " + pathStr) : "Não foi possível abrir a pasta de presets.", "warning");
+      setStatus(pathStr ? t("editor.status_folder_path", { path: pathStr }) : t("editor.status_folder_open_error"), "warning");
     }
   });
 
@@ -2138,6 +2124,23 @@
   // Inicialização
   var initialPresetName = presetManager.getActivePresetName();
   loadSelectedPresetIntoEditor(initialPresetName);
+  if (i18n) {
+    i18n.applyToDOM(document, csInterface);
+    i18n.onLanguageChanged(csInterface, function () {
+      applyHostEditorTexts();
+      syncGroupBySourceToggleState();
+      syncAudioSubToggleState();
+      renderTree();
+      if (editingRulesNodeId) {
+        var foundRuleNode = findNodeAndParentById(currentPreset && currentPreset.tree, editingRulesNodeId);
+        if (foundRuleNode) {
+          rulesModalTitleText.textContent = t("editor.rules_modal_title", { name: foundRuleNode.node.name });
+        }
+        renderModalCustomExts();
+        renderModalNameTags();
+      }
+    });
+  }
 
   // Espelha a troca de preset feita no Painel Principal
   try {
@@ -2207,10 +2210,7 @@
         }
         if (isDirty) {
           // Não descartar o trabalho em andamento só porque outro painel trocou o preset
-          setStatus(
-            "Outro painel alterou o preset ativo. Salve ou descarte suas alterações para sincronizar.",
-            "warning"
-          );
+          setStatus(t("editor.status_other_panel_changed"), "warning");
           return;
         }
         presetManager.setActivePresetNameSilent(incoming);

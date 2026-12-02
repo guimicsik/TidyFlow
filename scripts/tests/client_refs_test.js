@@ -67,6 +67,9 @@ test("todos os scripts de client/*.js são sintaticamente válidos", function ()
     "client/OrgLog.js",
     "client/PresetManager.js",
     "client/CollectEngine.js",
+    "client/i18n_strings.js",
+    "client/i18n.js",
+    "client/fit_text.js",
     "client/main.js",
     "client/tree_editor.js",
     "client/collect.js"
@@ -175,7 +178,7 @@ test("P8: handlers de sincronização respeitam edições não salvas (isDirty)"
   // Troca de preset no <select> não pode descartar edições sem confirmar
   assert.includes(
     js,
-    "openConfirmModal(\n        \"Alterações não salvas\"",
+    "openConfirmModal(\n        t(\"editor.confirm_unsaved_title\")",
     "troca de preset com isDirty deve pedir confirmação"
   );
 

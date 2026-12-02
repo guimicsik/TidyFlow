@@ -163,7 +163,7 @@
 
     function buildMissingEngineJson(hostLabel) {
         var detail = $.global._organizerLastLoadError ? (" [" + String($.global._organizerLastLoadError).replace(/\\/g, "/").replace(/"/g, "'") + "]") : "";
-        return '{"success": false, "error": "Motor do ' + hostLabel + ' indisponivel.' + detail + '"}';
+        return '{"success": false, "errorCode": "HOST_ENGINE_UNAVAILABLE", "errorVars": {"host": "' + hostLabel + '"}, "error": "Motor do ' + hostLabel + ' indisponivel.' + detail + '"}';
     }
 
     $.global.organizeAEProject = function (mainCompId, configJsonString) {
@@ -178,7 +178,7 @@
         if (typeof $.global.aeft_organizeAEProject === "function") {
             return $.global.aeft_organizeAEProject(mainCompId, configJsonString);
         }
-        return '{"success": false, "error": "Motor legado do After Effects indisponivel."}';
+        return '{"success": false, "errorCode": "HOST_ENGINE_UNAVAILABLE", "errorVars": {"host": "After Effects"}, "error": "Motor legado do After Effects indisponivel."}';
     };
 
     $.global.getProjectComps = function () {
@@ -247,7 +247,7 @@
                 $.global.organizerLoadEngine();
             }
             if (typeof $.global.ppro_collectScan !== "function") {
-                return '{"success": false, "error": "Módulo de Collect (ppro_collect.jsx) indisponível."}';
+                return '{"success": false, "errorCode": "HOST_MODULE_UNAVAILABLE", "errorVars": {"module": "ppro_collect.jsx"}, "error": "Módulo de Collect (ppro_collect.jsx) indisponível."}';
             }
             return $.global.ppro_collectScan(optionsJson);
         }
@@ -255,7 +255,7 @@
             $.global.organizerLoadEngine();
         }
         if (typeof $.global.aeft_collectScan !== "function") {
-            return '{"success": false, "error": "Módulo de Collect (aeft_collect.jsx) indisponível."}';
+            return '{"success": false, "errorCode": "HOST_MODULE_UNAVAILABLE", "errorVars": {"module": "aeft_collect.jsx"}, "error": "Módulo de Collect (aeft_collect.jsx) indisponível."}';
         }
         return $.global.aeft_collectScan(optionsJson);
     };

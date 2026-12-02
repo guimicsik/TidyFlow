@@ -92,7 +92,8 @@
       "border-color": "#000000"
     },
     "rest": {
-      "border-width": "2px"
+      "border-width": "2px",
+      "border-color": "#000000"
     }
   },
   "[data-tf-design=\"tag-Pasta%20Origem\"]": {
@@ -208,7 +209,7 @@
   },
   "[data-tf-design=\"folder-rules-summary\"]": {
     "rest": {
-      "font-size": "14px",
+      "font-size": "10px",
       "border-radius": "4px",
       "padding": "4px",
       "background-color": "#0D0D0E"
@@ -221,11 +222,23 @@
     },
     "hover": {
       "color": "#FFFFFF",
-      "background-color": "#2152E5"
+      "background-color": "#225CFF"
     },
     "active": {
       "color": "#FFFFFF",
       "background-color": "#2152E5"
+    }
+  },
+  "#btnRenamePreset": {
+    "rest": {
+      "background-color": "#262626",
+      "color": "#E4E4E7"
+    },
+    "hover": {
+      "background-color": "#225CFF"
+    },
+    "active": {
+      "background-color": "#225CFF"
     }
   },
   "#btnSaveAsPreset": {
@@ -313,7 +326,8 @@
       "font-weight": "900",
       "font-size": "15px",
       "width": "173px",
-      "background-color": "#DC2626"
+      "background-color": "#DC2626",
+      "transform": "translate(-1px, 0px)"
     },
     "hover": {
       "color": "#FFFFFF",
@@ -508,7 +522,7 @@
   "#btnCreateStructure": {
     "rest": {
       "background-color": "#E4E4E7",
-      "font-size": "14px",
+      "font-size": "12px",
       "line-height": "15px",
       "color": "#000000",
       "border-color": "#000000"
@@ -539,7 +553,8 @@
       "background-color": "#E4E4E7",
       "line-height": "15px",
       "color": "#000000",
-      "border-color": "#000000"
+      "border-color": "#000000",
+      "font-size": "12px"
     },
     "hover": {
       "background-color": "#F4F4F5",
@@ -567,7 +582,8 @@
       "background-color": "#E4E4E7",
       "line-height": "15px",
       "color": "#000000",
-      "border-color": "#000000"
+      "border-color": "#000000",
+      "font-size": "12px"
     },
     "hover": {
       "background-color": "#F4F4F5",
@@ -822,12 +838,15 @@
       "border-color": "#000000"
     },
     "rest": {
-      "border-color": "#000000"
+      "border-color": "#000000",
+      "width": "34px",
+      "height": "28px",
+      "transform": "translate(0px, 0px)"
     }
   },
   "#btnAddTopFolder": {
     "hover": {
-      "background-color": "#2152E5"
+      "background-color": "#225CFF"
     },
     "active": {
       "background-color": "#2152E5"
@@ -838,7 +857,7 @@
   },
   "#btnFooterSave": {
     "hover": {
-      "background-color": "#2152E5"
+      "background-color": "#225CFF"
     },
     "active": {
       "background-color": "#2152E5"
@@ -849,13 +868,16 @@
   },
   "#btnDeletePreset": {
     "hover": {
-      "background-color": "#DC2626"
+      "background-color": "#EF4444",
+      "color": "#FFFFFF"
     },
     "active": {
-      "background-color": "#DC2626"
+      "background-color": "#DC2626",
+      "color": "#FFFFFF"
     },
     "rest": {
-      "background-color": "#EF4444"
+      "background-color": "#DC2626",
+      "color": "#FFFFFF"
     }
   },
   "[data-tf-design=\"collect-exclude-unused-toggle\"]": {
@@ -1318,7 +1340,8 @@
       "color": "#F4F4F5",
       "border-color": "#52525B",
       "border-radius": "6px",
-      "border-width": "2px"
+      "border-width": "2px",
+      "transform": "translate(153px, -2.5px)"
     },
     "hover": {
       "background-color": "#3F3F46",
@@ -1658,7 +1681,8 @@
       "color": "#FFFFFF",
       "border-color": "#52525B",
       "border-width": "2px",
-      "border-radius": "6px"
+      "border-radius": "6px",
+      "visibility": "hidden"
     },
     "hover": {
       "background-color": "#18181B",
@@ -2014,7 +2038,8 @@
       "color": "#000000",
       "border-color": "#000000",
       "font-weight": "800",
-      "line-height": "15px"
+      "line-height": "15px",
+      "font-size": "12px"
     },
     "hover": {
       "background-color": "#F4F4F5",
@@ -2043,6 +2068,67 @@
     },
     "active": {
       "background-color": "#225CFF"
+    }
+  },
+  "[data-tf-design=\"main-options-section\"]": {
+    "rest": {
+      "transform": "none"
+    }
+  },
+  "#btnOrganize .tf-btn-icon": {
+    "rest": {
+      "transform": "translate(-13.5px, 0px)"
+    }
+  },
+  "#btnOrganize .tf-btn-label": {
+    "rest": {
+      "transform": "translate(2px, 1px)"
+    }
+  },
+  "#btnCreateStructure .tf-btn-icon": {
+    "rest": {
+      "transform": "translate(0.5px, -1px)"
+    }
+  },
+  "#btnCreateStructure .tf-btn-label": {
+    "rest": {
+      "transform": "translate(0px, -4px)"
+    }
+  },
+  "#btnOpenCollect .tf-btn-icon": {
+    "rest": {
+      "transform": "translate(0.5px, 1px)"
+    }
+  },
+  "#btnOpenCollect .tf-btn-label": {
+    "rest": {
+      "transform": "translate(0px, -2px)"
+    }
+  },
+  "#btnCheckUnused .tf-btn-icon": {
+    "rest": {
+      "transform": "translate(0.5px, -4px)"
+    }
+  },
+  "#btnCheckUnused .tf-btn-label": {
+    "rest": {
+      "transform": "translate(1px, -4px)"
+    }
+  },
+  "#btnRollback .tf-btn-icon": {
+    "rest": {
+      "transform": "translate(-1px, -0.5px)"
+    }
+  },
+  "#btnRollback .tf-btn-label": {
+    "rest": {
+      "transform": "translate(-2px, 0.5px)"
+    }
+  },
+  "[data-tf-design=\"editor-catch-others-label\"]": {
+    "rest": {
+      "width": "147px",
+      "height": "39px"
     }
   }
 }

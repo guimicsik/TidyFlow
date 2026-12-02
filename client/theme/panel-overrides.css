@@ -42,9 +42,15 @@
 #btnUnsavedCancel:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 #btnUnsavedCancel:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
 .folder-rules-summary { font-size: 14px; border-radius: 4px; padding: 4px; background-color: #0D0D0E; }
-.editor-topbar .tf-select__trigger { color: #FFFFFF; background-color: #1D4ED8; }
-.editor-topbar .tf-select__trigger:hover { color: #FFFFFF; background-color: #2152E5; }
-.editor-topbar .tf-select__trigger:active { color: #FFFFFF; background-color: #2152E5; }
+.editor-topbar .tf-select__trigger,
+.tf-select-trigger[data-tf-design="editor-preset-trigger"] { color: #FFFFFF; background-color: #1D4ED8; }
+.editor-topbar .tf-select__trigger:hover,
+.tf-select-trigger[data-tf-design="editor-preset-trigger"]:hover { color: #FFFFFF; background-color: #225CFF; }
+.editor-topbar .tf-select__trigger:active,
+.tf-select-trigger[data-tf-design="editor-preset-trigger"]:active { color: #FFFFFF; background-color: #2152E5; }
+#btnRenamePreset { background-color: #262626; color: #E4E4E7; }
+#btnRenamePreset:hover:not(:disabled) { background-color: #225CFF; }
+#btnRenamePreset:active:not(:disabled) { background-color: #225CFF; }
 #btnSaveAsPreset:hover { background-color: #225CFF; }
 #btnSaveAsPreset:active { background-color: #225CFF; }
 #btnResetDefault:hover { background-color: #225CFF; }
@@ -105,14 +111,14 @@
 #btnOpenPresetBuilder:hover { background-color: #225CFF; border-color: #000000; }
 #btnOpenPresetBuilder:active { background-color: #225CFF; border-color: #000000; }
 #btnAddTopFolder { background-color: #1D4ED8; }
-#btnAddTopFolder:hover { background-color: #2152E5; }
+#btnAddTopFolder:hover { background-color: #225CFF; }
 #btnAddTopFolder:active { background-color: #2152E5; }
 #btnFooterSave { background-color: #1D4ED8; }
-#btnFooterSave:hover { background-color: #2152E5; }
+#btnFooterSave:hover { background-color: #225CFF; }
 #btnFooterSave:active { background-color: #2152E5; }
-#btnDeletePreset { background-color: #EF4444; }
-#btnDeletePreset:hover { background-color: #DC2626; }
-#btnDeletePreset:active { background-color: #DC2626; }
+#btnDeletePreset { background-color: #DC2626; color: #FFFFFF; }
+#btnDeletePreset:hover:not(:disabled) { background-color: #EF4444; color: #FFFFFF; }
+#btnDeletePreset:active:not(:disabled) { background-color: #DC2626; color: #FFFFFF; }
 .collect-check .toggle-slider { background-color: #262626; color: #FFFFFF; border-color: #000000; }
 .collect-check .toggle-slider:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 .collect-check .toggle-slider:active { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; }

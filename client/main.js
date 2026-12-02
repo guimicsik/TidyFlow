@@ -3,9 +3,17 @@
   var presetManager = new PresetManager(csInterface);
   var isPPro = presetManager.isPremierePro();
   var hostAppName = presetManager.getHostDisplayName();
-  var compWordPlural = isPPro ? "Sequências" : "Composições";
-  var compWordLowerPlural = isPPro ? "sequências" : "composições";
-  var compWordSingular = isPPro ? "sequência" : "composição";
+  var i18n = window.TidyFlowI18n || null;
+  function t(key, vars) {
+    return i18n ? i18n.t(key, vars, csInterface) : key;
+  }
+  function getCompWords() {
+    return {
+      plural: t(isPPro ? "main.comp_word_plural_ppro" : "main.comp_word_plural_ae"),
+      lowerPlural: t(isPPro ? "main.comp_word_lower_plural_ppro" : "main.comp_word_lower_plural_ae"),
+      singular: t(isPPro ? "main.comp_word_singular_ppro" : "main.comp_word_singular_ae")
+    };
+  }
 
   // Chaves de storage centralizadas no PresetManager (fallback local por segurança)
   var KEYS = (typeof PresetManager !== "undefined" && PresetManager.STORAGE_KEYS) || {
@@ -30,11 +38,34 @@
   var btnRollbackCancel = document.getElementById("btnRollbackCancel");
   var statusMsg = document.getElementById("statusMsg");
 
-  if (isPPro) {
-    document.title = "TidyFlow — Premiere Pro";
-    if (noticeText) {
-      noticeText.textContent = "Selecione as sequências no painel Project antes de organizar.";
+  function applyPanelHostTexts() {
+    if (isPPro) {
+      document.title = "TidyFlow — Premiere Pro";
+      if (noticeText) {
+        noticeText.setAttribute("data-i18n", "main.notice_ppro");
+        noticeText.textContent = t("main.notice_ppro");
+      }
     }
+  }
+  applyPanelHostTexts();
+  if (i18n) {
+    i18n.applyToDOM(document, csInterface);
+    i18n.onLanguageChanged(csInterface, function () {
+      applyPanelHostTexts();
+      if (settingsLangSelect && settingsLangSelect.__neoSelect) {
+        settingsLangSelect.__neoSelect.update();
+      }
+      if (pendingUpdateManifest) {
+        if (btnUpdateBadge) {
+          btnUpdateBadge.textContent = t("settings.update_badge_new", { version: pendingUpdateManifest.version });
+        }
+        if (aboutUpdateStatus) {
+          aboutUpdateStatus.textContent = t("settings.update_available", { version: pendingUpdateManifest.version });
+        }
+      } else if (!appMeta.updateManifestUrl && aboutUpdateStatus) {
+        aboutUpdateStatus.textContent = t("settings.update_unconfigured");
+      }
+    });
   }
 
   var activePreset = presetManager.getActivePreset();
@@ -171,7 +202,7 @@
       var chosenName = presetSelect.value;
       presetManager.setActivePresetName(chosenName);
       syncPresetsAndToggles();
-      setStatus("Preset ativo: " + chosenName, "");
+      setStatus(t("main.status_preset_active", { name: chosenName }), "");
     });
   }
 
@@ -380,23 +411,23 @@
 
     if (response.audioSeparate === false && total > 0 && presetHasAudioNode(activePreset)) {
       info.warn = true;
-      info.text =
-        "Categorias de Áudio (ESP) desativada no preset: " + total +
-        " áudio(s) sem pasta de papel (Dialogue/Music/SFX/Ambience/Others)";
+      info.text = t("main.audio_esp_disabled", { total: total });
     } else if (total > 0) {
-      info.text = "Áudios: " + total + (roleParts.length ? " (" + roleParts.join(", ") + ")" : "");
+      info.text = t("main.audio_summary", {
+        total: total,
+        roles: roleParts.length ? (" (" + roleParts.join(", ") + ")") : ""
+      });
       if (noMatch > 0) {
         info.warn = true;
-        info.text += " — " + noMatch + " sem pasta correspondente no preset (não movidos)";
+        info.text += " " + t("main.audio_no_match", { count: noMatch });
       }
     }
 
     var leftovers = response.emptyLeftovers || [];
     if (leftovers.length > 0) {
       info.warn = true;
-      info.text += (info.text ? " — " : "") + leftovers.length +
-        " pasta(s) vazia(s) remanescente(s): " + leftovers.slice(0, 3).join(", ") +
-        (leftovers.length > 3 ? "…" : "");
+      var listStr = leftovers.slice(0, 3).join(", ") + (leftovers.length > 3 ? "…" : "");
+      info.text += (info.text ? " — " : "") + t("main.audio_leftovers", { count: leftovers.length, list: listStr });
     }
 
     return info;
@@ -428,12 +459,13 @@
           setBusy(false);
 
           if (!result || result === "EvalScript error.") {
-            setStatus("Erro ao executar script no " + hostAppName + ".", "error");
+            setStatus(t("main.err_exec_script", { host: hostAppName }), "error");
             return;
           }
 
           try {
             var response = JSON.parse(result);
+            var words = getCompWords();
             if (response && response.success) {
               var movedComps = response.movedComps || 0;
               var movedFootages = response.movedFootages || 0;
@@ -442,17 +474,17 @@
               var projectSaved = response.projectSaved;
 
               var summaryParts = [
-                compWordPlural + ": " + movedComps,
-                "Mídias: " + movedFootages
+                words.plural + ": " + movedComps,
+                t("main.summary_media", { count: movedFootages })
               ];
               if (reducedCount > 0) {
-                summaryParts.push("Itens reduzidos: " + reducedCount);
+                summaryParts.push(t("main.summary_reduced", { count: reducedCount }));
               }
               if (cleanedFolders > 0) {
-                summaryParts.push("Pastas deletadas: " + cleanedFolders);
+                summaryParts.push(t("main.summary_cleaned", { count: cleanedFolders }));
               }
               if (projectSaved) {
-                summaryParts.push("Projeto salvo");
+                summaryParts.push(t("main.summary_saved"));
               }
 
               var audioInfo = buildAudioSummary(response);
@@ -472,23 +504,25 @@
               }
 
               setStatus(
-                "Projeto organizado! (" + summaryParts.join(", ") + ")",
+                t("main.status_organized", { summary: summaryParts.join(", ") }),
                 audioInfo.warn ? "warning" : "success"
               );
               syncRollbackSnapshotToLocalStorage();
             } else {
-              var errMsg = (response && response.error) || "Falha desconhecida.";
+              var errCode = response && response.errorCode;
+              var errRaw = (response && response.error) || "";
               // Mesmo em falha o host pode ja ter mutado o projeto: manter a copia do
               // snapshot atualizada para o botao Restaurar continuar funcionando.
               syncRollbackSnapshotToLocalStorage();
-              if (errMsg.indexOf("Nenhuma composi") !== -1 || errMsg.indexOf("Nenhuma sequ") !== -1) {
-                setStatus("Nenhuma " + compWordSingular + " selecionada.", "warning");
+              if (errCode === "NO_SELECTION" || errRaw.indexOf("Nenhuma composi") !== -1 || errRaw.indexOf("Nenhuma sequ") !== -1) {
+                setStatus(t("main.warn_no_selection", { comp: words.singular }), "warning");
               } else {
-                setStatus("Erro: " + errMsg, "error");
+                var errMsg = i18n ? i18n.translateHostError(response, csInterface, "main.err_unknown") : (errRaw || t("main.err_unknown"));
+                setStatus(t("main.err_prefix", { error: errMsg }), "error");
               }
             }
           } catch (e) {
-            setStatus("Resposta inválida do " + hostAppName + ".", "error");
+            setStatus(t("main.err_invalid_response", { host: hostAppName }), "error");
           }
         }
       );
@@ -496,13 +530,13 @@
   }
 
   btnOrganize.addEventListener("click", function () {
-    runOrganizer('"selection"', "Organizando projeto...");
+    runOrganizer('"selection"', t("main.status_organizing"));
   });
 
   if (btnCreateStructure) {
     btnCreateStructure.addEventListener("click", function () {
       setBusy(true);
-      setStatus("Criando estrutura de pastas...", "");
+      setStatus(t("main.status_creating_structure"), "");
 
       activePreset = presetManager.getActivePreset();
       if (!activePreset.settings) activePreset.settings = {};
@@ -517,7 +551,7 @@
             setBusy(false);
 
             if (!result || result === "EvalScript error.") {
-              setStatus("Erro ao executar script no " + hostAppName + ".", "error");
+              setStatus(t("main.err_exec_script", { host: hostAppName }), "error");
               return;
             }
 
@@ -529,27 +563,27 @@
 
                 if (created > 0 && existing > 0) {
                   setStatus(
-                    "Estrutura pronta! (" + created + " criada(s), " + existing + " já existente(s))",
+                    t("main.structure_created_and_existing", { created: created, existing: existing }),
                     "success"
                   );
                 } else if (created > 0) {
                   setStatus(
-                    "Estrutura criada! (" + created + " pasta(s))",
+                    t("main.structure_created", { created: created }),
                     "success"
                   );
                 } else {
                   setStatus(
-                    "Estrutura já existe no projeto (" + existing + " pasta(s)).",
+                    t("main.structure_exists", { existing: existing }),
                     "success"
                   );
                 }
                 syncRollbackSnapshotToLocalStorage();
               } else {
-                var errMsg = (response && response.error) || "Falha desconhecida.";
-                setStatus("Erro: " + errMsg, "error");
+                var errMsg = i18n ? i18n.translateHostError(response, csInterface, "main.err_unknown") : ((response && response.error) || t("main.err_unknown"));
+                setStatus(t("main.err_prefix", { error: errMsg }), "error");
               }
             } catch (e) {
-              setStatus("Resposta inválida do " + hostAppName + ".", "error");
+              setStatus(t("main.err_invalid_response", { host: hostAppName }), "error");
             }
           }
         );
@@ -558,13 +592,14 @@
   }
 
   btnMediaOnly.addEventListener("click", function () {
-    runOrganizer('"media_only"', "Organizando mídias...");
+    runOrganizer('"media_only"', t("main.status_organizing_media"));
   });
 
   if (btnCheckUnused) {
     btnCheckUnused.addEventListener("click", function () {
+      var words = getCompWords();
       setBusy(true);
-      setStatus("Verificando mídias e " + compWordLowerPlural + " não usadas...", "");
+      setStatus(t("main.status_checking_unused", { comps: words.lowerPlural }), "");
 
       activePreset = presetManager.getActivePreset();
       if (!activePreset.settings) activePreset.settings = {};
@@ -578,7 +613,7 @@
             setBusy(false);
 
             if (!result || result === "EvalScript error.") {
-              setStatus("Erro ao executar verificação no " + hostAppName + ".", "error");
+              setStatus(t("main.err_exec_check", { host: hostAppName }), "error");
               return;
             }
 
@@ -591,24 +626,27 @@
                 var unusedComps = Math.max(0, moved - empty - unusedMedia);
 
                 if (moved === 0) {
-                  setStatus("Nenhuma mídia ou " + compWordSingular + " não usada encontrada.", "success");
+                  setStatus(t("main.unused_none", { comp: words.singular }), "success");
                 } else {
                   var parts = [];
-                  if (unusedComps > 0) parts.push(compWordLowerPlural + " não usadas: " + unusedComps);
-                  if (empty > 0) parts.push("vazias: " + empty);
-                  if (unusedMedia > 0) parts.push("mídias: " + unusedMedia);
+                  if (unusedComps > 0) parts.push(t("main.unused_part_comps", { comps: words.lowerPlural, count: unusedComps }));
+                  if (empty > 0) parts.push(t("main.unused_part_empty", { count: empty }));
+                  if (unusedMedia > 0) parts.push(t("main.unused_part_media", { count: unusedMedia }));
                   setStatus(
-                    "Movidos para 'Nunca Usadas': " + moved + (parts.length ? " (" + parts.join(", ") + ")" : ""),
+                    t("main.unused_moved", {
+                      count: moved,
+                      details: parts.length ? (" (" + parts.join(", ") + ")") : ""
+                    }),
                     "success"
                   );
                   syncRollbackSnapshotToLocalStorage();
                 }
               } else {
-                var errMsg = (response && response.error) || "Falha desconhecida.";
-                setStatus("Erro: " + errMsg, "error");
+                var errMsg = i18n ? i18n.translateHostError(response, csInterface, "main.err_unknown") : ((response && response.error) || t("main.err_unknown"));
+                setStatus(t("main.err_prefix", { error: errMsg }), "error");
               }
             } catch (e) {
-              setStatus("Resposta inválida do " + hostAppName + ".", "error");
+              setStatus(t("main.err_invalid_response", { host: hostAppName }), "error");
             }
           }
         );
@@ -632,7 +670,7 @@
     closeRollbackModal();
     setBusy(true);
     setStatus(
-      saveBefore ? "Salvando projeto e revertendo organização..." : "Revertendo organização (Rollback)...",
+      t(saveBefore ? "main.status_rollback_save" : "main.status_rollback"),
       ""
     );
 
@@ -652,7 +690,7 @@
           setBusy(false);
 
           if (!result || result === "EvalScript error.") {
-            setStatus("Erro ao executar Rollback no " + hostAppName + ".", "error");
+            setStatus(t("main.err_exec_rollback", { host: hostAppName }), "error");
             return;
           }
 
@@ -668,24 +706,24 @@
               var removedFolders = response.removedFolders || 0;
               var projectSaved = response.projectSaved;
 
-              var parts = ["Itens restaurados: " + restoredItems];
+              var parts = [t("main.rollback_restored", { count: restoredItems })];
               if (recreatedFolders > 0) {
-                parts.push("Pastas recriadas: " + recreatedFolders);
+                parts.push(t("main.rollback_recreated", { count: recreatedFolders }));
               }
               if (removedFolders > 0) {
-                parts.push("Pastas removidas: " + removedFolders);
+                parts.push(t("main.rollback_removed", { count: removedFolders }));
               }
               if (projectSaved) {
-                parts.push("Projeto salvo");
+                parts.push(t("main.summary_saved"));
               }
 
-              setStatus("Rollback concluído! (" + parts.join(", ") + ")", "success");
+              setStatus(t("main.rollback_done", { summary: parts.join(", ") }), "success");
             } else {
-              var errMsg = (response && response.error) || "Falha desconhecida no Rollback.";
-              setStatus("Erro: " + errMsg, "error");
+              var errMsg = i18n ? i18n.translateHostError(response, csInterface, "main.err_unknown_rollback") : ((response && response.error) || t("main.err_unknown_rollback"));
+              setStatus(t("main.err_prefix", { error: errMsg }), "error");
             }
           } catch (e) {
-            setStatus("Resposta inválida do " + hostAppName + ".", "error");
+            setStatus(t("main.err_invalid_response", { host: hostAppName }), "error");
           }
         }
       );
@@ -773,52 +811,96 @@
   loadOrReloadHostScripts();
   syncPresetsAndToggles();
 
-  // ===== RODAPÉ DE DIREITOS AUTORAIS, MODAL SOBRE & AUTO-UPDATE =====
-  var btnOpenAbout = document.getElementById("btnOpenAbout");
+  // ===== RODAPÉ DE DIREITOS AUTORAIS, MODAL CONFIGURAÇÕES & AUTO-UPDATE =====
+  var appFooterCopyright = document.getElementById("appFooterCopyright");
+  var btnOpenSettings = document.getElementById("btnOpenSettings");
   var btnUpdateBadge = document.getElementById("btnUpdateBadge");
-  var aboutModalBackdrop = document.getElementById("aboutModalBackdrop");
+  var settingsModalBackdrop = document.getElementById("settingsModalBackdrop");
+  var settingsLangSelect = document.getElementById("settingsLangSelect");
   var aboutVersionBadge = document.getElementById("aboutVersionBadge");
   var aboutCopyrightText = document.getElementById("aboutCopyrightText");
+  var settingsCreditsText = document.getElementById("settingsCreditsText");
   var aboutUpdateStatus = document.getElementById("aboutUpdateStatus");
   var aboutReleaseNotes = document.getElementById("aboutReleaseNotes");
   var updateProgressWrap = document.getElementById("updateProgressWrap");
   var updateProgressBar = document.getElementById("updateProgressBar");
   var btnCheckUpdate = document.getElementById("btnCheckUpdate");
   var btnInstallUpdate = document.getElementById("btnInstallUpdate");
-  var btnCloseAbout = document.getElementById("btnCloseAbout");
+  var btnOpenWebsite = document.getElementById("btnOpenWebsite");
+  var btnCloseSettings = document.getElementById("btnCloseSettings");
+  var btnSaveSettings = document.getElementById("btnSaveSettings");
 
   var appMeta = window.AppMeta || {
     productName: "TidyFlow",
     version: "1.0.0",
     copyright: "© 2026 GUIMICSIK",
     copyrightNotice: "© 2026 GUIMICSIK. Todos os direitos reservados.",
-    websiteUrl: "",
+    credits: "Obrigado por usar o TidyFlow!",
+    websiteUrl: "https://guimicsik.com",
     updateManifestUrl: ""
   };
   var pendingUpdateManifest = null;
   var isUpdating = false;
 
-  if (btnOpenAbout) {
-    btnOpenAbout.textContent = "v" + appMeta.version + " · " + appMeta.copyright;
+  if (appFooterCopyright) {
+    appFooterCopyright.textContent = "v" + appMeta.version + " · " + appMeta.copyright;
   }
   if (aboutVersionBadge) {
     aboutVersionBadge.textContent = "v" + appMeta.version;
   }
-  if (aboutCopyrightText) {
-    aboutCopyrightText.textContent = appMeta.copyrightNotice;
+  if (btnOpenWebsite) {
+    btnOpenWebsite.hidden = !appMeta.websiteUrl;
   }
-
-  function openAboutModal() {
-    if (!aboutModalBackdrop) return;
-    aboutModalBackdrop.classList.add("open");
-    if (!pendingUpdateManifest && !appMeta.updateManifestUrl && aboutUpdateStatus) {
-      aboutUpdateStatus.textContent = "Canal de atualizações será ativado quando o site for configurado.";
+  if (settingsLangSelect && i18n) {
+    settingsLangSelect.value = i18n.getPreference(csInterface);
+    if (window.TidyFlowShared) {
+      window.TidyFlowShared.setupNeoSelect(settingsLangSelect, "settings-lang");
     }
   }
 
-  function closeAboutModal() {
-    if (!aboutModalBackdrop || isUpdating) return;
-    aboutModalBackdrop.classList.remove("open");
+  function saveAndCloseSettings() {
+    if (settingsLangSelect && i18n) {
+      i18n.setLanguage(settingsLangSelect.value, csInterface);
+      applyPanelHostTexts();
+      if (settingsLangSelect.__neoSelect) {
+        settingsLangSelect.__neoSelect.update();
+      }
+    }
+    closeSettingsModal();
+  }
+
+  function openSettingsModal() {
+    if (!settingsModalBackdrop) return;
+    if (settingsLangSelect && i18n) {
+      settingsLangSelect.value = i18n.getPreference(csInterface);
+      if (settingsLangSelect.__neoSelect) settingsLangSelect.__neoSelect.update();
+    }
+    settingsModalBackdrop.classList.add("open");
+    if (!pendingUpdateManifest && !appMeta.updateManifestUrl && aboutUpdateStatus) {
+      aboutUpdateStatus.textContent = t("settings.update_unconfigured");
+    }
+    if (window.TidyFlowFitText && typeof window.TidyFlowFitText.refitAll === "function") {
+      window.TidyFlowFitText.refitAll();
+    }
+  }
+
+  function closeSettingsModal() {
+    if (!settingsModalBackdrop || isUpdating) return;
+    settingsModalBackdrop.classList.remove("open");
+  }
+
+  function openWebsite() {
+    var url = appMeta.websiteUrl;
+    if (!url) return;
+    try {
+      if (window.__adobe_cep__ && typeof csInterface.openURLInDefaultBrowser === "function") {
+        csInterface.openURLInDefaultBrowser(url);
+        return;
+      }
+    } catch (eUrl) { }
+    try {
+      window.open(url, "_blank");
+    } catch (eWin) { }
   }
 
   function renderUpdateCheckResult(res, isManual) {
@@ -826,11 +908,11 @@
     if (res.status === "update_available" && res.manifest) {
       pendingUpdateManifest = res.manifest;
       if (btnUpdateBadge) {
-        btnUpdateBadge.textContent = "Nova v" + res.manifest.version;
+        btnUpdateBadge.textContent = t("settings.update_badge_new", { version: res.manifest.version });
         btnUpdateBadge.hidden = false;
       }
       if (aboutUpdateStatus) {
-        aboutUpdateStatus.textContent = "Nova versão v" + res.manifest.version + " disponível!";
+        aboutUpdateStatus.textContent = t("settings.update_available", { version: res.manifest.version });
       }
       if (aboutReleaseNotes) {
         aboutReleaseNotes.textContent = res.manifest.releaseNotes || "";
@@ -844,18 +926,18 @@
 
     if (res.status === "unconfigured") {
       if (aboutUpdateStatus) {
-        aboutUpdateStatus.textContent = "Canal de atualizações será ativado quando o site for configurado.";
+        aboutUpdateStatus.textContent = t("settings.update_unconfigured");
       }
       if (btnInstallUpdate) btnInstallUpdate.hidden = true;
     } else if (res.status === "up_to_date") {
       if (aboutUpdateStatus) {
-        aboutUpdateStatus.textContent = "Você já está na versão mais recente (v" + appMeta.version + ").";
+        aboutUpdateStatus.textContent = t("settings.update_up_to_date", { version: appMeta.version });
       }
       if (aboutReleaseNotes) aboutReleaseNotes.hidden = true;
       if (btnInstallUpdate) btnInstallUpdate.hidden = true;
     } else if (res.status === "error") {
       if (aboutUpdateStatus) {
-        aboutUpdateStatus.textContent = "Não foi possível verificar agora: " + (res.error || "sem conexão.");
+        aboutUpdateStatus.textContent = t("settings.update_error", { error: res.error || t("settings.update_no_connection") });
       }
     }
   }
@@ -863,7 +945,7 @@
   function runUpdateCheck(force) {
     if (!window.UpdateManager) return;
     if (force && aboutUpdateStatus) {
-      aboutUpdateStatus.textContent = "Verificando atualizações...";
+      aboutUpdateStatus.textContent = t("settings.update_checking");
     }
     if (force && btnCheckUpdate) btnCheckUpdate.disabled = true;
 
@@ -882,7 +964,7 @@
     isUpdating = true;
     if (btnInstallUpdate) btnInstallUpdate.disabled = true;
     if (btnCheckUpdate) btnCheckUpdate.disabled = true;
-    if (btnCloseAbout) btnCloseAbout.disabled = true;
+    if (btnCloseSettings) btnCloseSettings.disabled = true;
     if (updateProgressWrap) updateProgressWrap.hidden = false;
     if (updateProgressBar) updateProgressBar.style.width = "10%";
 
@@ -896,34 +978,35 @@
       onProgress: function (stage, pct) {
         if (!aboutUpdateStatus) return;
         if (stage === "downloading") {
-          aboutUpdateStatus.textContent = pct >= 0 ? ("Baixando atualização... " + pct + "%") : "Baixando atualização...";
+          aboutUpdateStatus.textContent = pct >= 0
+            ? t("settings.update_downloading_pct", { pct: pct })
+            : t("settings.update_downloading");
           if (updateProgressBar) updateProgressBar.style.width = (pct >= 0 ? Math.max(10, pct) : 45) + "%";
         } else if (stage === "verifying") {
-          aboutUpdateStatus.textContent = "Verificando assinatura SHA-256...";
+          aboutUpdateStatus.textContent = t("settings.update_verifying");
           if (updateProgressBar) updateProgressBar.style.width = "100%";
         } else if (stage === "extracting") {
-          aboutUpdateStatus.textContent = "Preparando arquivos do pacote...";
+          aboutUpdateStatus.textContent = t("settings.update_extracting");
         } else if (stage === "installing") {
-          aboutUpdateStatus.textContent = "Instalando (confirme a permissão do sistema se solicitado)...";
+          aboutUpdateStatus.textContent = t("settings.update_installing");
         }
       }
     }).then(function (result) {
       isUpdating = false;
-      if (btnCloseAbout) btnCloseAbout.disabled = false;
+      if (btnCloseSettings) btnCloseSettings.disabled = false;
       if (btnInstallUpdate) btnInstallUpdate.hidden = true;
       if (btnUpdateBadge) btnUpdateBadge.hidden = true;
       if (aboutUpdateStatus) {
-        aboutUpdateStatus.textContent =
-          "v" + result.version + " instalada! Reinicie o " + hostAppName + " para aplicar.";
+        aboutUpdateStatus.textContent = t("settings.update_installed", { version: result.version, host: hostAppName });
       }
     }).catch(function (err) {
       isUpdating = false;
       if (btnInstallUpdate) btnInstallUpdate.disabled = false;
       if (btnCheckUpdate) btnCheckUpdate.disabled = false;
-      if (btnCloseAbout) btnCloseAbout.disabled = false;
+      if (btnCloseSettings) btnCloseSettings.disabled = false;
       if (updateProgressWrap) updateProgressWrap.hidden = true;
       if (aboutUpdateStatus) {
-        aboutUpdateStatus.textContent = (err && err.message) || "Erro ao instalar atualização.";
+        aboutUpdateStatus.textContent = (err && err.message) || t("settings.update_install_error");
       }
       if (err && err.fallbackPath) {
         try {
@@ -942,19 +1025,21 @@
     });
   }
 
-  if (btnOpenAbout) btnOpenAbout.addEventListener("click", openAboutModal);
-  if (btnUpdateBadge) btnUpdateBadge.addEventListener("click", openAboutModal);
-  if (btnCloseAbout) btnCloseAbout.addEventListener("click", closeAboutModal);
+  if (btnOpenSettings) btnOpenSettings.addEventListener("click", openSettingsModal);
+  if (btnUpdateBadge) btnUpdateBadge.addEventListener("click", openSettingsModal);
+  if (btnCloseSettings) btnCloseSettings.addEventListener("click", closeSettingsModal);
+  if (btnSaveSettings) btnSaveSettings.addEventListener("click", saveAndCloseSettings);
+  if (btnOpenWebsite) btnOpenWebsite.addEventListener("click", openWebsite);
   if (btnCheckUpdate) btnCheckUpdate.addEventListener("click", function () { runUpdateCheck(true); });
   if (btnInstallUpdate) btnInstallUpdate.addEventListener("click", runUpdateInstall);
-  if (aboutModalBackdrop) {
-    aboutModalBackdrop.addEventListener("click", function (e) {
-      if (e.target === aboutModalBackdrop) closeAboutModal();
+  if (settingsModalBackdrop) {
+    settingsModalBackdrop.addEventListener("click", function (e) {
+      if (e.target === settingsModalBackdrop) closeSettingsModal();
     });
   }
   window.addEventListener("keydown", function (e) {
-    if ((e.key === "Escape" || e.keyCode === 27) && aboutModalBackdrop && aboutModalBackdrop.classList.contains("open")) {
-      closeAboutModal();
+    if ((e.key === "Escape" || e.keyCode === 27) && settingsModalBackdrop && settingsModalBackdrop.classList.contains("open")) {
+      closeSettingsModal();
     }
   });
 

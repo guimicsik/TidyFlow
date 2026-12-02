@@ -1,4 +1,6 @@
 /* GERADO por FigmaBridge/sync (figma_sync_design). Nao edite: altere no Figma ou em studio-design.json. */
+[data-tf-hidden] { visibility: hidden !important; }
+:where([data-tf-has-extra]) { position: relative; }
 
 html:root:root body [data-tf-design="folder-row"] { padding: 5px 7px 5px 7px; min-height: 40px; outline: none; box-shadow: 2px 2px 0px 0px #000000; color: #000000; border-color: #000000; }
 html:root:root body [data-tf-design="folder-row"] .btn-tile-label { color: #000000; }
@@ -98,10 +100,10 @@ html:root:root body #btnCalculate.tf-toggle:active { background-color: transpare
 html:root:root body #btnCalculate.tf-toggle:not(.is-disabled):active .tf-toggle__face { background-color: #225CFF; }
 html:root:root body #btnCalculate.collect-check:active .toggle-slider { background-color: #225CFF; }
 
-html:root:root body #btnCancel { border-width: 2px; }
+html:root:root body #btnCancel { border-width: 2px; border-color: #000000; }
 html:root:root body #btnCancel.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnCancel.tf-toggle .tf-toggle__face { border-width: 2px; }
-html:root:root body #btnCancel.collect-check .toggle-slider { border-width: 2px; }
+html:root:root body #btnCancel.tf-toggle .tf-toggle__face { border-width: 2px; border-color: #000000; }
+html:root:root body #btnCancel.collect-check .toggle-slider { border-width: 2px; border-color: #000000; }
 html:root:root body #btnCancel:hover { background-color: #DC2626; border-color: #000000; }
 html:root:root body #btnCancel.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnCancel.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #DC2626; border-color: #000000; }
@@ -181,7 +183,7 @@ html:root:root body #btnOrganize.collect-check input[type="checkbox"]:checked + 
 html:root:root body #btnOrganize.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body #btnOrganize:not(.active):not([aria-pressed="true"]):hover { color: #FFFFFF; background-color: #225CFF; border-color: #000000; }
 html:root:root body #btnOrganize:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body #btnOrganize.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnOrganize.tf-toggle:hover, html:root:root body #btnOrganize.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnOrganize.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { color: #FFFFFF; background-color: #225CFF; border-color: #000000; }
 html:root:root body #btnOrganize.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; border-color: #000000; }
 html:root:root body #btnOrganize.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -238,13 +240,13 @@ html:root:root body #btnUnsavedCancel.tf-toggle:not(.is-disabled):active .tf-tog
 html:root:root body #btnUnsavedCancel.collect-check:active .toggle-slider { background-color: #2152E5; border-color: #000000; }
 html:root:root body #btnUnsavedCancel.collect-check:active span:not(.toggle-slider) { color: #FFFFFF; }
 
-html:root:root body [data-tf-design="folder-rules-summary"] { font-size: 14px; border-radius: 4px; padding: 4px; background-color: #0D0D0E; }
-html:root:root body [data-tf-design="folder-rules-summary"] .btn-tile-label { font-size: 14px; }
+html:root:root body [data-tf-design="folder-rules-summary"] { font-size: 10px; border-radius: 4px; padding: 4px; background-color: #0D0D0E; }
+html:root:root body [data-tf-design="folder-rules-summary"] .btn-tile-label { font-size: 10px; }
 html:root:root body [data-tf-design="folder-rules-summary"].tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body [data-tf-design="folder-rules-summary"].tf-toggle .tf-toggle__face { font-size: 14px; border-radius: 4px; padding: 4px; }
+html:root:root body [data-tf-design="folder-rules-summary"].tf-toggle .tf-toggle__face { font-size: 10px; border-radius: 4px; padding: 4px; }
 html:root:root body [data-tf-design="folder-rules-summary"].tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body [data-tf-design="folder-rules-summary"].tf-toggle.is-disabled .tf-toggle__face, html:root:root body [data-tf-design="folder-rules-summary"].tf-toggle input:disabled + .tf-toggle__face { background-color: #0D0D0E; }
 html:root:root body [data-tf-design="folder-rules-summary"].collect-check .toggle-slider { border-radius: 4px; background-color: #0D0D0E; }
-html:root:root body [data-tf-design="folder-rules-summary"].collect-check, html:root:root body [data-tf-design="folder-rules-summary"].collect-check span:not(.toggle-slider) { font-size: 14px; padding: 4px; }
+html:root:root body [data-tf-design="folder-rules-summary"].collect-check, html:root:root body [data-tf-design="folder-rules-summary"].collect-check span:not(.toggle-slider) { font-size: 10px; padding: 4px; }
 
 html:root:root body [data-tf-design="editor-preset-trigger"] { color: #FFFFFF; background-color: #1D4ED8; }
 html:root:root body [data-tf-design="editor-preset-trigger"] .btn-tile-label { color: #FFFFFF; }
@@ -252,11 +254,11 @@ html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle { backgro
 html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle.is-disabled .tf-toggle__face, html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle input:disabled + .tf-toggle__face { color: #FFFFFF; background-color: #1D4ED8; }
 html:root:root body [data-tf-design="editor-preset-trigger"].collect-check .toggle-slider { background-color: #1D4ED8; }
 html:root:root body [data-tf-design="editor-preset-trigger"].collect-check, html:root:root body [data-tf-design="editor-preset-trigger"].collect-check span:not(.toggle-slider) { color: #FFFFFF; }
-html:root:root body [data-tf-design="editor-preset-trigger"]:hover { color: #FFFFFF; background-color: #2152E5; }
+html:root:root body [data-tf-design="editor-preset-trigger"]:hover { color: #FFFFFF; background-color: #225CFF; }
 html:root:root body [data-tf-design="editor-preset-trigger"]:hover .btn-tile-label { color: #FFFFFF; }
 html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { color: #FFFFFF; background-color: #2152E5; }
-html:root:root body [data-tf-design="editor-preset-trigger"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #2152E5; }
+html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { color: #FFFFFF; background-color: #225CFF; }
+html:root:root body [data-tf-design="editor-preset-trigger"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; }
 html:root:root body [data-tf-design="editor-preset-trigger"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body [data-tf-design="editor-preset-trigger"]:active, html:root:root body input[type="checkbox"]:checked + [data-tf-design="editor-preset-trigger"]:active, html:root:root body .tf-toggle.active [data-tf-design="editor-preset-trigger"]:active { color: #FFFFFF; background-color: #2152E5; }
 html:root:root body [data-tf-design="editor-preset-trigger"]:active .btn-tile-label, html:root:root body input[type="checkbox"]:checked + [data-tf-design="editor-preset-trigger"]:active .btn-tile-label, html:root:root body .tf-toggle.active [data-tf-design="editor-preset-trigger"]:active .btn-tile-label { color: #FFFFFF; }
@@ -264,6 +266,21 @@ html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle:active { 
 html:root:root body [data-tf-design="editor-preset-trigger"].tf-toggle:not(.is-disabled):active .tf-toggle__face { color: #FFFFFF; background-color: #2152E5; }
 html:root:root body [data-tf-design="editor-preset-trigger"].collect-check:active .toggle-slider { background-color: #2152E5; }
 html:root:root body [data-tf-design="editor-preset-trigger"].collect-check:active span:not(.toggle-slider) { color: #FFFFFF; }
+
+html:root:root body #btnRenamePreset { background-color: #262626; color: #E4E4E7; }
+html:root:root body #btnRenamePreset .btn-tile-label { color: #E4E4E7; }
+html:root:root body #btnRenamePreset.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnRenamePreset.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnRenamePreset.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnRenamePreset.tf-toggle input:disabled + .tf-toggle__face { background-color: #262626; color: #E4E4E7; }
+html:root:root body #btnRenamePreset.collect-check .toggle-slider { background-color: #262626; }
+html:root:root body #btnRenamePreset.collect-check, html:root:root body #btnRenamePreset.collect-check span:not(.toggle-slider) { color: #E4E4E7; }
+html:root:root body #btnRenamePreset:hover { background-color: #225CFF; }
+html:root:root body #btnRenamePreset.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnRenamePreset.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; }
+html:root:root body #btnRenamePreset.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; }
+html:root:root body #btnRenamePreset:active, html:root:root body input[type="checkbox"]:checked + #btnRenamePreset:active, html:root:root body .tf-toggle.active #btnRenamePreset:active { background-color: #225CFF; }
+html:root:root body #btnRenamePreset.tf-toggle:active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnRenamePreset.tf-toggle:not(.is-disabled):active .tf-toggle__face { background-color: #225CFF; }
+html:root:root body #btnRenamePreset.collect-check:active .toggle-slider { background-color: #225CFF; }
 
 html:root:root body #btnSaveAsPreset:hover { background-color: #225CFF; }
 html:root:root body #btnSaveAsPreset.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
@@ -347,6 +364,7 @@ html:root:root body #btnCancelRulesModal.tf-toggle:hover { background-color: tra
 html:root:root body #btnCancelRulesModal.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #c12222; }
 html:root:root body #btnCancelRulesModal.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #c12222; }
 
+html:root:root body #btnRollback { position: relative; left: -1px; top: 0px; }
 html:root:root body #btnRollback { color: #FFFFFF; padding: 0px 15px 0px 15px; grid-template-columns: repeat(1, minmax(0, 1fr)); min-height: 46px; line-height: 17px; letter-spacing: 0px; text-align: center; text-transform: none; font-weight: 900; font-size: 15px; width: 173px; background-color: #DC2626; }
 html:root:root body #btnRollback.btn-tile-label { align-items: center; }
 html:root:root body #btnRollback .btn-tile-label { color: #FFFFFF; line-height: 17px; letter-spacing: 0px; text-align: center; text-transform: none; font-weight: 900; font-size: 15px; align-items: center; }
@@ -389,7 +407,7 @@ html:root:root body [data-tf-design="editor-source-toggle"].collect-check input[
 html:root:root body [data-tf-design="editor-source-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 700; }
 html:root:root body [data-tf-design="editor-source-toggle"]:not(.active):not([aria-pressed="true"]):hover { color: #FFFFFF; border-width: 2px; background-color: #18181B; border-color: #52525B; }
 html:root:root body [data-tf-design="editor-source-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="editor-source-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="editor-source-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="editor-source-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="editor-source-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { color: #FFFFFF; border-width: 2px; background-color: #18181B; border-color: #52525B; }
 html:root:root body [data-tf-design="editor-source-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { border-width: 2px; background-color: #18181B; border-color: #52525B; }
 html:root:root body [data-tf-design="editor-source-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -421,7 +439,7 @@ html:root:root body [data-tf-design="editor-numbering-toggle"].collect-check inp
 html:root:root body [data-tf-design="editor-numbering-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 800; line-height: normal; }
 html:root:root body [data-tf-design="editor-numbering-toggle"]:not(.active):not([aria-pressed="true"]):hover { color: #FFFFFF; background-color: #18181B; border-width: 2px; border-color: #52525B; }
 html:root:root body [data-tf-design="editor-numbering-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="editor-numbering-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="editor-numbering-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="editor-numbering-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="editor-numbering-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { color: #FFFFFF; background-color: #18181B; border-width: 2px; border-color: #52525B; }
 html:root:root body [data-tf-design="editor-numbering-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #18181B; border-width: 2px; border-color: #52525B; }
 html:root:root body [data-tf-design="editor-numbering-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -516,7 +534,7 @@ html:root:root body [data-tf-design="main-save-toggle"].collect-check input[type
 html:root:root body [data-tf-design="main-save-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; }
 html:root:root body [data-tf-design="main-save-toggle"]:not(.active):not([aria-pressed="true"]):hover { border-color: #52525B; background-color: #3F3F46; color: #F4F4F5; }
 html:root:root body [data-tf-design="main-save-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body [data-tf-design="main-save-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="main-save-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="main-save-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="main-save-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { border-color: #52525B; background-color: #3F3F46; color: #F4F4F5; }
 html:root:root body [data-tf-design="main-save-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { border-color: #52525B; background-color: #3F3F46; }
 html:root:root body [data-tf-design="main-save-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -548,7 +566,7 @@ html:root:root body [data-tf-design="main-empty-toggle"].collect-check input[typ
 html:root:root body [data-tf-design="main-empty-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; }
 html:root:root body [data-tf-design="main-empty-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; }
 html:root:root body [data-tf-design="main-empty-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body [data-tf-design="main-empty-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="main-empty-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="main-empty-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="main-empty-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; }
 html:root:root body [data-tf-design="main-empty-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; }
 html:root:root body [data-tf-design="main-empty-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -565,13 +583,13 @@ html:root:root body [data-tf-design="main-empty-toggle"].tf-toggle:not(.is-disab
 html:root:root body [data-tf-design="main-empty-toggle"].collect-check:active .toggle-slider { background-color: #3F3F46; border-color: #52525B; }
 html:root:root body [data-tf-design="main-empty-toggle"].collect-check:active span:not(.toggle-slider) { color: #F4F4F5; }
 
-html:root:root body #btnCreateStructure { background-color: #E4E4E7; font-size: 14px; line-height: 15px; color: #000000; border-color: #000000; }
-html:root:root body #btnCreateStructure .btn-tile-label { font-size: 14px; line-height: 15px; color: #000000; }
+html:root:root body #btnCreateStructure { background-color: #E4E4E7; font-size: 12px; line-height: 15px; color: #000000; border-color: #000000; }
+html:root:root body #btnCreateStructure .btn-tile-label { font-size: 12px; line-height: 15px; color: #000000; }
 html:root:root body #btnCreateStructure.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnCreateStructure.tf-toggle .tf-toggle__face { font-size: 14px; line-height: 15px; border-color: #000000; }
+html:root:root body #btnCreateStructure.tf-toggle .tf-toggle__face { font-size: 12px; line-height: 15px; border-color: #000000; }
 html:root:root body #btnCreateStructure.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnCreateStructure.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnCreateStructure.tf-toggle input:disabled + .tf-toggle__face { background-color: #E4E4E7; color: #000000; }
 html:root:root body #btnCreateStructure.collect-check .toggle-slider { background-color: #E4E4E7; border-color: #000000; }
-html:root:root body #btnCreateStructure.collect-check, html:root:root body #btnCreateStructure.collect-check span:not(.toggle-slider) { font-size: 14px; line-height: 15px; color: #000000; }
+html:root:root body #btnCreateStructure.collect-check, html:root:root body #btnCreateStructure.collect-check span:not(.toggle-slider) { font-size: 12px; line-height: 15px; color: #000000; }
 html:root:root body #btnCreateStructure:checked, html:root:root body input[type="checkbox"]:checked + #btnCreateStructure, html:root:root body .tf-toggle.active #btnCreateStructure, html:root:root body #btnCreateStructure.active, html:root:root body #btnCreateStructure[aria-pressed="true"] { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
 html:root:root body #btnCreateStructure:checked .btn-tile-label, html:root:root body input[type="checkbox"]:checked + #btnCreateStructure .btn-tile-label, html:root:root body .tf-toggle.active #btnCreateStructure .btn-tile-label, html:root:root body #btnCreateStructure.active .btn-tile-label, html:root:root body #btnCreateStructure[aria-pressed="true"] .btn-tile-label { color: #FFFFFF; }
 html:root:root body #btnCreateStructure.tf-toggle.active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
@@ -580,7 +598,7 @@ html:root:root body #btnCreateStructure.collect-check input[type="checkbox"]:che
 html:root:root body #btnCreateStructure.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body #btnCreateStructure:not(.active):not([aria-pressed="true"]):hover { background-color: #F4F4F5; color: #000000; border-color: #000000; }
 html:root:root body #btnCreateStructure:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #000000; }
-html:root:root body #btnCreateStructure.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnCreateStructure.tf-toggle:hover, html:root:root body #btnCreateStructure.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnCreateStructure.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #F4F4F5; color: #000000; border-color: #000000; }
 html:root:root body #btnCreateStructure.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #F4F4F5; border-color: #000000; }
 html:root:root body #btnCreateStructure.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #000000; }
@@ -597,13 +615,13 @@ html:root:root body #btnCreateStructure.tf-toggle:not(.is-disabled):active .tf-t
 html:root:root body #btnCreateStructure.collect-check:active .toggle-slider { background-color: #D4D4D8; border-color: #000000; }
 html:root:root body #btnCreateStructure.collect-check:active span:not(.toggle-slider) { color: #000000; }
 
-html:root:root body #btnMediaOnly { background-color: #E4E4E7; line-height: 15px; color: #000000; border-color: #000000; }
-html:root:root body #btnMediaOnly .btn-tile-label { line-height: 15px; color: #000000; }
+html:root:root body #btnMediaOnly { background-color: #E4E4E7; line-height: 15px; color: #000000; border-color: #000000; font-size: 12px; }
+html:root:root body #btnMediaOnly .btn-tile-label { line-height: 15px; color: #000000; font-size: 12px; }
 html:root:root body #btnMediaOnly.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnMediaOnly.tf-toggle .tf-toggle__face { line-height: 15px; border-color: #000000; }
+html:root:root body #btnMediaOnly.tf-toggle .tf-toggle__face { line-height: 15px; border-color: #000000; font-size: 12px; }
 html:root:root body #btnMediaOnly.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnMediaOnly.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnMediaOnly.tf-toggle input:disabled + .tf-toggle__face { background-color: #E4E4E7; color: #000000; }
 html:root:root body #btnMediaOnly.collect-check .toggle-slider { background-color: #E4E4E7; border-color: #000000; }
-html:root:root body #btnMediaOnly.collect-check, html:root:root body #btnMediaOnly.collect-check span:not(.toggle-slider) { line-height: 15px; color: #000000; }
+html:root:root body #btnMediaOnly.collect-check, html:root:root body #btnMediaOnly.collect-check span:not(.toggle-slider) { line-height: 15px; color: #000000; font-size: 12px; }
 html:root:root body #btnMediaOnly:checked, html:root:root body input[type="checkbox"]:checked + #btnMediaOnly, html:root:root body .tf-toggle.active #btnMediaOnly, html:root:root body #btnMediaOnly.active, html:root:root body #btnMediaOnly[aria-pressed="true"] { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
 html:root:root body #btnMediaOnly:checked .btn-tile-label, html:root:root body input[type="checkbox"]:checked + #btnMediaOnly .btn-tile-label, html:root:root body .tf-toggle.active #btnMediaOnly .btn-tile-label, html:root:root body #btnMediaOnly.active .btn-tile-label, html:root:root body #btnMediaOnly[aria-pressed="true"] .btn-tile-label { color: #FFFFFF; }
 html:root:root body #btnMediaOnly.tf-toggle.active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
@@ -612,7 +630,7 @@ html:root:root body #btnMediaOnly.collect-check input[type="checkbox"]:checked +
 html:root:root body #btnMediaOnly.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body #btnMediaOnly:not(.active):not([aria-pressed="true"]):hover { background-color: #F4F4F5; color: #000000; border-color: #000000; }
 html:root:root body #btnMediaOnly:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #000000; }
-html:root:root body #btnMediaOnly.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnMediaOnly.tf-toggle:hover, html:root:root body #btnMediaOnly.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnMediaOnly.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #F4F4F5; color: #000000; border-color: #000000; }
 html:root:root body #btnMediaOnly.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #F4F4F5; border-color: #000000; }
 html:root:root body #btnMediaOnly.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #000000; }
@@ -629,13 +647,13 @@ html:root:root body #btnMediaOnly.tf-toggle:not(.is-disabled):active .tf-toggle_
 html:root:root body #btnMediaOnly.collect-check:active .toggle-slider { background-color: #D4D4D8; border-color: #000000; }
 html:root:root body #btnMediaOnly.collect-check:active span:not(.toggle-slider) { color: #000000; }
 
-html:root:root body #btnOpenCollect { background-color: #E4E4E7; line-height: 15px; color: #000000; border-color: #000000; }
-html:root:root body #btnOpenCollect .btn-tile-label { line-height: 15px; color: #000000; }
+html:root:root body #btnOpenCollect { background-color: #E4E4E7; line-height: 15px; color: #000000; border-color: #000000; font-size: 12px; }
+html:root:root body #btnOpenCollect .btn-tile-label { line-height: 15px; color: #000000; font-size: 12px; }
 html:root:root body #btnOpenCollect.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnOpenCollect.tf-toggle .tf-toggle__face { line-height: 15px; border-color: #000000; }
+html:root:root body #btnOpenCollect.tf-toggle .tf-toggle__face { line-height: 15px; border-color: #000000; font-size: 12px; }
 html:root:root body #btnOpenCollect.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnOpenCollect.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnOpenCollect.tf-toggle input:disabled + .tf-toggle__face { background-color: #E4E4E7; color: #000000; }
 html:root:root body #btnOpenCollect.collect-check .toggle-slider { background-color: #E4E4E7; border-color: #000000; }
-html:root:root body #btnOpenCollect.collect-check, html:root:root body #btnOpenCollect.collect-check span:not(.toggle-slider) { line-height: 15px; color: #000000; }
+html:root:root body #btnOpenCollect.collect-check, html:root:root body #btnOpenCollect.collect-check span:not(.toggle-slider) { line-height: 15px; color: #000000; font-size: 12px; }
 html:root:root body #btnOpenCollect:checked, html:root:root body input[type="checkbox"]:checked + #btnOpenCollect, html:root:root body .tf-toggle.active #btnOpenCollect, html:root:root body #btnOpenCollect.active, html:root:root body #btnOpenCollect[aria-pressed="true"] { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
 html:root:root body #btnOpenCollect:checked .btn-tile-label, html:root:root body input[type="checkbox"]:checked + #btnOpenCollect .btn-tile-label, html:root:root body .tf-toggle.active #btnOpenCollect .btn-tile-label, html:root:root body #btnOpenCollect.active .btn-tile-label, html:root:root body #btnOpenCollect[aria-pressed="true"] .btn-tile-label { color: #FFFFFF; }
 html:root:root body #btnOpenCollect.tf-toggle.active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
@@ -644,7 +662,7 @@ html:root:root body #btnOpenCollect.collect-check input[type="checkbox"]:checked
 html:root:root body #btnOpenCollect.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body #btnOpenCollect:not(.active):not([aria-pressed="true"]):hover { background-color: #F4F4F5; color: #000000; border-color: #000000; }
 html:root:root body #btnOpenCollect:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #000000; }
-html:root:root body #btnOpenCollect.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnOpenCollect.tf-toggle:hover, html:root:root body #btnOpenCollect.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnOpenCollect.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #F4F4F5; color: #000000; border-color: #000000; }
 html:root:root body #btnOpenCollect.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #F4F4F5; border-color: #000000; }
 html:root:root body #btnOpenCollect.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #000000; }
@@ -937,10 +955,11 @@ html:root:root body #badgeUnsaved.tf-toggle:not(.is-disabled):active .tf-toggle_
 html:root:root body #badgeUnsaved.collect-check:active .toggle-slider { background-color: #F59E0B; border-color: #000000; }
 html:root:root body #badgeUnsaved.collect-check:active span:not(.toggle-slider) { color: #000000; }
 
-html:root:root body #btnOpenPresetBuilder { border-color: #000000; }
-html:root:root body #btnOpenPresetBuilder.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnOpenPresetBuilder.tf-toggle .tf-toggle__face { border-color: #000000; }
-html:root:root body #btnOpenPresetBuilder.collect-check .toggle-slider { border-color: #000000; }
+html:root:root body #btnOpenPresetBuilder { position: relative; left: 0px; top: 0px; }
+html:root:root body #btnOpenPresetBuilder { border-color: #000000; width: 34px; height: 28px; }
+html:root:root body #btnOpenPresetBuilder.tf-toggle { width: 34px; background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnOpenPresetBuilder.tf-toggle .tf-toggle__face { border-color: #000000; width: 100%; height: 28px; }
+html:root:root body #btnOpenPresetBuilder.collect-check .toggle-slider { border-color: #000000; width: 34px; height: 28px; }
 html:root:root body #btnOpenPresetBuilder:hover { background-color: #225CFF; border-color: #000000; }
 html:root:root body #btnOpenPresetBuilder.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnOpenPresetBuilder.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; border-color: #000000; }
@@ -954,10 +973,10 @@ html:root:root body #btnAddTopFolder { background-color: #1D4ED8; }
 html:root:root body #btnAddTopFolder.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnAddTopFolder.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnAddTopFolder.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnAddTopFolder.tf-toggle input:disabled + .tf-toggle__face { background-color: #1D4ED8; }
 html:root:root body #btnAddTopFolder.collect-check .toggle-slider { background-color: #1D4ED8; }
-html:root:root body #btnAddTopFolder:hover { background-color: #2152E5; }
+html:root:root body #btnAddTopFolder:hover { background-color: #225CFF; }
 html:root:root body #btnAddTopFolder.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnAddTopFolder.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #2152E5; }
-html:root:root body #btnAddTopFolder.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #2152E5; }
+html:root:root body #btnAddTopFolder.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; }
+html:root:root body #btnAddTopFolder.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; }
 html:root:root body #btnAddTopFolder:active, html:root:root body input[type="checkbox"]:checked + #btnAddTopFolder:active, html:root:root body .tf-toggle.active #btnAddTopFolder:active { background-color: #2152E5; }
 html:root:root body #btnAddTopFolder.tf-toggle:active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnAddTopFolder.tf-toggle:not(.is-disabled):active .tf-toggle__face { background-color: #2152E5; }
@@ -967,27 +986,33 @@ html:root:root body #btnFooterSave { background-color: #1D4ED8; }
 html:root:root body #btnFooterSave.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnFooterSave.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnFooterSave.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnFooterSave.tf-toggle input:disabled + .tf-toggle__face { background-color: #1D4ED8; }
 html:root:root body #btnFooterSave.collect-check .toggle-slider { background-color: #1D4ED8; }
-html:root:root body #btnFooterSave:hover { background-color: #2152E5; }
+html:root:root body #btnFooterSave:hover { background-color: #225CFF; }
 html:root:root body #btnFooterSave.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnFooterSave.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #2152E5; }
-html:root:root body #btnFooterSave.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #2152E5; }
+html:root:root body #btnFooterSave.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; }
+html:root:root body #btnFooterSave.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; }
 html:root:root body #btnFooterSave:active, html:root:root body input[type="checkbox"]:checked + #btnFooterSave:active, html:root:root body .tf-toggle.active #btnFooterSave:active { background-color: #2152E5; }
 html:root:root body #btnFooterSave.tf-toggle:active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnFooterSave.tf-toggle:not(.is-disabled):active .tf-toggle__face { background-color: #2152E5; }
 html:root:root body #btnFooterSave.collect-check:active .toggle-slider { background-color: #2152E5; }
 
-html:root:root body #btnDeletePreset { background-color: #EF4444; }
+html:root:root body #btnDeletePreset { background-color: #DC2626; color: #FFFFFF; }
+html:root:root body #btnDeletePreset .btn-tile-label { color: #FFFFFF; }
 html:root:root body #btnDeletePreset.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnDeletePreset.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnDeletePreset.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnDeletePreset.tf-toggle input:disabled + .tf-toggle__face { background-color: #EF4444; }
-html:root:root body #btnDeletePreset.collect-check .toggle-slider { background-color: #EF4444; }
-html:root:root body #btnDeletePreset:hover { background-color: #DC2626; }
+html:root:root body #btnDeletePreset.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnDeletePreset.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnDeletePreset.tf-toggle input:disabled + .tf-toggle__face { background-color: #DC2626; color: #FFFFFF; }
+html:root:root body #btnDeletePreset.collect-check .toggle-slider { background-color: #DC2626; }
+html:root:root body #btnDeletePreset.collect-check, html:root:root body #btnDeletePreset.collect-check span:not(.toggle-slider) { color: #FFFFFF; }
+html:root:root body #btnDeletePreset:hover { background-color: #EF4444; color: #FFFFFF; }
+html:root:root body #btnDeletePreset:hover .btn-tile-label { color: #FFFFFF; }
 html:root:root body #btnDeletePreset.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnDeletePreset.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #DC2626; }
-html:root:root body #btnDeletePreset.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #DC2626; }
-html:root:root body #btnDeletePreset:active, html:root:root body input[type="checkbox"]:checked + #btnDeletePreset:active, html:root:root body .tf-toggle.active #btnDeletePreset:active { background-color: #DC2626; }
+html:root:root body #btnDeletePreset.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #EF4444; color: #FFFFFF; }
+html:root:root body #btnDeletePreset.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #EF4444; }
+html:root:root body #btnDeletePreset.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
+html:root:root body #btnDeletePreset:active, html:root:root body input[type="checkbox"]:checked + #btnDeletePreset:active, html:root:root body .tf-toggle.active #btnDeletePreset:active { background-color: #DC2626; color: #FFFFFF; }
+html:root:root body #btnDeletePreset:active .btn-tile-label, html:root:root body input[type="checkbox"]:checked + #btnDeletePreset:active .btn-tile-label, html:root:root body .tf-toggle.active #btnDeletePreset:active .btn-tile-label { color: #FFFFFF; }
 html:root:root body #btnDeletePreset.tf-toggle:active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnDeletePreset.tf-toggle:not(.is-disabled):active .tf-toggle__face { background-color: #DC2626; }
+html:root:root body #btnDeletePreset.tf-toggle:not(.is-disabled):active .tf-toggle__face { background-color: #DC2626; color: #FFFFFF; }
 html:root:root body #btnDeletePreset.collect-check:active .toggle-slider { background-color: #DC2626; }
+html:root:root body #btnDeletePreset.collect-check:active span:not(.toggle-slider) { color: #FFFFFF; }
 
 html:root:root body [data-tf-design="collect-exclude-unused-toggle"] { background-color: #262626; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-exclude-unused-toggle"] .btn-tile-label { color: #FFFFFF; }
@@ -1004,7 +1029,7 @@ html:root:root body [data-tf-design="collect-exclude-unused-toggle"].collect-che
 html:root:root body [data-tf-design="collect-exclude-unused-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body [data-tf-design="collect-exclude-unused-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-exclude-unused-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="collect-exclude-unused-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-exclude-unused-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="collect-exclude-unused-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-exclude-unused-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-exclude-unused-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-exclude-unused-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1036,7 +1061,7 @@ html:root:root body [data-tf-design="collect-reveal-toggle"].collect-check input
 html:root:root body [data-tf-design="collect-reveal-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body [data-tf-design="collect-reveal-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-reveal-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="collect-reveal-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-reveal-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="collect-reveal-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-reveal-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-reveal-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-reveal-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1068,7 +1093,7 @@ html:root:root body [data-tf-design="collect-proxy-toggle"].collect-check input[
 html:root:root body [data-tf-design="collect-proxy-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body [data-tf-design="collect-proxy-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-proxy-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="collect-proxy-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-proxy-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="collect-proxy-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-proxy-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-proxy-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-proxy-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1100,7 +1125,7 @@ html:root:root body [data-tf-design="collect-rename-toggle"].collect-check input
 html:root:root body [data-tf-design="collect-rename-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body [data-tf-design="collect-rename-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-rename-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="collect-rename-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-rename-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="collect-rename-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-rename-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-rename-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-rename-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1132,7 +1157,7 @@ html:root:root body [data-tf-design="collect-report-toggle"].collect-check input
 html:root:root body [data-tf-design="collect-report-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body [data-tf-design="collect-report-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-report-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="collect-report-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-report-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="collect-report-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-report-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-report-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-report-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1164,7 +1189,7 @@ html:root:root body #tileTypeMainComp.collect-check input[type="checkbox"]:check
 html:root:root body #tileTypeMainComp.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body #tileTypeMainComp:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeMainComp:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body #tileTypeMainComp.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #tileTypeMainComp.tf-toggle:hover, html:root:root body #tileTypeMainComp.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #tileTypeMainComp.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeMainComp.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeMainComp.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1194,7 +1219,7 @@ html:root:root body [data-tf-design="editor-rules-modal-card"].collect-check inp
 html:root:root body [data-tf-design="editor-rules-modal-card"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; }
 html:root:root body [data-tf-design="editor-rules-modal-card"]:not(.active):not([aria-pressed="true"]):hover { background-color: #000000; color: #F4F4F5; border-color: #000000; }
 html:root:root body [data-tf-design="editor-rules-modal-card"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body [data-tf-design="editor-rules-modal-card"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="editor-rules-modal-card"].tf-toggle:hover, html:root:root body [data-tf-design="editor-rules-modal-card"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="editor-rules-modal-card"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #000000; color: #F4F4F5; border-color: #000000; }
 html:root:root body [data-tf-design="editor-rules-modal-card"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #000000; border-color: #000000; }
 html:root:root body [data-tf-design="editor-rules-modal-card"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1220,7 +1245,7 @@ html:root:root body #tileTypeStillImages.collect-check input[type="checkbox"]:ch
 html:root:root body #tileTypeStillImages.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body #tileTypeStillImages:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeStillImages:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body #tileTypeStillImages.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #tileTypeStillImages.tf-toggle:hover, html:root:root body #tileTypeStillImages.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #tileTypeStillImages.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeStillImages.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeStillImages.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1252,7 +1277,7 @@ html:root:root body #tileTypePreComps.collect-check input[type="checkbox"]:check
 html:root:root body #tileTypePreComps.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body #tileTypePreComps:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypePreComps:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body #tileTypePreComps.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #tileTypePreComps.tf-toggle:hover, html:root:root body #tileTypePreComps.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #tileTypePreComps.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypePreComps.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypePreComps.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1284,7 +1309,7 @@ html:root:root body #tileTypeAudios.collect-check input[type="checkbox"]:checked
 html:root:root body #tileTypeAudios.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body #tileTypeAudios:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeAudios:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body #tileTypeAudios.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #tileTypeAudios.tf-toggle:hover, html:root:root body #tileTypeAudios.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #tileTypeAudios.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeAudios.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeAudios.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1316,7 +1341,7 @@ html:root:root body #tileTypeDataFiles.collect-check input[type="checkbox"]:chec
 html:root:root body #tileTypeDataFiles.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body #tileTypeDataFiles:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeDataFiles:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body #tileTypeDataFiles.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #tileTypeDataFiles.tf-toggle:hover, html:root:root body #tileTypeDataFiles.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #tileTypeDataFiles.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeDataFiles.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeDataFiles.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1348,7 +1373,7 @@ html:root:root body #tileTypeVideos.collect-check input[type="checkbox"]:checked
 html:root:root body #tileTypeVideos.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body #tileTypeVideos:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeVideos:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body #tileTypeVideos.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #tileTypeVideos.tf-toggle:hover, html:root:root body #tileTypeVideos.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #tileTypeVideos.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeVideos.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeVideos.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1380,7 +1405,7 @@ html:root:root body #tileTypeSolids.collect-check input[type="checkbox"]:checked
 html:root:root body #tileTypeSolids.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body #tileTypeSolids:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeSolids:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body #tileTypeSolids.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #tileTypeSolids.tf-toggle:hover, html:root:root body #tileTypeSolids.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #tileTypeSolids.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeSolids.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileTypeSolids.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1412,7 +1437,7 @@ html:root:root body [data-tf-design="editor-group-ext-toggle"].collect-check inp
 html:root:root body [data-tf-design="editor-group-ext-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body [data-tf-design="editor-group-ext-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-group-ext-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body [data-tf-design="editor-group-ext-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="editor-group-ext-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="editor-group-ext-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="editor-group-ext-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-group-ext-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-group-ext-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1444,7 +1469,7 @@ html:root:root body [data-tf-design="editor-psd-bundles-toggle"].collect-check i
 html:root:root body [data-tf-design="editor-psd-bundles-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body [data-tf-design="editor-psd-bundles-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-psd-bundles-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body [data-tf-design="editor-psd-bundles-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="editor-psd-bundles-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="editor-psd-bundles-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="editor-psd-bundles-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-psd-bundles-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-psd-bundles-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1461,6 +1486,7 @@ html:root:root body [data-tf-design="editor-psd-bundles-toggle"].tf-toggle:not(.
 html:root:root body [data-tf-design="editor-psd-bundles-toggle"].collect-check:active .toggle-slider { background-color: #4ADE80; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-psd-bundles-toggle"].collect-check:active span:not(.toggle-slider) { color: #000000; }
 
+html:root:root body [data-tf-design="editor-catch-others-toggle"] { position: relative; left: 153px; top: -2.5px; }
 html:root:root body [data-tf-design="editor-catch-others-toggle"] { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
 html:root:root body [data-tf-design="editor-catch-others-toggle"] .btn-tile-label { color: #F4F4F5; }
 html:root:root body [data-tf-design="editor-catch-others-toggle"].tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
@@ -1476,7 +1502,7 @@ html:root:root body [data-tf-design="editor-catch-others-toggle"].collect-check 
 html:root:root body [data-tf-design="editor-catch-others-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body [data-tf-design="editor-catch-others-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-catch-others-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body [data-tf-design="editor-catch-others-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="editor-catch-others-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="editor-catch-others-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="editor-catch-others-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-catch-others-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-catch-others-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1508,7 +1534,7 @@ html:root:root body [data-tf-design="editor-source-folder-toggle"].collect-check
 html:root:root body [data-tf-design="editor-source-folder-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body [data-tf-design="editor-source-folder-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-source-folder-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body [data-tf-design="editor-source-folder-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="editor-source-folder-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="editor-source-folder-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="editor-source-folder-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-source-folder-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body [data-tf-design="editor-source-folder-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1540,7 +1566,7 @@ html:root:root body #tileRuleGroupByMainComp.collect-check input[type="checkbox"
 html:root:root body #tileRuleGroupByMainComp.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; font-weight: 600; }
 html:root:root body #tileRuleGroupByMainComp:not(.active):not([aria-pressed="true"]):hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileRuleGroupByMainComp:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F4F4F5; }
-html:root:root body #tileRuleGroupByMainComp.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #tileRuleGroupByMainComp.tf-toggle:hover, html:root:root body #tileRuleGroupByMainComp.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #tileRuleGroupByMainComp.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileRuleGroupByMainComp.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #3F3F46; border-color: #52525B; border-width: 2px; }
 html:root:root body #tileRuleGroupByMainComp.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F4F4F5; }
@@ -1621,7 +1647,7 @@ html:root:root body [data-tf-design="collect-open-project-toggle"].collect-check
 html:root:root body [data-tf-design="collect-open-project-toggle"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body [data-tf-design="collect-open-project-toggle"]:not(.active):not([aria-pressed="true"]):hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-open-project-toggle"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="collect-open-project-toggle"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-open-project-toggle"].tf-toggle:hover, html:root:root body [data-tf-design="collect-open-project-toggle"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-open-project-toggle"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-open-project-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-open-project-toggle"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1801,7 +1827,7 @@ html:root:root body #lblSeparateAudioCategories.collect-check input[type="checkb
 html:root:root body #lblSeparateAudioCategories.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; }
 html:root:root body #lblSeparateAudioCategories:not(.active):not([aria-pressed="true"]):hover { background-color: #18181B; color: #FFFFFF; border-color: #52525B; }
 html:root:root body #lblSeparateAudioCategories:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body #lblSeparateAudioCategories.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #lblSeparateAudioCategories.tf-toggle:hover, html:root:root body #lblSeparateAudioCategories.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #lblSeparateAudioCategories.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #18181B; color: #FFFFFF; border-color: #52525B; }
 html:root:root body #lblSeparateAudioCategories.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #18181B; border-color: #52525B; }
 html:root:root body #lblSeparateAudioCategories.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1824,10 +1850,10 @@ html:root:root body #lblSeparateAudioCategories.tf-toggle:not(.is-disabled):acti
 html:root:root body #lblSeparateAudioCategories.collect-check:active .toggle-slider { background-color: #FCDD61; border-color: #000000; }
 html:root:root body #lblSeparateAudioCategories.collect-check:active span:not(.toggle-slider) { color: #000000; }
 
-html:root:root body #lblNumberAudioCategories { background-color: #18181B; color: #FFFFFF; border-color: #52525B; border-width: 2px; border-radius: 6px; }
+html:root:root body #lblNumberAudioCategories { background-color: #18181B; color: #FFFFFF; border-color: #52525B; border-width: 2px; border-radius: 6px; visibility: hidden; }
 html:root:root body #lblNumberAudioCategories .btn-tile-label { color: #FFFFFF; }
 html:root:root body #lblNumberAudioCategories.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #lblNumberAudioCategories.tf-toggle .tf-toggle__face { border-color: #52525B; border-width: 2px; border-radius: 6px; }
+html:root:root body #lblNumberAudioCategories.tf-toggle .tf-toggle__face { border-color: #52525B; border-width: 2px; border-radius: 6px; visibility: hidden; }
 html:root:root body #lblNumberAudioCategories.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #lblNumberAudioCategories.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #lblNumberAudioCategories.tf-toggle input:disabled + .tf-toggle__face { background-color: #18181B; color: #FFFFFF; }
 html:root:root body #lblNumberAudioCategories.collect-check .toggle-slider { background-color: #18181B; border-color: #52525B; border-width: 2px; border-radius: 6px; }
 html:root:root body #lblNumberAudioCategories.collect-check, html:root:root body #lblNumberAudioCategories.collect-check span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1839,7 +1865,7 @@ html:root:root body #lblNumberAudioCategories.collect-check input[type="checkbox
 html:root:root body #lblNumberAudioCategories.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #000000; }
 html:root:root body #lblNumberAudioCategories:not(.active):not([aria-pressed="true"]):hover { background-color: #18181B; color: #FFFFFF; border-color: #52525B; }
 html:root:root body #lblNumberAudioCategories:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body #lblNumberAudioCategories.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #lblNumberAudioCategories.tf-toggle:hover, html:root:root body #lblNumberAudioCategories.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #lblNumberAudioCategories.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #18181B; color: #FFFFFF; border-color: #52525B; }
 html:root:root body #lblNumberAudioCategories.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #18181B; border-color: #52525B; }
 html:root:root body #lblNumberAudioCategories.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -1997,7 +2023,7 @@ html:root:root body [data-tf-design="collect-tree-checkbox"].collect-check input
 html:root:root body [data-tf-design="collect-tree-checkbox"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body [data-tf-design="collect-tree-checkbox"]:not(.active):not([aria-pressed="true"]):hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-tree-checkbox"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #FFFFFF; }
-html:root:root body [data-tf-design="collect-tree-checkbox"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-tree-checkbox"].tf-toggle:hover, html:root:root body [data-tf-design="collect-tree-checkbox"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-tree-checkbox"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-tree-checkbox"].collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #225CFF; border-color: #000000; }
 html:root:root body [data-tf-design="collect-tree-checkbox"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #FFFFFF; }
@@ -2203,7 +2229,7 @@ html:root:root body [data-tf-design="collect-disk-available-label"].tf-toggle:no
 html:root:root body [data-tf-design="collect-disk-available-label"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-disk-available-label"]:not(.active):not([aria-pressed="true"]):hover { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-disk-available-label"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F2F2F2; }
-html:root:root body [data-tf-design="collect-disk-available-label"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-disk-available-label"].tf-toggle:hover, html:root:root body [data-tf-design="collect-disk-available-label"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-disk-available-label"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-disk-available-label"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-disk-available-label"]:active, html:root:root body input[type="checkbox"]:checked + [data-tf-design="collect-disk-available-label"]:active, html:root:root body .tf-toggle.active [data-tf-design="collect-disk-available-label"]:active { color: #F2F2F2; }
@@ -2224,7 +2250,7 @@ html:root:root body [data-tf-design="collect-original-size-label"].tf-toggle:not
 html:root:root body [data-tf-design="collect-original-size-label"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-original-size-label"]:not(.active):not([aria-pressed="true"]):hover { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-original-size-label"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F2F2F2; }
-html:root:root body [data-tf-design="collect-original-size-label"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-original-size-label"].tf-toggle:hover, html:root:root body [data-tf-design="collect-original-size-label"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-original-size-label"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-original-size-label"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-original-size-label"]:active, html:root:root body input[type="checkbox"]:checked + [data-tf-design="collect-original-size-label"]:active, html:root:root body .tf-toggle.active [data-tf-design="collect-original-size-label"]:active { color: #F2F2F2; }
@@ -2245,7 +2271,7 @@ html:root:root body [data-tf-design="collect-result-size-label"].tf-toggle:not(.
 html:root:root body [data-tf-design="collect-result-size-label"].collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-result-size-label"]:not(.active):not([aria-pressed="true"]):hover { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-result-size-label"]:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #F2F2F2; }
-html:root:root body [data-tf-design="collect-result-size-label"].tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="collect-result-size-label"].tf-toggle:hover, html:root:root body [data-tf-design="collect-result-size-label"].tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body [data-tf-design="collect-result-size-label"].tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-result-size-label"].collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-result-size-label"]:active, html:root:root body input[type="checkbox"]:checked + [data-tf-design="collect-result-size-label"]:active, html:root:root body .tf-toggle.active [data-tf-design="collect-result-size-label"]:active { color: #F2F2F2; }
@@ -2265,13 +2291,13 @@ html:root:root body [data-tf-design="collect-disk-grid"].tf-toggle:active { back
 html:root:root body [data-tf-design="collect-disk-grid"].tf-toggle:not(.is-disabled):active .tf-toggle__face { color: #F2F2F2; }
 html:root:root body [data-tf-design="collect-disk-grid"].collect-check:active span:not(.toggle-slider) { color: #F2F2F2; }
 
-html:root:root body #btnCheckUnused { background-color: #E4E4E7; color: #000000; border-color: #000000; font-weight: 800; line-height: 15px; }
-html:root:root body #btnCheckUnused .btn-tile-label { color: #000000; font-weight: 800; line-height: 15px; }
+html:root:root body #btnCheckUnused { background-color: #E4E4E7; color: #000000; border-color: #000000; font-weight: 800; line-height: 15px; font-size: 12px; }
+html:root:root body #btnCheckUnused .btn-tile-label { color: #000000; font-weight: 800; line-height: 15px; font-size: 12px; }
 html:root:root body #btnCheckUnused.tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
-html:root:root body #btnCheckUnused.tf-toggle .tf-toggle__face { border-color: #000000; font-weight: 800; line-height: 15px; }
+html:root:root body #btnCheckUnused.tf-toggle .tf-toggle__face { border-color: #000000; font-weight: 800; line-height: 15px; font-size: 12px; }
 html:root:root body #btnCheckUnused.tf-toggle:not(.active) input:not(:checked) + .tf-toggle__face, html:root:root body #btnCheckUnused.tf-toggle.is-disabled .tf-toggle__face, html:root:root body #btnCheckUnused.tf-toggle input:disabled + .tf-toggle__face { background-color: #E4E4E7; color: #000000; }
 html:root:root body #btnCheckUnused.collect-check .toggle-slider { background-color: #E4E4E7; border-color: #000000; }
-html:root:root body #btnCheckUnused.collect-check, html:root:root body #btnCheckUnused.collect-check span:not(.toggle-slider) { color: #000000; font-weight: 800; line-height: 15px; }
+html:root:root body #btnCheckUnused.collect-check, html:root:root body #btnCheckUnused.collect-check span:not(.toggle-slider) { color: #000000; font-weight: 800; line-height: 15px; font-size: 12px; }
 html:root:root body #btnCheckUnused:checked, html:root:root body input[type="checkbox"]:checked + #btnCheckUnused, html:root:root body .tf-toggle.active #btnCheckUnused, html:root:root body #btnCheckUnused.active, html:root:root body #btnCheckUnused[aria-pressed="true"] { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
 html:root:root body #btnCheckUnused:checked .btn-tile-label, html:root:root body input[type="checkbox"]:checked + #btnCheckUnused .btn-tile-label, html:root:root body .tf-toggle.active #btnCheckUnused .btn-tile-label, html:root:root body #btnCheckUnused.active .btn-tile-label, html:root:root body #btnCheckUnused[aria-pressed="true"] .btn-tile-label { color: #FFFFFF; }
 html:root:root body #btnCheckUnused.tf-toggle.active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
@@ -2280,7 +2306,7 @@ html:root:root body #btnCheckUnused.collect-check input[type="checkbox"]:checked
 html:root:root body #btnCheckUnused.collect-check input[type="checkbox"]:checked ~ span:not(.toggle-slider) { color: #FFFFFF; }
 html:root:root body #btnCheckUnused:not(.active):not([aria-pressed="true"]):hover { background-color: #F4F4F5; color: #000000; border-color: #000000; }
 html:root:root body #btnCheckUnused:not(.active):not([aria-pressed="true"]):hover .btn-tile-label { color: #000000; }
-html:root:root body #btnCheckUnused.tf-toggle:hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body #btnCheckUnused.tf-toggle:hover, html:root:root body #btnCheckUnused.tf-toggle:not(.active):not([aria-pressed="true"]):hover { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnCheckUnused.tf-toggle:not(.active):not(.is-disabled):hover input[type="checkbox"]:not(:checked):not(:disabled) + .tf-toggle__face { background-color: #F4F4F5; color: #000000; border-color: #000000; }
 html:root:root body #btnCheckUnused.collect-check:hover input[type="checkbox"]:not(:checked) + .toggle-slider { background-color: #F4F4F5; border-color: #000000; }
 html:root:root body #btnCheckUnused.collect-check:hover input[type="checkbox"]:not(:checked) ~ span:not(.toggle-slider) { color: #000000; }
@@ -2305,3 +2331,23 @@ html:root:root body #btnRollbackCancel:active, html:root:root body input[type="c
 html:root:root body #btnRollbackCancel.tf-toggle:active { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
 html:root:root body #btnRollbackCancel.tf-toggle:not(.is-disabled):active .tf-toggle__face { background-color: #225CFF; }
 html:root:root body #btnRollbackCancel.collect-check:active .toggle-slider { background-color: #225CFF; }
+
+html:root:root body [data-tf-design="main-options-section"] { transform: none; }
+html:root:root body [data-tf-design="main-options-section"].tf-toggle { background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="main-options-section"].tf-toggle .tf-toggle__face { transform: none; }
+html:root:root body [data-tf-design="main-options-section"].collect-check .toggle-slider { transform: none; }
+html:root:root body #btnOrganize .tf-btn-icon svg { transform: translate(-13.5px, 0px); }
+html:root:root body #btnOrganize .tf-btn-label, html:root:root body #btnOrganize > .btn-tile-label { transform: translate(2px, 1px); }
+html:root:root body #btnCreateStructure .tf-btn-icon svg { transform: translate(0.5px, -1px); }
+html:root:root body #btnCreateStructure .tf-btn-label, html:root:root body #btnCreateStructure > .btn-tile-label { transform: translate(0px, -4px); }
+html:root:root body #btnOpenCollect .tf-btn-icon svg { transform: translate(0.5px, 1px); }
+html:root:root body #btnOpenCollect .tf-btn-label, html:root:root body #btnOpenCollect > .btn-tile-label { transform: translate(0px, -2px); }
+html:root:root body #btnCheckUnused .tf-btn-icon svg { transform: translate(0.5px, -4px); }
+html:root:root body #btnCheckUnused .tf-btn-label, html:root:root body #btnCheckUnused > .btn-tile-label { transform: translate(1px, -4px); }
+html:root:root body #btnRollback .tf-btn-icon svg { transform: translate(-1px, -0.5px); }
+html:root:root body #btnRollback .tf-btn-label, html:root:root body #btnRollback > .btn-tile-label { transform: translate(-2px, 0.5px); }
+
+html:root:root body [data-tf-design="editor-catch-others-label"] { width: 147px; height: 39px; }
+html:root:root body [data-tf-design="editor-catch-others-label"].tf-toggle { width: 147px; background-color: transparent; border-width: 0px; box-shadow: none; padding: 0px; transform: none; }
+html:root:root body [data-tf-design="editor-catch-others-label"].tf-toggle .tf-toggle__face { width: 100%; height: 39px; }
+html:root:root body [data-tf-design="editor-catch-others-label"].collect-check .toggle-slider { width: 147px; height: 39px; }

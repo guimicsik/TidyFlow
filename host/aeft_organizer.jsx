@@ -101,7 +101,7 @@ $.global.aeft_checkUnusedComps = function (configJsonString) {
     // A checagem de projeto precisa vir ANTES de abrir o grupo de desfazer:
     // app.beginUndoGroup sem projeto aberto lança e o evalScript devolve erro cru.
     if (!app.project) {
-        return '{"success": false, "error": "Nenhum projeto aberto no After Effects."}';
+        return '{"success": false, "errorCode": "NO_PROJECT", "error": "Nenhum projeto aberto no After Effects."}';
     }
 
     app.beginUndoGroup("Verificar Composições");
@@ -452,7 +452,7 @@ $.global.aeft_organizeWithPreset = function (mainCompId, presetJsonString) {
     }
 
     if (!app.project) {
-        return '{"success": false, "error": "Nenhum projeto aberto no After Effects."}';
+        return '{"success": false, "errorCode": "NO_PROJECT", "error": "Nenhum projeto aberto no After Effects."}';
     }
 
     var preset = parseJson(presetJsonString);
@@ -465,7 +465,7 @@ $.global.aeft_organizeWithPreset = function (mainCompId, presetJsonString) {
         if (typeof $.global.aeft_organizeAEProject === "function") {
             return $.global.aeft_organizeAEProject(mainCompId, presetJsonString);
         }
-        return '{"success": false, "error": "Preset invalido: arvore de pastas (tree) ausente."}';
+        return '{"success": false, "errorCode": "INVALID_PRESET", "error": "Preset invalido: arvore de pastas (tree) ausente."}';
     }
 
     var settings = preset.settings || {};
@@ -1542,7 +1542,9 @@ $.global.aeft_organizeWithPreset = function (mainCompId, presetJsonString) {
             "}"
         );
     } catch (err) {
-        return '{"success": false, "error": "' + escapeJsonString(err.toString()) + '"}';
+        var msgStr = err ? err.toString() : "";
+        var codeField = (msgStr.indexOf("Nenhuma composi") !== -1) ? '"errorCode": "NO_SELECTION", ' : "";
+        return '{"success": false, ' + codeField + '"error": "' + escapeJsonString(msgStr) + '"}';
     } finally {
         app.endUndoGroup();
     }
@@ -1570,12 +1572,12 @@ $.global.aeft_createPresetFolderStructure = function (presetJsonString) {
     }
 
     if (!app.project) {
-        return '{"success": false, "error": "Nenhum projeto aberto no After Effects."}';
+        return '{"success": false, "errorCode": "NO_PROJECT", "error": "Nenhum projeto aberto no After Effects."}';
     }
 
     var preset = parseJson(presetJsonString);
     if (!preset || !preset.tree || !preset.tree.length) {
-        return '{"success": false, "error": "O preset selecionado não possui pastas configuradas."}';
+        return '{"success": false, "errorCode": "EMPTY_PRESET_TREE", "error": "O preset selecionado não possui pastas configuradas."}';
     }
 
     var settings = preset.settings || {};
@@ -1870,11 +1872,11 @@ $.global.aeft_rollbackProject = function (saveBefore, backupSnapshotJson) {
     var getFileExtension = $.global.OrgLib.getFileExtension;
 
     if (!app.project) {
-        return '{"success": false, "error": "Nenhum projeto aberto no After Effects."}';
+        return '{"success": false, "errorCode": "NO_PROJECT", "error": "Nenhum projeto aberto no After Effects."}';
     }
 
     if (app.project.numItems === 0) {
-        return '{"success": false, "error": "O projeto está vazio."}';
+        return '{"success": false, "errorCode": "EMPTY_PROJECT", "error": "O projeto está vazio."}';
     }
 
     var shouldSave = (saveBefore === true || saveBefore === "true");

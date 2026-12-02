@@ -498,7 +498,7 @@
     $.global.ppro_collectScan = function (optionsJson) {
         try {
             if (!app.project || !app.project.rootItem) {
-                return '{"success":false,"error":"Nenhum projeto aberto no Premiere Pro."}';
+                return '{"success":false,"errorCode":"NO_PROJECT","error":"Nenhum projeto aberto no Premiere Pro."}';
             }
             var opts = parseOptions(optionsJson);
             var mode = opts.mode || "all";
@@ -707,7 +707,7 @@
 
     $.global.ppro_collectSaveProject = function () {
         try {
-            if (!app.project) return '{"success":false,"error":"Nenhum projeto aberto."}';
+            if (!app.project) return '{"success":false,"errorCode":"NO_PROJECT","error":"Nenhum projeto aberto."}';
             app.project.save();
             return '{"success":true}';
         } catch (err) {
@@ -873,11 +873,11 @@
         try {
             var finalPrprojPath = opts.finalPrprojPath || "";
             if (!finalPrprojPath) {
-                return '{"success":false,"error":"Caminho final do projeto .prproj não informado."}';
+                return '{"success":false,"errorCode":"PRPROJ_PATH_MISSING","error":"Caminho final do projeto .prproj não informado."}';
             }
             var destFile = new File(finalPrprojPath);
             if (!destFile.exists) {
-                return '{"success":false,"error":"Arquivo .prproj coletado não encontrado: ' + esc(destFile.fsName) + '"}';
+                return '{"success":false,"errorCode":"PRPROJ_FILE_MISSING","errorVars":{"path":' + q(destFile.fsName) + '},"error":"Arquivo .prproj coletado não encontrado: ' + esc(destFile.fsName) + '"}';
             }
 
             var origPathLower = normMediaKey(opts.origProjectPath || "");

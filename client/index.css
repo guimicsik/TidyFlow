@@ -153,12 +153,12 @@ body {
 }
 
 /* 3. Toggles de Preferências */
-#chkSaveProject+.tf-toggle__face {
+:where(#chkSaveProject)+.tf-toggle__face {
   font-size: var(--tf-font-size-toggle, 11px);
   font-weight: var(--tf-font-weight-toggle, 600);
 }
 
-#chkDeleteEmptyFolders+.tf-toggle__face {
+:where(#chkDeleteEmptyFolders)+.tf-toggle__face {
   font-size: var(--tf-font-size-toggle, 11px);
   font-weight: var(--tf-font-weight-toggle, 600);
 }
@@ -226,21 +226,45 @@ body {
   border-top: 1px solid #262626;
 }
 
-.app-footer-btn {
-  background: none;
-  border: none;
-  padding: 0;
+.app-footer-text {
   font-family: var(--tf-font-family);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.3px;
   color: #737373;
-  cursor: pointer;
-  transition: color 0.12s ease;
+  user-select: none;
 }
 
-.app-footer-btn:hover {
-  color: #e4e4e7;
+.app-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-footer-gear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--tf-neo-radius-sm, 4px);
+  color: #8f8f8f;
+  cursor: pointer;
+  transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.app-footer-gear-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.app-footer-gear-btn:hover {
+  color: #f4f4f5;
+  background-color: #262626;
+  border-color: #3f3f46;
 }
 
 .update-badge {
@@ -265,13 +289,98 @@ body {
   box-shadow: 2px 2px 0px #000000;
 }
 
-#aboutModalBackdrop {
+#settingsModalBackdrop {
   padding: 6px;
 }
 
-#aboutModalBackdrop [hidden],
+#settingsModalBackdrop [hidden],
 .app-footer [hidden] {
   display: none !important;
+}
+
+.settings-update-actions {
+  margin-top: 8px;
+}
+
+.settings-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.settings-lang-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #e4e4e7;
+  flex-shrink: 0;
+}
+
+.settings-lang-row .tf-select-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.settings-lang-row .tf-select-trigger,
+#btnSaveSettings,
+#btnOpenWebsite.tf-btn--primary,
+.about-version-pill,
+.about-install-btn {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+}
+
+.settings-lang-row .tf-select-chevron {
+  color: #FFFFFF;
+}
+
+.settings-lang-row .tf-select-trigger:hover,
+#btnSaveSettings:hover:not(:disabled),
+#btnOpenWebsite.tf-btn--primary:hover:not(:disabled),
+.about-install-btn:hover:not(:disabled) {
+  background-color: #225CFF;
+  color: #FFFFFF;
+}
+
+#btnCheckUpdate:hover:not(:disabled),
+#btnOpenWebsite.tf-btn--ghost:hover:not(:disabled) {
+  background-color: #225CFF;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+
+#btnCloseSettings:hover:not(:disabled) {
+  background-color: #EF4444;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+
+#btnCloseSettings:active:not(:disabled) {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+
+.settings-about-section {
+  margin-top: 10px;
+}
+
+.settings-credits {
+  font-size: 11px;
+  color: #d4d4d8;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.about-modal-footer {
+  justify-content: space-between;
+}
+
+.settings-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .about-modal-card {
@@ -291,8 +400,8 @@ body {
   font-weight: 800;
   padding: 2px 7px;
   border-radius: var(--tf-neo-radius-sm, 4px);
-  background-color: var(--tf-neo-primary-bg, #3B82F6);
-  color: var(--tf-neo-primary-text, #FFFFFF);
+  background-color: #1D4ED8;
+  color: #FFFFFF;
   border: 1.5px solid var(--tf-neo-border-color, #000000);
 }
 
@@ -329,16 +438,16 @@ body {
 .about-install-btn {
   margin-top: 8px;
   width: 100%;
-  background-color: var(--tf-neo-primary-bg, #3B82F6);
-  color: var(--tf-neo-primary-text, #FFFFFF);
+  background-color: #1D4ED8;
+  color: #FFFFFF;
 }
 
 .about-install-btn:hover:not(:disabled) {
-  background-color: var(--tf-neo-primary-hover, #60A5FA);
+  background-color: #225CFF;
 }
 
 .about-install-btn:active:not(:disabled) {
-  background-color: var(--tf-neo-hero-active, #2563EB);
+  background-color: #2152E5;
 }
 
 .update-progress {
@@ -353,13 +462,18 @@ body {
 .update-progress-bar {
   height: 100%;
   width: 0%;
-  background-color: var(--tf-neo-primary-bg, #3B82F6);
+  background-color: #1D4ED8;
   transition: width 0.15s ease;
 }
 
 .about-modal-footer {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
   gap: 6px;
+}
+
+.about-modal-footer .tf-btn {
+  white-space: nowrap;
 }

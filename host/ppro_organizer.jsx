@@ -905,7 +905,7 @@
     $.global.ppro_checkUnusedComps = function (configJsonString) {
         $.global.ppro_resetSequenceCache();
         if (!app.project || !app.project.rootItem) {
-            return '{"success": false, "error": "Nenhum projeto aberto no Premiere Pro."}';
+            return '{"success": false, "errorCode": "NO_PROJECT", "error": "Nenhum projeto aberto no Premiere Pro."}';
         }
 
         ppro_beginUndoGroup("Verificar Sequências Não Usadas");
@@ -1240,12 +1240,12 @@
     $.global.ppro_organizeWithPreset = function (mainCompId, presetJsonString) {
         $.global.ppro_resetSequenceCache();
         if (!app.project || !app.project.rootItem) {
-            return '{"success": false, "error": "Nenhum projeto aberto no Premiere Pro."}';
+            return '{"success": false, "errorCode": "NO_PROJECT", "error": "Nenhum projeto aberto no Premiere Pro."}';
         }
 
         var preset = parseJson(presetJsonString);
         if (!preset || !preset.tree) {
-            return '{"success": false, "error": "Preset inválido ou sem árvore de pastas."}';
+            return '{"success": false, "errorCode": "INVALID_PRESET", "error": "Preset inválido ou sem árvore de pastas."}';
         }
 
         var settings = preset.settings || {};
@@ -2548,7 +2548,9 @@
                 "}"
             );
         } catch (err) {
-            return '{"success": false, "error": "' + escapeJsonString(err.toString()) + '"}';
+            var msgStr = err ? err.toString() : "";
+            var codeField = (msgStr.indexOf("Nenhuma sequ") !== -1) ? '"errorCode": "NO_SELECTION", ' : "";
+            return '{"success": false, ' + codeField + '"error": "' + escapeJsonString(msgStr) + '"}';
         } finally {
             ppro_endUndoGroup();
         }
@@ -2560,12 +2562,12 @@
     $.global.ppro_createPresetFolderStructure = function (presetJsonString) {
         $.global.ppro_resetSequenceCache();
         if (!app.project || !app.project.rootItem) {
-            return '{"success": false, "error": "Nenhum projeto aberto no Premiere Pro."}';
+            return '{"success": false, "errorCode": "NO_PROJECT", "error": "Nenhum projeto aberto no Premiere Pro."}';
         }
 
         var preset = parseJson(presetJsonString);
         if (!preset || !preset.tree || !preset.tree.length) {
-            return '{"success": false, "error": "O preset selecionado não possui pastas configuradas."}';
+            return '{"success": false, "errorCode": "EMPTY_PRESET_TREE", "error": "O preset selecionado não possui pastas configuradas."}';
         }
 
         var settings = preset.settings || {};
@@ -2862,7 +2864,7 @@
 
     $.global.ppro_rollbackProject = function (saveBefore, backupSnapshotJson) {
         if (!app.project || !app.project.rootItem) {
-            return '{"success": false, "error": "Nenhum projeto aberto no Premiere Pro."}';
+            return '{"success": false, "errorCode": "NO_PROJECT", "error": "Nenhum projeto aberto no Premiere Pro."}';
         }
 
         var shouldSave = (saveBefore === true || saveBefore === "true");

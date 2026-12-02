@@ -180,14 +180,14 @@
 
   /* Preset Builder: Toolbar de Ícones do Topo (Totalmente Desacoplada do Rodapé) */
   --tf-toolbar-icon-bg: #262626;
-  --tf-toolbar-icon-hover: #3E84F6;
-  --tf-toolbar-icon-active: #1e1e1e;
+  --tf-toolbar-icon-hover: #225CFF;
+  --tf-toolbar-icon-active: #225CFF;
   --tf-toolbar-icon-text: #E4E4E7;
 
   /* Preset Builder: Botão Fechar do Rodapé */
-  --tf-btn-close-bg: #EF4444;
-  --tf-btn-close-hover: #DC2626;
-  --tf-btn-close-active: #B91C1C;
+  --tf-btn-close-bg: #DC2626;
+  --tf-btn-close-hover: #EF4444;
+  --tf-btn-close-active: #DC2626;
   --tf-btn-close-text: #FFFFFF;
 
   /* Preset Builder: Botões Independentes de Numeração por Pasta (01_ / OFF) */

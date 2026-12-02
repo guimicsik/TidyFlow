@@ -138,35 +138,46 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--tf-toolbar-icon-bg, #262626) !important;
-  color: var(--tf-toolbar-icon-text, #E4E4E7) !important;
-  border: var(--tf-neo-border-w, 2px) solid var(--tf-neo-border-color, #000000) !important;
-  border-radius: var(--tf-neo-radius-sm, 4px) !important;
+  background-color: var(--tf-toolbar-icon-bg, #262626);
+  color: var(--tf-toolbar-icon-text, #E4E4E7);
+  border: var(--tf-neo-border-w, 2px) solid var(--tf-neo-border-color, #000000);
+  border-radius: var(--tf-neo-radius-sm, 4px);
 }
 
-.preset-icon-btn:hover {
-  background-color: var(--tf-toolbar-icon-hover, #3E84F6) !important;
+.preset-icon-btn:hover:not(:disabled) {
+  background-color: var(--tf-toolbar-icon-hover, #225CFF);
 }
 
-.preset-icon-btn:active {
-  background-color: var(--tf-toolbar-icon-active, #1e1e1e) !important;
+.preset-icon-btn:active:not(:disabled) {
+  background-color: var(--tf-toolbar-icon-active, #225CFF);
 }
 
+#btnDeletePreset {
+  background-color: var(--tf-btn-close-bg, #DC2626);
+  color: var(--tf-btn-close-text, #FFFFFF);
+}
 
+#btnDeletePreset:hover:not(:disabled) {
+  background-color: var(--tf-btn-close-hover, #EF4444);
+}
+
+#btnDeletePreset:active:not(:disabled) {
+  background-color: var(--tf-btn-close-active, #DC2626);
+}
 
 #btnCloseModal {
-  background-color: var(--tf-btn-close-bg, #EF4444) !important;
-  color: var(--tf-btn-close-text, #FFFFFF) !important;
-  border: var(--tf-neo-border-w, 2px) solid var(--tf-neo-border-color, #000000) !important;
-  border-radius: var(--tf-neo-radius, 6px) !important;
+  background-color: var(--tf-btn-close-bg, #DC2626);
+  color: var(--tf-btn-close-text, #FFFFFF);
+  border: var(--tf-neo-border-w, 2px) solid var(--tf-neo-border-color, #000000);
+  border-radius: var(--tf-neo-radius, 6px);
 }
 
-#btnCloseModal:hover {
-  background-color: var(--tf-btn-close-hover, #DC2626) !important;
+#btnCloseModal:hover:not(:disabled) {
+  background-color: var(--tf-btn-close-hover, #EF4444);
 }
 
-#btnCloseModal:active {
-  background-color: var(--tf-btn-close-active, #B91C1C) !important;
+#btnCloseModal:active:not(:disabled) {
+  background-color: var(--tf-btn-close-active, #DC2626);
 }
 
 

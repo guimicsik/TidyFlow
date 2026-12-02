@@ -64,8 +64,13 @@
 
   var isPPro = false;
   try { isPPro = csInterface.getHostEnvironment().appId === "PPRO"; } catch (eHost) { }
-  var compWord = isPPro ? "sequência" : "composição";
-  var compWordPlural = isPPro ? "sequências" : "composições";
+  var i18n = window.TidyFlowI18n || null;
+  function t(key, vars) {
+    return i18n ? i18n.t(key, vars, csInterface) : key;
+  }
+  function getTargetWord() {
+    return t(isPPro ? "collect.target_seq" : "collect.target_comp");
+  }
 
   var state = {
     scan: null,
@@ -306,8 +311,8 @@
     btn.type = "button";
     btn.className = "collect-tree-chevron-btn";
     btn.setAttribute("data-tf-design", "collect-tree-chevron");
-    btn.title = isCollapsed ? "Expandir pasta" : "Recolher pasta";
-    btn.setAttribute("aria-label", isCollapsed ? "Expandir pasta" : "Recolher pasta");
+    btn.title = t(isCollapsed ? "collect.expand_folder_title" : "collect.collapse_folder_title");
+    btn.setAttribute("aria-label", btn.title);
     btn.innerHTML = '<svg class="collect-chevron-icon' + (isCollapsed ? ' is-collapsed' : '') + '" viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M6 3.5l4.5 4.5-4.5 4.5"/>' +
       '</svg>';
@@ -334,7 +339,11 @@
       folderRow.className = "collect-tree-row collect-tree-row--folder";
       folderRow.setAttribute("data-tf-design", "collect-tree-folder-row");
       folderRow.style.paddingLeft = (6 + level * 18) + "px";
-      folderRow.title = folderNode.name + " (" + counts.selected + "/" + counts.total + " selecionadas)";
+      folderRow.title = t("collect.folder_selected_title", {
+        name: folderNode.name,
+        selected: counts.selected,
+        total: counts.total
+      });
 
       // Chevron
       var chevronBtn = createChevronIcon(isCollapsed);
@@ -430,7 +439,7 @@
       itemRow.className = "collect-tree-row collect-tree-row--item";
       itemRow.setAttribute("data-tf-design", "collect-tree-item-row");
       itemRow.style.paddingLeft = (6 + level * 18) + "px";
-      itemRow.title = target.name || (compWord + " " + target.id);
+      itemRow.title = target.name || (getTargetWord() + " " + target.id);
 
       // Espaçador do chevron
       var spacer = document.createElement("span");
@@ -468,7 +477,7 @@
       var compName = document.createElement("span");
       compName.className = "collect-tree-name";
       compName.setAttribute("data-tf-design", "collect-tree-comp-name");
-      compName.textContent = target.name || (compWord + " " + target.id);
+      compName.textContent = target.name || (getTargetWord() + " " + target.id);
       itemRow.appendChild(compName);
 
       container.appendChild(itemRow);
@@ -483,7 +492,7 @@
     if (!state.targets || state.targets.length === 0) {
       var emptyDiv = document.createElement("div");
       emptyDiv.className = "collect-target-empty";
-      emptyDiv.textContent = "Nenhuma " + compWord + " encontrada no projeto.";
+      emptyDiv.textContent = t("collect.empty_targets", { target: getTargetWord() });
       targetList.appendChild(emptyDiv);
       return;
     }
@@ -599,11 +608,11 @@
 
   function runScan(opts, callback) {
     if (state.isClosing) {
-      if (typeof callback === "function") callback({ success: false, error: "Fechando" });
+      if (typeof callback === "function") callback({ success: false, error: t("collect.err_closing") });
       return;
     }
     if (!window.__adobe_cep__) {
-      callback({ success: false, error: "Abra esta janela dentro do After Effects ou Premiere Pro." });
+      callback({ success: false, error: t("collect.err_no_cep") });
       return;
     }
     var scanPayload = {
@@ -617,7 +626,7 @@
     csInterface.evalScript("$.global.collectScan('" + payloadStr + "')", function (res) {
       if (state.isClosing) return;
       var parsed = null;
-      try { parsed = JSON.parse(res); } catch (e) { parsed = { success: false, error: "Resposta inválida do host: " + res }; }
+      try { parsed = JSON.parse(res); } catch (e) { parsed = { success: false, error: t("collect.err_invalid_host_res", { res: res }) }; }
       callback(parsed);
     });
   }
@@ -634,27 +643,27 @@
 
     var warnings = [];
     if (!scan.projectSaved) {
-      warnings.push("Salve o projeto antes de coletar.");
+      warnings.push(t("collect.warn_save_before"));
       state.blocked = true;
     }
 
     if (opts.excludeUnused && opts.selectedTargetIds && opts.selectedTargetIds.length === 0) {
-      warnings.push("Nenhuma " + compWord + " selecionada na lista acima.");
+      warnings.push(t("collect.warn_no_target_selected", { target: getTargetWord() }));
       state.blocked = true;
     }
 
     if (!est) {
       if (valResultingSize) {
-        valResultingSize.textContent = state.isEstimating ? "Calculando..." : "--";
+        valResultingSize.textContent = state.isEstimating ? t("collect.calculating") : "--";
       }
     } else {
       var size = CollectEngine.formatBytes(est.totalBytes);
       if (valResultingSize) {
         valResultingSize.textContent = size;
       }
-      if (est.offlineItems) warnings.push(est.offlineItems + " item(ns) offline no projeto.");
+      if (est.offlineItems) warnings.push(t("collect.warn_offline_items", { count: est.offlineItems }));
       if (est.missingFiles && est.missingFiles.length) {
-        warnings.push(est.missingFiles.length + " arquivo(s) não encontrados no disco.");
+        warnings.push(t("collect.warn_missing_files", { count: est.missingFiles.length }));
       }
       if (est.error) warnings.push(est.error);
     }
@@ -672,9 +681,9 @@
     state.estimate = null;
     state.isEstimating = false;
     if (collectProgressBox) collectProgressBox.classList.add("is-hidden");
-    btnCancel.textContent = "Cancelar";
+    btnCancel.textContent = t("collect.btn_cancel");
     if (engine) engine.cancel();
-    if (valResultingSize) valResultingSize.textContent = "Calculando...";
+    if (valResultingSize) valResultingSize.textContent = t("collect.calculating");
     if (!state.scan) {
       btnCollect.disabled = true;
     } else {
@@ -687,7 +696,8 @@
         state.scan = null;
         state.isEstimating = false;
         if (valResultingSize) valResultingSize.textContent = "--";
-        setStatus((scan && scan.error) || "Falha ao analisar o projeto.", true);
+        var scanErr = i18n ? i18n.translateHostError(scan, csInterface, "collect.err_scan_failed") : ((scan && scan.error) || t("collect.err_scan_failed"));
+        setStatus(scanErr, true);
         return;
       }
       state.scan = scan;
@@ -702,7 +712,7 @@
           if (tObj.selected) hasExplicitSelected = true;
           state.targets.push({
             id: String(tObj.id || tObj.sequenceID || i),
-            name: String(tObj.name || (compWord + " " + (i + 1))),
+            name: String(tObj.name || (getTargetWord() + " " + (i + 1))),
             selected: Boolean(tObj.selected),
             label: typeof tObj.label === "number" ? tObj.label : 0,
             folders: Array.isArray(tObj.folders) ? tObj.folders : [],
@@ -745,7 +755,7 @@
         try { origBytes += nodeModule.fs.statSync(scan.projectPath).size; } catch (ePrjStat) { }
       }
       if (valOriginalSize) {
-        valOriginalSize.textContent = origBytes > 0 ? CollectEngine.formatBytes(origBytes) : "Desconhecido";
+        valOriginalSize.textContent = origBytes > 0 ? CollectEngine.formatBytes(origBytes) : t("collect.unknown");
       }
 
       state.isEstimating = !!engine;
@@ -761,7 +771,7 @@
         if (state.isClosing || token !== state.token) return;
         state.isEstimating = false;
         if (err && err.canceled) return;
-        setStatus("Falha ao calcular o tamanho: " + err, true);
+        setStatus(t("collect.err_estimate_failed", { error: err }), true);
       });
     });
   }
@@ -788,7 +798,7 @@
       if (state.isClosing || token !== state.token) return;
       state.isEstimating = false;
       if (err && err.canceled) return;
-      setStatus("Falha ao calcular o tamanho: " + err, true);
+      setStatus(t("collect.err_estimate_failed", { error: err }), true);
     });
   }
 
@@ -810,11 +820,11 @@
       var res = null;
       try {
         res = window.cep.fs.showSaveDialogEx(
-          "Salvar Pasta do Collect",
+          t("collect.dialog_title"),
           defaultDir || "",
           [],
           defaultFolderName || "Projeto_Collect",
-          "Pasta do Collect"
+          t("collect.dialog_folder_type")
         );
       } catch (eDialog) {
         res = null;
@@ -829,7 +839,7 @@
     }
 
     if (window.__adobe_cep__) {
-      var escapedPrompt = "Salvar Pasta do Collect".replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      var escapedPrompt = t("collect.dialog_title").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
       var escapedDir = (defaultDir || "").replace(/\\/g, "/").replace(/'/g, "\\'");
       var escapedName = (defaultFolderName || "Projeto_Collect").replace(/\\/g, "/").replace(/'/g, "\\'");
       csInterface.evalScript("$.global.collectSaveDialog('" + escapedPrompt + "', '" + escapedDir + "', '" + escapedName + "')", function (raw) {
@@ -937,7 +947,7 @@
       clearTimeout(autoRefreshTimer);
       autoRefreshTimer = null;
       btnCollect.disabled = true;
-      setStatus("Sincronizando seleção antes de coletar...", false);
+      setStatus(t("collect.status_syncing"), false);
       runScan(effectiveOptions(), function (freshScan) {
         if (freshScan && freshScan.success) {
           state.scan = freshScan;
@@ -980,7 +990,7 @@
 
       btnCollect.disabled = true;
       btnCancel.disabled = true;
-      setStatus("Iniciando coleta...", false);
+      setStatus(t("collect.status_starting"), false);
 
       if (opts.reportOnly) {
         var offlineCount = 0;
@@ -996,7 +1006,7 @@
           hostName: hostAppLabel,
           projectPath: scan.projectPath,
           destPath: rootPath,
-          modeLabel: (opts.excludeUnused ? "Clipes Usados" : "Tudo") + " (Apenas Relatório)",
+          modeLabel: t(opts.excludeUnused ? "report.mode_used" : "report.mode_all") + " " + t("report.mode_report_only"),
           collectedCount: 0,
           totalBytes: 0,
           offlineCount: offlineCount,
@@ -1005,7 +1015,7 @@
           comments: opts.comments,
           files: []
         };
-        var reportContent = CollectEngine.buildReportText(reportData);
+        var reportContent = CollectEngine.buildReportText(reportData, t);
 
         try {
           if (node && node.fs) {
@@ -1018,10 +1028,10 @@
           revealFolderDirectly(rootPath);
         }
 
-        setStatus("Relatório salvo em: " + rootPath + "/Report.txt", false);
+        setStatus(t("collect.status_report_saved", { path: rootPath + "/Report.txt" }), false);
         btnCollect.disabled = false;
         btnCancel.disabled = false;
-        btnCancel.textContent = "Fechar";
+        btnCancel.textContent = t("collect.btn_close");
         return;
       }
 
@@ -1042,7 +1052,7 @@
         if (node && node.fs) {
           rootPathExistedBefore = node.fs.existsSync(rootPath);
           if (rootPathExistedBefore && node.fs.readdirSync(rootPath).length > 0) {
-            setStatus("A pasta de destino já existe e não está vazia. Escolha uma nova pasta.", true);
+            setStatus(t("collect.err_dest_not_empty"), true);
             btnCollect.disabled = false;
             btnCancel.disabled = false;
             return;
@@ -1054,7 +1064,7 @@
           node.fs.writeFileSync(rootPath + "/.collect_in_progress", "Em andamento: " + new Date().toISOString(), "utf8");
         }
       } catch (eDir) {
-        setStatus("Falha ao criar pastas de destino: " + eDir.message, true);
+        setStatus(t("collect.err_create_dest", { error: eDir.message }), true);
         btnCollect.disabled = false;
         btnCancel.disabled = false;
         return;
@@ -1066,14 +1076,14 @@
         if (opts.previewFiles) {
           var vPrev = node.path.join(prjDir, "Adobe Premiere Pro Video Previews");
           if (node.fs.existsSync(vPrev)) {
-            setStatus("Copiando arquivos de Preview de vídeo...", false);
+            setStatus(t("collect.status_copying_previews"), false);
             copyDirRecursiveSync(node, vPrev, node.path.join(rootPath, "Adobe Premiere Pro Video Previews"));
           }
         }
         if (opts.audioConform) {
           var aPrev = node.path.join(prjDir, "Adobe Premiere Pro Audio Previews");
           if (node.fs.existsSync(aPrev)) {
-            setStatus("Copiando arquivos de conformidade de áudio...", false);
+            setStatus(t("collect.status_copying_audio_conform"), false);
             copyDirRecursiveSync(node, aPrev, node.path.join(rootPath, "Adobe Premiere Pro Audio Previews"));
           }
           var mCache = node.path.join(prjDir, "Media Cache");
@@ -1087,13 +1097,13 @@
       state.copyCanceled = false;
       btnCollect.disabled = true;
       btnCancel.disabled = false;
-      btnCancel.textContent = "Cancelar";
+      btnCancel.textContent = t("collect.btn_cancel");
 
       if (collectProgressBox) {
         collectProgressBox.classList.remove("is-hidden");
         collectProgressBar.style.width = "0%";
         collectPercent.textContent = "0%";
-        collectEta.textContent = "Tempo restante estimado: calculando...";
+        collectEta.textContent = t("collect.eta_calculating");
       }
 
       var index = 0;
@@ -1124,8 +1134,8 @@
 
       function handleCopyCanceled() {
         state.isCopying = false;
-        setStatus("Cancelando e limpando arquivos parciais...", false);
-        if (collectEta) collectEta.textContent = "Coleta cancelada";
+        setStatus(t("collect.status_canceling"), false);
+        if (collectEta) collectEta.textContent = t("collect.eta_canceled");
 
         try {
           if (node && node.fs) {
@@ -1157,10 +1167,10 @@
           }
         } catch (eM) { }
 
-        setStatus("Operação cancelada: os arquivos parciais copiados foram removidos.", false);
+        setStatus(t("collect.status_canceled_done"), false);
         btnCollect.disabled = false;
         btnCancel.disabled = false;
-        btnCancel.textContent = "Fechar";
+        btnCancel.textContent = t("collect.btn_close");
       }
 
       function copyNext() {
@@ -1192,7 +1202,7 @@
           var etaFn = (CollectEngine && typeof CollectEngine.formatTimeRemaining === "function")
             ? CollectEngine.formatTimeRemaining
             : function (s) { return s + " s"; };
-          collectEta.textContent = "Tempo restante estimado: " + etaFn(secRemaining);
+          collectEta.textContent = t("collect.eta_value", { eta: etaFn(secRemaining, t) });
         }
 
         var fileBase = pair.src.substring(Math.max(pair.src.lastIndexOf("/"), pair.src.lastIndexOf("\\")) + 1);
@@ -1209,7 +1219,7 @@
             if (srcStat && srcStat.size) {
               sizeText = " (" + CollectEngine.formatBytes(srcStat.size) + ")";
             }
-            setStatus("Copiando: \"" + fileBase + "\"" + sizeText + "...", false);
+            setStatus(t("collect.status_copying_file", { file: fileBase, size: sizeText }), false);
 
             var destDir = node.path.dirname(pair.dest);
             if (!node.fs.existsSync(destDir)) node.fs.mkdirSync(destDir, { recursive: true });
@@ -1255,7 +1265,7 @@
           hostName: hostAppLabel,
           projectPath: scan.projectPath,
           destPath: rootPath,
-          modeLabel: (opts.excludeUnused ? "Clipes Usados" : "Tudo") + (opts.reduceProject ? " (Reduzir Projeto: Sim)" : ""),
+          modeLabel: t(opts.excludeUnused ? "report.mode_used" : "report.mode_all") + (opts.reduceProject ? " " + t("report.mode_reduced") : ""),
           collectedCount: copiedCount,
           totalBytes: totalBytesCopied,
           offlineCount: offlineTotal,
@@ -1264,7 +1274,7 @@
           comments: opts.comments,
           files: collectedFileRelList
         };
-        var reportContent = CollectEngine.buildReportText(reportData);
+        var reportContent = CollectEngine.buildReportText(reportData, t);
 
         try {
           if (node && node.fs) {
@@ -1305,11 +1315,11 @@
           revealFolderDirectly(rootPath);
         }
 
-        setStatus("Projeto e " + copiedCount + " arquivo(s) salvos em: " + rootPath, false);
-        if (collectEta) collectEta.textContent = "Concluído";
+        setStatus(t("collect.status_done", { count: copiedCount, path: rootPath }), false);
+        if (collectEta) collectEta.textContent = t("collect.eta_done");
         btnCollect.disabled = false;
         btnCancel.disabled = false;
-        btnCancel.textContent = "Fechar";
+        btnCancel.textContent = t("collect.btn_close");
       }
 
       function cleanupCreatedAndFail(errorMsg) {
@@ -1349,15 +1359,15 @@
         btnCancel.disabled = true;
         if (collectProgressBar) collectProgressBar.style.width = "100%";
         if (collectPercent) collectPercent.textContent = "100%";
-        if (collectEta) collectEta.textContent = "Finalizando projeto...";
+        if (collectEta) collectEta.textContent = t("collect.eta_finalizing");
 
         if (isPPro) {
-          setStatus("Salvando projeto original...", false);
+          setStatus(t("collect.status_saving_orig"), false);
           csInterface.evalScript("$.global.collectSaveProject()", function (resSaveOrig) {
             var saveOrigOk = false;
             try { saveOrigOk = JSON.parse(resSaveOrig).success; } catch (eSO) { }
             if (!saveOrigOk) {
-              cleanupCreatedAndFail("Falha ao salvar o projeto original: " + resSaveOrig);
+              cleanupCreatedAndFail(t("collect.err_save_orig", { error: resSaveOrig }));
               return;
             }
 
@@ -1365,10 +1375,10 @@
             if (!/\.prproj$/i.test(prprojFileName)) prprojFileName += ".prproj";
             var finalPrprojPath = rootPath + "/" + prprojFileName;
 
-            setStatus("Atualizando referências de mídia e proxy no .prproj...", false);
+            setStatus(t("collect.status_rewriting_prproj"), false);
             try {
               if (!node || !node.fs || !node.zlib) {
-                throw new Error("Módulos Node (fs/zlib) indisponíveis na janela CEP.");
+                throw new Error(t("collect.err_node_unavailable"));
               }
               var rawBuf = node.fs.readFileSync(scan.projectPath);
               var isGzip = rawBuf.length >= 2 && rawBuf[0] === 0x1f && rawBuf[1] === 0x8b;
@@ -1385,7 +1395,7 @@
               node.fs.writeFileSync(finalPrprojPath, outBuf);
               newlyCopiedDestList.push(finalPrprojPath);
             } catch (ePrproj) {
-              cleanupCreatedAndFail("Falha ao reescrever caminhos no .prproj: " + (ePrproj.message || ePrproj));
+              cleanupCreatedAndFail(t("collect.err_rewrite_prproj", { error: (ePrproj.message || ePrproj) }));
               return;
             }
 
@@ -1412,8 +1422,8 @@
 
             setStatus(
               opts.reduceProject
-                ? (shouldOpenCollected ? "Abrindo cópia coletada e reduzindo projeto..." : "Reduzindo projeto coletado e restaurando projeto atual...")
-                : "Abrindo projeto coletado...",
+                ? t(shouldOpenCollected ? "collect.status_open_and_reduce" : "collect.status_reduce_and_restore")
+                : t("collect.status_opening_collected"),
               false
             );
 
@@ -1438,7 +1448,7 @@
               var finalOk = false;
               try { finalOk = JSON.parse(resFinal).success; } catch (eFinPPro) { }
               if (!finalOk && resFinal && resFinal !== "undefined" && resFinal !== "EvalScript error.") {
-                cleanupCreatedAndFail("Falha ao finalizar projeto no Premiere Pro: " + resFinal);
+                cleanupCreatedAndFail(t("collect.err_finalize_ppro", { error: resFinal }));
                 return;
               }
               completeCollectSuccess();
@@ -1448,7 +1458,7 @@
         }
 
         // Fluxo After Effects (.aepx intermediário em %TEMP%\TidyFlow)
-        setStatus("Gravando cópia .aepx...", false);
+        setStatus(t("collect.status_saving_aepx"), false);
 
         var tempDir = "";
         try {
@@ -1466,11 +1476,11 @@
             var saveOk = false;
             try { saveOk = JSON.parse(resSave).success; } catch (e) { }
             if (!saveOk) {
-              cleanupAndFail("Falha ao salvar cópia .aepx: " + resSave);
+              cleanupAndFail(t("collect.err_save_aepx", { error: resSave }));
               return;
             }
 
-            setStatus("Reescrevendo caminhos no projeto XML...", false);
+            setStatus(t("collect.status_rewriting_aepx"), false);
             try {
               if (node && node.fs) {
                 var xmlText = node.fs.readFileSync(aepxPath, "utf8");
@@ -1478,13 +1488,13 @@
                 node.fs.writeFileSync(aepxPath, rewrittenXml, "utf8");
               }
             } catch (eXml) {
-              cleanupAndFail("Falha ao reescrever caminhos no .aepx: " + eXml.message);
+              cleanupAndFail(t("collect.err_rewrite_aepx", { error: eXml.message }));
               return;
             }
 
             writeReportAndClearMarker();
 
-            setStatus("Finalizando projeto no After Effects...", false);
+            setStatus(t("collect.status_finalizing_ae"), false);
             var compIdsList = opts.selectedTargetIds || [];
             var shouldOpenAeCollected = (opts.postAction === "openCollected");
             var finalizeOpts = {
@@ -1502,7 +1512,7 @@
               var finalOk = false;
               try { finalOk = JSON.parse(resFinal).success; } catch (eFin) { }
               if (!finalOk) {
-                cleanupAndFail("Falha ao finalizar projeto no host: " + resFinal);
+                cleanupAndFail(t("collect.err_finalize_host", { error: resFinal }));
                 return;
               }
               completeCollectSuccess();
@@ -1513,20 +1523,20 @@
 
       function cleanupAndFail(errorMsg) {
         state.isCopying = false;
-        if (collectEta) collectEta.textContent = "Falha na coleta";
+        if (collectEta) collectEta.textContent = t("collect.eta_failed");
         setStatus(errorMsg, true);
         btnCollect.disabled = false;
         btnCancel.disabled = false;
-        btnCancel.textContent = "Fechar";
+        btnCancel.textContent = t("collect.btn_close");
       }
 
       copyNext();
     } catch (errCollect) {
       state.isCopying = false;
-      setStatus("Erro na coleta: " + ((errCollect && errCollect.message) || errCollect), true);
+      setStatus(t("collect.err_generic", { error: ((errCollect && errCollect.message) || errCollect) }), true);
       btnCollect.disabled = false;
       btnCancel.disabled = false;
-      btnCancel.textContent = "Fechar";
+      btnCancel.textContent = t("collect.btn_close");
     }
   }
 
@@ -1567,7 +1577,7 @@
   btnCancel.addEventListener("click", function () {
     if (state.isCopying) {
       state.copyCanceled = true;
-      setStatus("Cancelando coleta...", false);
+      setStatus(t("collect.status_canceling_short"), false);
       btnCancel.disabled = true;
       return;
     }
@@ -1587,7 +1597,7 @@
     }
     if (state.isCopying) {
       state.copyCanceled = true;
-      setStatus("Cancelando coleta...", false);
+      setStatus(t("collect.status_canceling_short"), false);
       btnCancel.disabled = true;
       return;
     }
@@ -1648,12 +1658,27 @@
   setTimeout(function () { triggerWin32Resize(600, 750); }, 300);
   setTimeout(function () { triggerWin32Resize(600, 750); }, 800);
 
+  function applyHostTexts() {
+    if (lblTargetTitle) {
+      var targetKey = isPPro ? "collect.targets_ppro" : "collect.targets_ae";
+      lblTargetTitle.setAttribute("data-i18n", targetKey);
+      lblTargetTitle.textContent = t(targetKey);
+    }
+  }
+
   if (isPPro) {
     document.body.classList.add("is-ppro");
-    lblTargetTitle.textContent = "Sequências";
   } else {
     document.body.classList.add("is-aeft");
-    lblTargetTitle.textContent = "Composições";
+  }
+  applyHostTexts();
+  if (i18n) {
+    i18n.applyToDOM(document, csInterface);
+    i18n.onLanguageChanged(csInterface, function () {
+      applyHostTexts();
+      renderTargetsList();
+      renderSummary();
+    });
   }
 
   var resizeSnapTimer = null;

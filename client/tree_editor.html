@@ -14,20 +14,20 @@
 <!-- Barra Superior: Seleção e Ações de Preset -->
   <div class="top-bar" data-tf-design="editor-top-bar">
     <div class="preset-selector-group" data-tf-design="editor-preset-selector-group">
-      <span class="preset-label" data-tf-design="editor-preset-label">Preset:</span>
+      <span class="preset-label" data-tf-design="editor-preset-label" data-i18n="editor.preset_label">Preset:</span>
       <select id="presetSelect" class="select-input"><option value="Default Clean">[Default]</option><option value="Motion Design Copy">Motion Design Copy</option></select>
-      <button type="button" id="btnRenamePreset" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Renomear este preset" aria-label="Renomear preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
-      <button type="button" id="btnDeletePreset" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Excluir este preset de usuário" aria-label="Excluir preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"></path></svg></button>
-      <span id="badgeBuiltIn" class="badge-builtin" style="display: none;">Padrão</span>
-      <span id="badgeUnsaved" class="badge-unsaved" style="display: inline-block;">Não salvo*</span>
+      <button type="button" id="btnRenamePreset" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Renomear este preset" data-i18n-title="editor.btn_rename_title" aria-label="Renomear preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+      <button type="button" id="btnDeletePreset" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Excluir este preset de usuário" data-i18n-title="editor.btn_delete_title" aria-label="Excluir preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m5 4v6m4-6v6"></path></svg></button>
+      <span id="badgeBuiltIn" class="badge-builtin" style="display: none;" data-i18n="editor.badge_builtin">Padrão</span>
+      <span id="badgeUnsaved" class="badge-unsaved" style="display: inline-block;" data-i18n="editor.badge_unsaved">Não salvo*</span>
     </div>
 
     <div class="preset-actions" data-tf-design="editor-preset-actions">
-      <button type="button" id="btnSaveAsPreset" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Salvar estrutura como um novo Preset" aria-label="Salvar novo preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2m6-5v6m-3-3h6"></path></svg></button>
-      <button type="button" id="btnResetDefault" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Restaurar o preset padrão de fábrica" aria-label="Restaurar padrão"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"></path></svg></button>
-      <button type="button" id="btnImportJson" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Importar arquivo .json de preset" aria-label="Importar preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"></path></svg></button>
-      <button type="button" id="btnExportJson" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Exportar preset atual para .json" aria-label="Exportar preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M8 8l4-4 4 4M4 17v3h16v-3"></path></svg></button>
-      <button type="button" id="btnOpenPresetsFolder" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Abrir pasta de Presets no Explorer/Finder" aria-label="Abrir pasta de presets"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"></path></svg></button>
+      <button type="button" id="btnSaveAsPreset" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Salvar estrutura como um novo Preset" data-i18n-title="editor.btn_save_as_title" aria-label="Salvar novo preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2m6-5v6m-3-3h6"></path></svg></button>
+      <button type="button" id="btnResetDefault" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Restaurar o preset padrão de fábrica" data-i18n-title="editor.btn_reset_title" aria-label="Restaurar padrão"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"></path></svg></button>
+      <button type="button" id="btnImportJson" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Importar arquivo .json de preset" data-i18n-title="editor.btn_import_title" aria-label="Importar preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"></path></svg></button>
+      <button type="button" id="btnExportJson" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Exportar preset atual para .json" data-i18n-title="editor.btn_export_title" aria-label="Exportar preset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M8 8l4-4 4 4M4 17v3h16v-3"></path></svg></button>
+      <button type="button" id="btnOpenPresetsFolder" class="tf-btn tf-btn--ghost tf-btn--xs preset-icon-btn" title="Abrir pasta de Presets no Explorer/Finder" data-i18n-title="editor.btn_open_folder_title" aria-label="Abrir pasta de presets"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h7l2 2h9v11H3z"></path></svg></button>
       <input type="file" id="hiddenFileInput" accept=".json,application/json" style="display: none;">
     </div>
   </div>
@@ -35,30 +35,30 @@
   <!-- Área Principal: Editor Visual da Árvore de Pastas -->
   <div class="tree-workspace" data-tf-design="editor-workspace">
     <div class="tree-toolbar" data-tf-design="editor-toolbar">
-      <span id="treeToolbarTitle" class="tree-toolbar-title">Estrutura da Árvore de Pastas • Clique nas regras para
+      <span id="treeToolbarTitle" class="tree-toolbar-title" data-i18n="editor.toolbar_title_ae">Estrutura da Árvore de Pastas • Clique nas regras para
         filtrar</span>
-      <button type="button" id="btnAddTopFolder" class="tf-btn tf-btn--primary tf-btn--xs">+ Add pasta</button>
+      <button type="button" id="btnAddTopFolder" class="tf-btn tf-btn--primary tf-btn--xs" data-i18n="editor.btn_add_folder" data-fit-text>+ Add pasta</button>
     </div>
 
     <div id="treeScrollArea" class="tree-scroll-area" data-tf-design="editor-tree-area">
       <!-- Configurações do Preset (dentro da estrutura, acima da primeira pasta) -->
       <div class="settings-bar" data-tf-design="editor-settings-bar">
         <div class="settings-toggles" data-tf-design="editor-settings-toggles">
-          <label class="tf-toggle editor-setting-toggle" title="Adiciona automaticamente 01_, 02_, 03_ nas pastas da árvore que possuírem arquivos, pulando categorias vazias" data-tf-design="editor-numbering-toggle">
+          <label class="tf-toggle editor-setting-toggle" title="Adiciona automaticamente 01_, 02_, 03_ nas pastas da árvore que possuírem arquivos, pulando categorias vazias" data-i18n-title="editor.numbering_title" data-tf-design="editor-numbering-toggle">
             <input type="checkbox" id="chkUsePrefixNumbering" checked="">
-            <span class="tf-toggle__face" data-tf-design="editor-numbering-label">Numeração Sequencial</span>
+            <span class="tf-toggle__face" data-tf-design="editor-numbering-label" data-i18n="editor.numbering_label" data-fit-group="editor-settings">Numeração Sequencial</span>
           </label>
           <label id="lblGroupBySourceFolder" class="tf-toggle editor-setting-toggle tf-toggle--split is-menu-open" title="Modo Ambos: prioriza a pasta manual criada no projeto (AE/Premiere) e usa a pasta física do disco como fallback. Clique para mudar para 'Só Projeto'." data-tf-design="editor-source-toggle">
             <input type="checkbox" id="chkGroupBySourceFolder" checked="" data-source-mode="both" data-last-active-mode="both">
-            <span class="tf-toggle__face" data-tf-design="editor-source-toggle-label"><span class="tf-split-main">Origem: Ambos</span><span class="tf-split-arrow" role="button" tabindex="0" title="Escolher modo de Pasta de Origem (Ambos / Só Projeto / Só Disco)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"></path></svg></span></span>
+            <span class="tf-toggle__face" data-tf-design="editor-source-toggle-label"><span class="tf-split-main" data-fit-group="editor-settings">Origem: Ambos</span><span class="tf-split-arrow" role="button" tabindex="0" title="Escolher modo de Pasta de Origem (Ambos / Só Projeto / Só Disco)" data-i18n-title="editor.source_arrow_title"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"></path></svg></span></span>
           </label>
-          <label id="lblSeparateAudioCategories" class="tf-toggle editor-setting-toggle" title="Disponível apenas no Premiere Pro (Essential Sound)">
+          <label id="lblSeparateAudioCategories" class="tf-toggle editor-setting-toggle" title="Disponível apenas no Premiere Pro (Essential Sound)" data-i18n-title="editor.esp_ppro_only_title">
             <input type="checkbox" id="chkSeparateAudioCategories" checked="">
-            <span class="tf-toggle__face" data-tf-design="editor-audio-categories-label">Categorias de Áudio (ESP)</span>
+            <span class="tf-toggle__face" data-tf-design="editor-audio-categories-label" data-i18n="editor.audio_cat_label" data-fit-group="editor-settings">Categorias de Áudio (ESP)</span>
           </label>
-          <label id="lblNumberAudioCategories" class="tf-toggle editor-setting-toggle" title="Disponível apenas no Premiere Pro (Essential Sound)">
+          <label id="lblNumberAudioCategories" class="tf-toggle editor-setting-toggle" title="Disponível apenas no Premiere Pro (Essential Sound)" data-i18n-title="editor.esp_ppro_only_title">
             <input type="checkbox" id="chkNumberAudioCategories" checked="">
-            <span class="tf-toggle__face" data-tf-design="editor-number-audio-label">Numerar ESP</span>
+            <span class="tf-toggle__face" data-tf-design="editor-number-audio-label" data-i18n="editor.audio_num_label" data-fit-group="editor-settings">Numerar ESP</span>
           </label>
         </div>
       </div>
@@ -69,10 +69,10 @@
 
   <!-- Barra Inferior: Status e Ações Finais -->
   <div class="footer-bar">
-    <div id="editorStatus">Pasta de origem atualizada (Origem: Ambos). Use Salvar para gravar no preset.</div>
+    <div id="editorStatus"></div>
     <div class="footer-actions">
       
-      <button type="button" id="btnCloseModal" class="tf-btn tf-btn--ghost btn-footer-action">Fechar</button><button type="button" id="btnFooterSave" class="tf-btn tf-btn--primary btn-footer-action" title="Salvar alterações no preset atual"><span class="tf-btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>Salvar</button>
+      <button type="button" id="btnCloseModal" class="tf-btn tf-btn--ghost btn-footer-action" data-i18n="editor.btn_close">Fechar</button><button type="button" id="btnFooterSave" class="tf-btn tf-btn--primary btn-footer-action" title="Salvar alterações no preset atual" data-i18n-title="editor.btn_save_title"><span class="tf-btn-icon"><svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.6667 3.5L5.25004 9.91667L2.33337 7" stroke-width="1.45833" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg></span><span data-i18n="editor.btn_save">Salvar</span></button>
     </div>
   </div>
 
@@ -98,42 +98,42 @@
           <div class="rule-section">
             <div class="rule-section-header">
               <div class="rule-section-title">
-                <span id="ruleSectionHostTitle">1. Formatos</span>
+                <span id="ruleSectionHostTitle" data-i18n="editor.rules_sec1">1. Formatos</span>
               </div>
-              <button type="button" id="btnClearAllExts" class="tf-btn tf-btn--destructive tf-btn--mini" style="display: none;">Limpar tags</button>
+              <button type="button" id="btnClearAllExts" class="tf-btn tf-btn--destructive tf-btn--mini" style="display: none;" data-i18n="editor.btn_clear_tags">Limpar tags</button>
             </div>
             <div class="formats-grid-3col">
               <label id="tileTypeMainComp" class="rule-toggle-btn tf-toggle">
                 <input type="checkbox" class="rule-type-chk" value="MainComp">
-                <span id="lblTypeMainComp" class="btn-tile-label tf-toggle__face">Composição Principal</span>
+                <span id="lblTypeMainComp" class="btn-tile-label tf-toggle__face" data-i18n="editor.type_main_comp_ae" data-fit-group="editor-rules-types">Composição Principal</span>
               </label>
               <label id="tileTypePreComps" class="rule-toggle-btn tf-toggle">
                 <input type="checkbox" class="rule-type-chk" value="PreComps">
-                <span id="lblTypePreComps" class="btn-tile-label tf-toggle__face">Pré-Composições</span>
+                <span id="lblTypePreComps" class="btn-tile-label tf-toggle__face" data-i18n="editor.type_precomps_ae" data-fit-group="editor-rules-types">Pré-Composições</span>
               </label>
               <label id="tileTypeStillImages" class="rule-toggle-btn tf-toggle" data-tf-design="editor-still-images-toggle">
                 <input type="checkbox" class="rule-type-chk" value="StillImages">
-                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-still-images-label">Imagens Estáticas</span>
+                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-still-images-label" data-i18n="editor.type_still" data-fit-group="editor-rules-types">Imagens Estáticas</span>
               </label>
               <label id="tileTypeVideos" class="rule-toggle-btn tf-toggle" data-tf-design="editor-videos-toggle">
                 <input type="checkbox" class="rule-type-chk" value="Videos">
-                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-videos-label">Vídeos / Footages</span>
+                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-videos-label" data-i18n="editor.type_videos" data-fit-group="editor-rules-types">Vídeos / Footages</span>
               </label>
               <label id="tileTypeAudios" class="rule-toggle-btn tf-toggle" data-tf-design="editor-audios-toggle">
                 <input type="checkbox" class="rule-type-chk" value="Audios">
-                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-audios-label">Áudios</span>
+                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-audios-label" data-i18n="editor.type_audios" data-fit-group="editor-rules-types">Áudios</span>
               </label>
               <label id="tileTypeDataFiles" class="rule-toggle-btn tf-toggle">
                 <input type="checkbox" class="rule-type-chk" value="DataFiles">
-                <span id="lblTypeDataFiles" class="btn-tile-label tf-toggle__face">Dados e 3D</span>
+                <span id="lblTypeDataFiles" class="btn-tile-label tf-toggle__face" data-i18n="editor.type_data_ae" data-fit-group="editor-rules-types">Dados e 3D</span>
               </label>
               <label id="tileTypeSolids" class="rule-toggle-btn tf-toggle">
                 <input type="checkbox" class="rule-type-chk" value="Solids" checked="">
-                <span id="lblTypeSolids" class="btn-tile-label tf-toggle__face">Sólidos</span>
+                <span id="lblTypeSolids" class="btn-tile-label tf-toggle__face" data-i18n="editor.type_solids_ae" data-fit-group="editor-rules-types">Sólidos</span>
               </label>
-              <div id="extTagsContainer" class="inline-ext-tags-box" title="Digite formatos específicos e aperte Espaço para criar a tag">
+              <div id="extTagsContainer" class="inline-ext-tags-box" title="Digite formatos específicos e aperte Espaço para criar a tag" data-i18n-title="editor.ext_box_title">
                 <div id="extChipsList" class="inline-ext-chips"></div>
-                <input type="text" id="inpNewExtension" class="inline-ext-input" placeholder="Avulsa: exr, webp...">
+                <input type="text" id="inpNewExtension" class="inline-ext-input" placeholder="Avulsa: exr, webp..." data-i18n-placeholder="editor.ext_placeholder">
               </div>
             </div>
           </div>
@@ -142,25 +142,25 @@
           <div class="rule-section">
             <div class="rule-section-header">
               <div class="rule-section-title">
-                <span data-tf-design="editor-behavior-heading">2. Subpastas e Comportamento</span>
+                <span data-tf-design="editor-behavior-heading" data-i18n="editor.rules_sec2">2. Subpastas e Comportamento</span>
               </div>
             </div>
             <div class="behavior-grid-v2">
               <label class="rule-toggle-btn tf-toggle" data-tf-design="editor-group-ext-toggle">
                 <input type="checkbox" id="chkRuleGroupExt">
-                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-group-ext-label">Subpastas por Extensão</span>
+                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-group-ext-label" data-i18n="editor.rule_group_ext" data-fit-group="editor-rules-behavior">Subpastas por Extensão</span>
               </label>
               <label id="tileRuleGroupByMainComp" class="rule-toggle-btn tf-toggle">
                 <input type="checkbox" id="chkRuleGroupByMainComp">
-                <span id="lblRuleGroupByMainComp" class="btn-tile-label tf-toggle__face">Agrupar por Comp Principal</span>
+                <span id="lblRuleGroupByMainComp" class="btn-tile-label tf-toggle__face" data-i18n="editor.rule_group_main_ae" data-fit-group="editor-rules-behavior">Agrupar por Comp Principal</span>
               </label>
               <label class="rule-toggle-btn tf-toggle" data-tf-design="editor-psd-bundles-toggle">
                 <input type="checkbox" id="chkRulePsdBundles">
-                <span id="lblRulePsdBundles" class="btn-tile-label tf-toggle__face">Isolar PSD / AI</span>
+                <span id="lblRulePsdBundles" class="btn-tile-label tf-toggle__face" data-i18n="editor.rule_psd_bundles" data-fit-group="editor-rules-behavior">Isolar PSD / AI</span>
               </label>
               <label class="rule-toggle-btn tf-toggle" data-tf-design="editor-catch-others-toggle">
                 <input type="checkbox" id="chkRuleCatchOthers">
-                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-catch-others-label">Pasta OTHERS (Fallback)</span>
+                <span class="btn-tile-label tf-toggle__face" data-tf-design="editor-catch-others-label" data-i18n="editor.rule_catch_others" data-fit-group="editor-rules-behavior">Pasta OTHERS (Fallback)</span>
               </label>
             </div>
           </div>
@@ -169,23 +169,23 @@
           <div class="rule-section">
             <div class="rule-section-header">
               <div class="rule-section-title">
-                <span data-tf-design="editor-name-filter-heading">3. Filtro por Nomenclatura</span>
+                <span data-tf-design="editor-name-filter-heading" data-i18n="editor.rules_sec3">3. Filtro por Nomenclatura</span>
               </div>
-              <button type="button" id="btnClearAllNameTags" class="tf-btn tf-btn--destructive tf-btn--mini" style="display: none;">Limpar</button>
+              <button type="button" id="btnClearAllNameTags" class="tf-btn tf-btn--destructive tf-btn--mini" style="display: none;" data-i18n="editor.btn_clear">Limpar</button>
             </div>
             <div class="ext-add-row">
-              <input type="text" id="inpNewNameTag" class="text-input" placeholder="Digite uma palavra do nome e aperte Enter">
-              <button type="button" id="btnAddNameTag" class="tf-btn tf-btn--primary tf-btn--sm">[+] Adicionar</button>
+              <input type="text" id="inpNewNameTag" class="text-input" placeholder="Digite uma palavra do nome e aperte Enter" data-i18n-placeholder="editor.name_filter_placeholder">
+              <button type="button" id="btnAddNameTag" class="tf-btn tf-btn--primary tf-btn--sm" data-i18n="editor.btn_add_name_tag">[+] Adicionar</button>
             </div>
             <div id="nameTagsContainer" class="ext-tags-box">
-              <span class="rule-empty-hint">Nenhuma palavra filtrada.</span>
+              <span class="rule-empty-hint" data-i18n="editor.name_filter_empty">Nenhuma palavra filtrada.</span>
             </div>
           </div>
         </div>
 
         <div class="modal-footer">
-          <button type="button" id="btnCancelRulesModal" class="tf-btn tf-btn--ghost tf-btn--sm">Cancelar</button>
-          <button type="button" id="btnApplyRulesModal" class="tf-btn tf-btn--primary tf-btn--sm">Aplicar Regras na Pasta</button>
+          <button type="button" id="btnCancelRulesModal" class="tf-btn tf-btn--ghost tf-btn--sm" data-i18n="editor.btn_cancel">Cancelar</button>
+          <button type="button" id="btnApplyRulesModal" class="tf-btn tf-btn--primary tf-btn--sm" data-i18n="editor.btn_apply_rules">Aplicar Regras na Pasta</button>
         </div>
       </div>
   </div>
@@ -194,15 +194,15 @@
   <div id="saveAsModalBackdrop" class="modal-backdrop">
     <div class="modal-card modal-sm" data-tf-design="editor-save-as-modal-card">
         <div class="modal-header">
-          <div class="modal-title" id="lblSaveAsTitle">Salvar Como Novo Preset</div>
+          <div class="modal-title" id="lblSaveAsTitle" data-i18n="editor.save_as_title">Salvar Como Novo Preset</div>
         </div>
         <div class="modal-body">
-          <label style="font-size: 11.5px; color: #d4d4d8; font-weight: 600;" id="lblSaveAsInstruction">Digite o nome do novo perfil (ex: Motion Design, VFX Pipeline):</label>
+          <label style="font-size: 11.5px; color: #d4d4d8; font-weight: 600;" id="lblSaveAsInstruction" data-i18n="editor.save_as_instruction">Digite o nome do novo perfil (ex: Motion Design, VFX Pipeline):</label>
           <input type="text" id="inpSaveAsName" class="text-input" value="Motion Design" style="margin-top: 6px;">
         </div>
         <div class="modal-footer">
-          <button type="button" id="btnCancelSaveAs" class="tf-btn tf-btn--ghost tf-btn--sm"><span>Cancelar</span></button>
-          <button type="button" id="btnConfirmSaveAs" class="tf-btn tf-btn--primary tf-btn--sm"><span>Salvar</span></button>
+          <button type="button" id="btnCancelSaveAs" class="tf-btn tf-btn--ghost tf-btn--sm"><span data-i18n="editor.btn_cancel">Cancelar</span></button>
+          <button type="button" id="btnConfirmSaveAs" class="tf-btn tf-btn--primary tf-btn--sm"><span data-i18n="editor.btn_save">Salvar</span></button>
         </div>
       </div>
   </div>
@@ -211,13 +211,13 @@
   <div id="confirmModalBackdrop" class="modal-backdrop">
     <div class="modal-card modal-sm" data-tf-design="editor-confirm-modal-card">
       <div class="modal-header">
-        <div id="confirmModalTitle" class="modal-title">Confirmar Ação</div>
+        <div id="confirmModalTitle" class="modal-title" data-i18n="editor.confirm_title">Confirmar Ação</div>
       </div>
       <div class="modal-body">
         <p id="confirmModalMessage" style="font-size: 12px; color: #d4d4d4; line-height: 1.45;"></p>
       </div>
       <div class="modal-footer">
-        <button type="button" id="btnAcceptConfirm" class="tf-btn tf-btn--destructive tf-btn--sm">Confirmar</button><button type="button" id="btnCancelConfirm" class="tf-btn tf-btn--ghost tf-btn--sm">Cancelar</button>
+        <button type="button" id="btnAcceptConfirm" class="tf-btn tf-btn--destructive tf-btn--sm" data-i18n="editor.btn_confirm">Confirmar</button><button type="button" id="btnCancelConfirm" class="tf-btn tf-btn--ghost tf-btn--sm" data-i18n="editor.btn_cancel">Cancelar</button>
         
       </div>
     </div>
@@ -227,16 +227,16 @@
   <div id="unsavedCloseModalBackdrop" class="modal-backdrop">
     <div class="modal-card modal-card-unsaved" data-tf-design="editor-unsaved-modal-card">
         <div class="modal-header">
-          <span class="modal-title" id="lblUnsavedTitle">Alterações Não Salvas</span>
+          <span class="modal-title" id="lblUnsavedTitle" data-i18n="editor.unsaved_title">Alterações Não Salvas</span>
         </div>
         <div class="modal-body">
-          <p class="modal-text" id="lblUnsavedQuestion">Deseja salvar o preset antes de fechar?</p>
-          <p class="modal-subtext" id="lblUnsavedDesc">O preset possui alterações que ainda não foram salvas e serão perdidas.</p>
+          <p class="modal-text" id="lblUnsavedQuestion" data-i18n="editor.unsaved_question">Deseja salvar o preset antes de fechar?</p>
+          <p class="modal-subtext" id="lblUnsavedDesc" data-i18n="editor.unsaved_desc">O preset possui alterações que ainda não foram salvas e serão perdidas.</p>
         </div>
         <div class="modal-footer">
           
-          <button type="button" id="btnUnsavedCancel" class="tf-btn tf-btn--ghost tf-btn--sm"><span>Cancelar</span></button><button type="button" id="btnUnsavedDiscard" class="tf-btn tf-btn--warning tf-btn--sm"><span>Fechar sem Salvar</span></button>
-          <button type="button" id="btnUnsavedSaveClose" class="tf-btn tf-btn--primary tf-btn--sm"><span>Salvar e Fechar</span></button>
+          <button type="button" id="btnUnsavedCancel" class="tf-btn tf-btn--ghost tf-btn--sm"><span data-i18n="editor.btn_cancel">Cancelar</span></button><button type="button" id="btnUnsavedDiscard" class="tf-btn tf-btn--warning tf-btn--sm"><span data-i18n="editor.btn_discard_close">Fechar sem Salvar</span></button>
+          <button type="button" id="btnUnsavedSaveClose" class="tf-btn tf-btn--primary tf-btn--sm"><span data-i18n="editor.btn_save_close">Salvar e Fechar</span></button>
         </div>
       </div>
   </div>
@@ -261,7 +261,11 @@
       } catch (e) { }
     })();
   </script>
+  <script src="theme/figma-live-reload.js"></script>
   <script src="CSInterface.js"></script>
+  <script src="i18n_strings.js"></script>
+  <script src="i18n.js"></script>
+  <script src="fit_text.js"></script>
   <script src="OrgLog.js"></script>
   <script src="PresetManager.js"></script>
   <script src="cep_shared.js"></script>

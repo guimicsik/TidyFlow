@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test": "node scripts/tests/run.js",
+    "i18n": "node scripts/build_i18n.js",
     "package:v1": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_v1.ps1"
   }
 }

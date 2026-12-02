@@ -63,9 +63,9 @@ No painel principal, os manifests definem tamanho inicial de `360 × 500 px` e m
 - **Preset e Ações:** `#presetSelect`, `#btnOpenPresetBuilder`, `#btnOrganize`, `#btnCreateStructure`, `#btnMediaOnly` (*Organizar Mídias*), `#btnOpenCollect` (*Collect Files*), `#btnCheckUnused` (*Verificar Mídias/Comps*, estilo `.tf-btn--tile` na 3ª linha), `#btnRollback` (*Desorganizar Projeto, centralizado em `.rollback-row` no mesmo tamanho dos outros tiles*).
 - **Toggles Rápidos:** `#chkSaveProject`, `#chkDeleteEmptyFolders`. *(Numeração sequencial e Pasta de origem vivem no Preset Builder; redução de projeto vive no Collect Files).*
 - **Modais e Rodapé:**
-  - Rodapé: `#appFooter`, `#btnOpenAbout` (`v1.0.0 · © 2026 GUIMICSIK`), `#btnUpdateBadge`.
+  - Rodapé: `#appFooter`, `#appFooterCopyright` (`v1.0.0 · © 2026 GUIMICSIK`, estático sem clique), `#btnUpdateBadge`, `#btnOpenSettings` (ícone de engrenagem à direita).
   - Rollback: `#rollbackModalBackdrop`, `#btnRollbackSaveAndContinue`, `#btnRollbackContinueWithoutSave`, `#btnRollbackCancel`.
-  - Sobre & Atualizações: `#aboutModalBackdrop`, `#aboutVersionBadge`, `#aboutCopyrightText`, `#aboutUpdateStatus`, `#aboutReleaseNotes`, `#updateProgressWrap`, `#updateProgressBar`, `#btnCheckUpdate`, `#btnInstallUpdate`, `#btnCloseAbout`.
+  - Configurações & Atualizações: `#settingsModalBackdrop`, `#settingsLangSelect`, `#aboutVersionBadge`, `#aboutCopyrightText`, `#settingsCreditsText`, `#aboutUpdateStatus`, `#aboutReleaseNotes`, `#updateProgressWrap`, `#updateProgressBar`, `#btnCheckUpdate`, `#btnInstallUpdate`, `#btnOpenWebsite`, `#btnCloseSettings`, `#btnSaveSettings`.
 
 ### 3.2 Preset Builder (`client/tree_editor.html`)
 - **Barra Superior (Linha Única com Ícones) e Toggles (`.tf-toggle.editor-setting-toggle`):** `#presetSelect`, `#badgeBuiltIn`, `#badgeUnsaved`, `#btnDeletePreset`, `#btnSaveAsPreset`, `#btnResetDefault`, `#btnImportJson`, `#btnExportJson`, `#btnOpenPresetsFolder` (todos estilizados com `.preset-icon-btn`), `#chkUsePrefixNumbering`, `#chkGroupBySourceFolder` (*Pasta de origem*, com suporte a estado `.partial`), `#chkSeparateAudioCategories` (*Categorias de Áudio ESP*, desabilitado no AE), `#chkNumberAudioCategories` (*Numerar ESP*, desabilitado no AE).

@@ -19,6 +19,23 @@
   function logError(scope, msg, detail) {
     try { if (global.OrgLog) global.OrgLog.error(scope, msg, detail); } catch (e) { }
   }
+  function pmT(key, ptFallback, vars) {
+    try {
+      if (global.TidyFlowI18n && typeof global.TidyFlowI18n.t === "function") {
+        var res = global.TidyFlowI18n.t(key, vars);
+        if (res && res !== key) return res;
+      }
+    } catch (e) { }
+    var out = ptFallback;
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) {
+          out = out.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+        }
+      }
+    }
+    return out;
+  }
 
   // 16 Color Labels nativos do After Effects + None (0)
   var AE_LABELS = [
@@ -959,9 +976,12 @@
       // trabalho do usuário sem explicação.
       var factorySignature = this._getDefaultTreeSignature();
       if (factorySignature !== null && buildTreeSignature(normalized.tree) !== factorySignature) {
-        this.lastSaveWarning =
+        this.lastSaveWarning = pmT(
+          "preset.default_protected_warning",
           "A árvore do preset '" + DEFAULT_PRESET_NAME + "' é protegida: apenas as opções e a regra " +
-          "'Pasta de Origem' foram salvas. Use 'Salvar Novo' para gravar mudanças de estrutura.";
+          "'Pasta de Origem' foram salvas. Use 'Salvar Novo' para gravar mudanças de estrutura.",
+          { name: DEFAULT_PRESET_NAME }
+        );
         logWarn("PresetManager.savePreset", this.lastSaveWarning, normalized.presetName);
       }
 
@@ -991,7 +1011,11 @@
       } catch (e) {
         // Falha de escrita NAO pode passar em silencio: o usuario perderia o preset
         diskWriteFailed = true;
-        this.lastSaveError = "Nao foi possivel gravar o preset em disco: " + (e && e.message ? e.message : e);
+        this.lastSaveError = pmT(
+          "preset.disk_write_error",
+          "Nao foi possivel gravar o preset em disco: " + (e && e.message ? e.message : e),
+          { error: (e && e.message ? e.message : e) }
+        );
         logError("PresetManager.savePreset", this.lastSaveError, e);
       }
     } else {
@@ -1018,7 +1042,7 @@
 
   PresetManager.prototype.deletePreset = function (presetName) {
     if (!presetName || presetName === DEFAULT_PRESET_NAME) {
-      throw new Error("O preset padrão de fábrica não pode ser excluído.");
+      throw new Error(pmT("preset.cannot_delete_default", "O preset padrão de fábrica não pode ser excluído."));
     }
 
     var dir = this.getPresetsFolderPath();
@@ -1070,7 +1094,7 @@
 
   PresetManager.prototype.exportPresetToFile = function (presetObj, targetFilePath) {
     if (!this.fs) {
-      throw new Error("Sistema de arquivos indisponível.");
+      throw new Error(pmT("preset.fs_unavailable", "Sistema de arquivos indisponível."));
     }
     var normalized = normalizePreset(presetObj);
     this.fs.writeFileSync(targetFilePath, JSON.stringify(normalized, null, 2), "utf8");
@@ -1093,7 +1117,7 @@
     var opts = options || {};
     var parsed = JSON.parse(jsonStr);
     if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.tree)) {
-      throw new Error("Arquivo JSON inválido: propriedade 'tree' não encontrada.");
+      throw new Error(pmT("preset.invalid_json_tree", "Arquivo JSON inválido: propriedade 'tree' não encontrada."));
     }
     if (!parsed.presetName || parsed.presetName === DEFAULT_PRESET_NAME) {
       parsed.presetName = (parsed.presetName || "Preset Importado") + " (Importado)";

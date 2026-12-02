@@ -146,7 +146,7 @@
      */
     $.global.aeft_collectScan = function (optionsJson) {
         try {
-            if (!app.project) return '{"success":false,"error":"Nenhum projeto aberto."}';
+            if (!app.project) return '{"success":false,"errorCode":"NO_PROJECT","error":"Nenhum projeto aberto."}';
             var opts = parseOptions(optionsJson);
             var mode = opts.mode || "all";
             var proj = app.project;
@@ -303,7 +303,7 @@
      */
     $.global.aeft_collectSaveProject = function () {
         try {
-            if (!app.project) return '{"success":false,"error":"Nenhum projeto aberto."}';
+            if (!app.project) return '{"success":false,"errorCode":"NO_PROJECT","error":"Nenhum projeto aberto."}';
             app.project.save();
             return '{"success":true}';
         } catch (err) {
@@ -316,7 +316,7 @@
      */
     $.global.aeft_collectSaveAepx = function (aepxFsPath) {
         try {
-            if (!app.project) return '{"success":false,"error":"Nenhum projeto aberto."}';
+            if (!app.project) return '{"success":false,"errorCode":"NO_PROJECT","error":"Nenhum projeto aberto."}';
             var f = new File(aepxFsPath);
             if (f.parent && !f.parent.exists) f.parent.create();
             app.project.save(f);
@@ -340,7 +340,7 @@
             var compIds = opts.compIds || [];
 
             var aepxFile = new File(aepxPath);
-            if (!aepxFile.exists) return '{"success":false,"error":"Arquivo .aepx temporário não encontrado."}';
+            if (!aepxFile.exists) return '{"success":false,"errorCode":"TEMP_AEPX_MISSING","error":"Arquivo .aepx temporário não encontrado."}';
 
             // Fecha sem salvar e abre o .aepx com os novos caminhos
             app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES);

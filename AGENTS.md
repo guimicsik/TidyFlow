@@ -51,4 +51,5 @@ Os scripts na pasta `host/` rodam nos interpretadores embutidos da Adobe:
 - As interações, explicações e documentações devem ser prioritariamente em **Português do Brasil**.
 - Mantenha comentários de código objetivos e preserve comentários existentes ao editar.
 - Ações destrutivas em massa exigem validação/confirmação prévia.
+- **Traduções (`i18n/TEXTOS.md`):** Quando o usuário editar `i18n/TEXTOS.md` (ou avisar "atualizei as traduções"), rode `npm run i18n` para regenerar `client/i18n_strings.js` e depois valide com `npm test` (que garante sincronização e integridade dos HTMLs).
 - Sempre valide alterações executando `npm test` (`node scripts/tests/run.js`).

@@ -31,7 +31,10 @@ Leia **exclusivamente** o módulo necessário para a tarefa atual:
   - `com.tidyflow` — Painel Principal (`client/index.html`, inicial `360×500 px`, mínimo `320×80 px`, expansão livre sem `<MaxSize>`).
   - `com.tidyflow.editor` — Preset Builder (`client/tree_editor.html`, Modeless `740×640 px`).
   - `com.tidyflow.collect` — Collect Files (`client/collect.html`, Modeless `390×460 px`).
-- **Canal CSEvent:** `com.tidyflow.presetsUpdated` (disparado ao salvar/excluir/importar presets; sincroniza painel e editor).
+- **Canais CSEvent:**
+  - `com.tidyflow.presetsUpdated` (disparado ao salvar/excluir/importar presets; sincroniza painel e editor).
+  - `com.tidyflow.langChanged` (disparado ao trocar idioma em Configurações; atualiza as 3 janelas em tempo real).
+- **Internacionalização (`pt-BR` / `en-US`):** Fonte editável em `i18n/TEXTOS.md`, compilada via `npm run i18n` para `client/i18n_strings.js` e consumida por `client/i18n.js` (`t`, `applyToDOM`, `translateHostError`) + `client/fit_text.js`. Automático detecta `appUILocale` (`pt_*` → `pt-BR`; demais → `en-US`).
 - **Armazenamento de Presets:** `%APPDATA%/TidyFlow/presets` (com migração automática única de `%APPDATA%/AE_Organizer/presets` e fallback em `localStorage`). Preset de fábrica: `client/presets/default_preset.json` (`isBuiltIn: true`).
 
 ---
@@ -51,6 +54,7 @@ TidyFlow/
 │   ├── tree_editor.html/.css/.js             # Preset Builder (Editor de Árvore e Regras V2)
 │   ├── collect.html/.css/.js + CollectEngine.js # Janela e motor puro do Collect Files
 │   ├── PresetManager.js        # Persistência, cache, schema, labels e extensões por host
+│   ├── i18n.js / i18n_strings.js / fit_text.js # Motor pt-BR/en-US, dicionário gerado e ajuste de texto em EN
 │   ├── OrgLog.js               # Logger (ring buffer 200 RAM / 50 localStorage)
 │   └── presets/default_preset.json
 ├── host/                       # Camada ExtendScript (ES3 estrito + UTF-8 obrigatório)
@@ -68,7 +72,7 @@ TidyFlow/
 
 ## 4. Contratos Globais de Comunicação (`Client <-> Host`)
 
-O cliente CEP chama sempre as funções globais expostas por `host/organizer.jsx`, que roteiam para `aeft_*` ou `ppro_*`:
+O cliente CEP chama sempre as funções globais expostas por `host/organizer.jsx`, que roteiam para `aeft_*` ou `ppro_*` (em falhas conhecidas, retornam `errorCode` + opcional `errorVars` junto ao `error` para tradução no cliente):
 
 | Chamada Global (`$.global.*`) | Retorno JSON Padronizado |
 | :--- | :--- |

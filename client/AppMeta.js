@@ -6,8 +6,9 @@
     version: "1.0.0",
     copyright: "© 2026 GUIMICSIK",
     copyrightNotice: "© 2026 GUIMICSIK. Todos os direitos reservados.",
-    // Preencha com a URL pública do seu site quando finalizar (ex: "https://guimicsik.com/tidyflow")
-    websiteUrl: "",
+    credits: "Obrigado por usar o TidyFlow!",
+    // Substitua pela URL pública do seu site quando finalizar
+    websiteUrl: "https://guimicsik.com",
     // Preencha com a URL pública do latest.json (ex: "https://guimicsik.com/tidyflow/latest.json")
     updateManifestUrl: ""
   };

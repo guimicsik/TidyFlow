@@ -271,21 +271,47 @@
     return txt + " " + units[u];
   }
 
-  function formatTimeRemaining(seconds) {
+  function resolveTranslateFn(tFn) {
+    if (typeof tFn === "function") return tFn;
+    if (root.TidyFlowI18n && typeof root.TidyFlowI18n.t === "function") {
+      return function (k, vars) { return root.TidyFlowI18n.t(k, vars); };
+    }
+    return null;
+  }
+
+  function fmt(tFn, key, ptFallback, vars) {
+    var fn = resolveTranslateFn(tFn);
+    var out = fn ? fn(key, vars) : "";
+    if (!out || out === key) out = ptFallback;
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) {
+          out = out.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+        }
+      }
+    }
+    return out;
+  }
+
+  function formatTimeRemaining(seconds, tFn) {
     var s = Math.round(Number(seconds));
-    if (isNaN(s) || s < 0 || !isFinite(s)) return "calculando...";
-    if (s < 1) return "menos de 1 segundo";
-    if (s === 1) return "1 segundo";
-    if (s < 60) return s + " segundos";
+    if (isNaN(s) || s < 0 || !isFinite(s)) return fmt(tFn, "collect.eta_unit_calculating", "calculando...");
+    if (s < 1) return fmt(tFn, "collect.eta_unit_lt1s", "menos de 1 segundo");
+    if (s === 1) return fmt(tFn, "collect.eta_unit_1s", "1 segundo");
+    if (s < 60) return fmt(tFn, "collect.eta_unit_ns", "{s} segundos", { s: s });
     var mins = Math.floor(s / 60);
     var remSecs = s % 60;
     if (mins < 60) {
-      if (remSecs === 0) return mins + (mins === 1 ? " minuto" : " minutos");
-      return mins + " min e " + remSecs + " s";
+      if (remSecs === 0) {
+        return mins === 1
+          ? fmt(tFn, "collect.eta_unit_1m", "1 minuto")
+          : fmt(tFn, "collect.eta_unit_nm", "{m} minutos", { m: mins });
+      }
+      return fmt(tFn, "collect.eta_unit_m_s", "{m} min e {s} s", { m: mins, s: remSecs });
     }
     var hours = Math.floor(mins / 60);
     var remMins = mins % 60;
-    return hours + " h e " + remMins + " min";
+    return fmt(tFn, "collect.eta_unit_h_m", "{h} h e {m} min", { h: hours, m: remMins });
   }
 
   /* ---------- Reescrita de .aepx (XML) ---------- */
@@ -672,37 +698,44 @@
 
   /* ---------- Geração de Report.txt (§9) ---------- */
 
-  function buildReportText(data) {
+  function padReportLabel(label) {
+    var s = String(label || "");
+    while (s.length < 20) s += " ";
+    return s;
+  }
+
+  function buildReportText(data, tFn) {
     var d = data || {};
+    var fn = tFn || d.t;
     var lines = [];
     lines.push("======================================================================");
-    lines.push("TIDYFLOW - RELATÓRIO DE COLLECT DE PROJETO");
+    lines.push(fmt(fn, "report.title", "TIDYFLOW - RELATÓRIO DE COLLECT DE PROJETO"));
     lines.push("======================================================================");
-    lines.push("Data da Coleta:     " + (d.date || new Date().toLocaleString()));
-    lines.push("Aplicativo Host:    " + (d.hostName || "Adobe After Effects"));
-    lines.push("Projeto de Origem:  " + (d.projectPath || ""));
-    lines.push("Destino do Collect: " + (d.destPath || ""));
-    lines.push("Modo de Coleta:     " + (d.modeLabel || d.mode || ""));
+    lines.push(padReportLabel(fmt(fn, "report.date", "Data da Coleta:")) + (d.date || new Date().toLocaleString()));
+    lines.push(padReportLabel(fmt(fn, "report.host", "Aplicativo Host:")) + (d.hostName || "Adobe After Effects"));
+    lines.push(padReportLabel(fmt(fn, "report.source", "Projeto de Origem:")) + (d.projectPath || ""));
+    lines.push(padReportLabel(fmt(fn, "report.dest", "Destino do Collect:")) + (d.destPath || ""));
+    lines.push(padReportLabel(fmt(fn, "report.mode", "Modo de Coleta:")) + (d.modeLabel || d.mode || ""));
     lines.push("");
     lines.push("----------------------------------------------------------------------");
-    lines.push("1. RESUMO GERAL");
+    lines.push(fmt(fn, "report.sec_summary", "1. RESUMO GERAL"));
     lines.push("----------------------------------------------------------------------");
-    lines.push("Arquivos Coletados: " + (d.collectedCount || 0) + " arquivo(s)");
-    lines.push("Tamanho Total:      " + formatBytes(d.totalBytes || 0));
-    lines.push("Mídias Offline:     " + (d.offlineCount || 0));
-    lines.push("Proxies Coletados:  " + (d.proxyCount || 0));
+    lines.push(padReportLabel(fmt(fn, "report.collected_files", "Arquivos Coletados:")) + fmt(fn, "report.files_unit", "{count} arquivo(s)", { count: d.collectedCount || 0 }));
+    lines.push(padReportLabel(fmt(fn, "report.total_size", "Tamanho Total:")) + formatBytes(d.totalBytes || 0));
+    lines.push(padReportLabel(fmt(fn, "report.offline_media", "Mídias Offline:")) + (d.offlineCount || 0));
+    lines.push(padReportLabel(fmt(fn, "report.collected_proxies", "Proxies Coletados:")) + (d.proxyCount || 0));
     lines.push("");
     lines.push("----------------------------------------------------------------------");
-    lines.push("2. FONTES TIPOGRÁFICAS UTILIZADAS");
+    lines.push(fmt(fn, "report.sec_fonts", "2. FONTES TIPOGRÁFICAS UTILIZADAS"));
     lines.push("----------------------------------------------------------------------");
     if (d.fonts && d.fonts.length) {
       for (var f = 0; f < d.fonts.length; f++) lines.push("- " + d.fonts[f]);
     } else {
-      lines.push("(Nenhuma fonte tipográfica externa detectada)");
+      lines.push(fmt(fn, "report.no_fonts", "(Nenhuma fonte tipográfica externa detectada)"));
     }
     lines.push("");
     lines.push("----------------------------------------------------------------------");
-    lines.push("3. EFEITOS E PLUGINS UTILIZADOS");
+    lines.push(fmt(fn, "report.sec_effects", "3. EFEITOS E PLUGINS UTILIZADOS"));
     lines.push("----------------------------------------------------------------------");
     if (d.effects && d.effects.length) {
       for (var e = 0; e < d.effects.length; e++) {
@@ -710,32 +743,32 @@
         lines.push("- " + (fx.name || fx.matchName) + " (" + fx.matchName + ")");
       }
     } else {
-      lines.push("(Nenhum efeito utilizado)");
+      lines.push(fmt(fn, "report.no_effects", "(Nenhum efeito utilizado)"));
     }
     lines.push("");
     lines.push("----------------------------------------------------------------------");
-    lines.push("4. INVENTÁRIO DE ARQUIVOS COLETADOS");
+    lines.push(fmt(fn, "report.sec_inventory", "4. INVENTÁRIO DE ARQUIVOS COLETADOS"));
     lines.push("----------------------------------------------------------------------");
     if (d.files && d.files.length) {
       for (var i = 0; i < d.files.length; i++) {
         lines.push("[OK] " + d.files[i]);
       }
     } else {
-      lines.push("(Nenhum arquivo copiado)");
+      lines.push(fmt(fn, "report.no_files", "(Nenhum arquivo copiado)"));
     }
     if (d.comments && String(d.comments).trim()) {
       lines.push("");
       lines.push("----------------------------------------------------------------------");
-      lines.push("5. COMENTÁRIOS");
+      lines.push(fmt(fn, "report.sec_comments", "5. COMENTÁRIOS"));
       lines.push("----------------------------------------------------------------------");
       lines.push(String(d.comments).trim());
     }
     lines.push("");
     lines.push("----------------------------------------------------------------------");
-    lines.push("6. AVISOS");
+    lines.push(fmt(fn, "report.sec_warnings", "6. AVISOS"));
     lines.push("----------------------------------------------------------------------");
-    lines.push("- Fontes são listadas apenas como referência e não são copiadas para a pasta.");
-    lines.push("- Texturas externas de plugins 3D, LUTs em efeitos e arquivos linkados por expressão não são cobertos.");
+    lines.push(fmt(fn, "report.warn_fonts", "- Fontes são listadas apenas como referência e não são copiadas para a pasta."));
+    lines.push(fmt(fn, "report.warn_external", "- Texturas externas de plugins 3D, LUTs em efeitos e arquivos linkados por expressão não são cobertos."));
     lines.push("======================================================================");
     return lines.join("\r\n");
   }

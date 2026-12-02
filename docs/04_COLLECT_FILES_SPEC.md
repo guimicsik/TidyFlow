@@ -9,7 +9,7 @@
 Gerar uma pasta autossuficiente (`<Projeto>_Collect/`) contendo:
 1. Cópia do projeto (`.aep` ou `.prproj`) relinkada sem reinterpretação de mídias.
 2. Pasta `(Footage)/` reproduzindo **exatamente a árvore de pastas/Bins do painel Project** (incluindo numeração `01_`, `02_` do TidyFlow).
-3. `Report.txt` com resumo, fontes, efeitos e inventário de arquivos coletados/offline.
+3. `Report.txt` com resumo, fontes, efeitos e inventário de arquivos coletados/offline (gerado no idioma ativo do plugin: `pt-BR` ou `en-US`).
 
 - **Por que no Premiere Pro é um diferencial crítico:** O *Project Manager* nativo do Premiere despeja todos os arquivos numa pasta plana quando há clipes dinâmicos/subclipes; o TidyFlow preserva 100% da hierarquia de Bins em pastas reais no disco.
 
