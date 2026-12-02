@@ -102,16 +102,14 @@ body.is-aeft .is-ppro-only {
               color var(--tf-anim-duration, 0.12s) ease;
 }
 
-.collect-action-btn:hover,
-body.tf-force-hover .collect-action-btn {
+.collect-action-btn:hover{
   background-color: #383838;
   color: #ffffff;
   transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px));
   box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0px #000000);
 }
 
-.collect-action-btn:active,
-body.tf-force-active .collect-action-btn {
+.collect-action-btn:active{
   transform: translate(0, 0);
   box-shadow: 0px 0px 0px #000000;
 }
@@ -717,17 +715,13 @@ body.tf-force-active .collect-action-btn {
               background-color var(--tf-anim-duration, 0.12s) ease;
 }
 
-.collect-btn-ok:hover:not(:disabled),
-.collect-btn-ok.tf-force-hover:not(:disabled),
-body.tf-force-hover .collect-btn-ok:not(:disabled) {
+.collect-btn-ok:hover:not(:disabled){
   background-color: var(--tf-collect-btn-ok-hover, #60A5FA);
   transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px));
   box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0px #000000);
 }
 
-.collect-btn-ok:active:not(:disabled),
-.collect-btn-ok.tf-force-active:not(:disabled),
-body.tf-force-active .collect-btn-ok:not(:disabled) {
+.collect-btn-ok:active:not(:disabled){
   transform: translate(0, 0);
   box-shadow: 0px 0px 0px #000000;
 }
@@ -760,17 +754,13 @@ body.tf-force-active .collect-btn-ok:not(:disabled) {
               background-color var(--tf-anim-duration, 0.12s) ease;
 }
 
-.collect-btn-cancel:hover,
-.collect-btn-cancel.tf-force-hover,
-body.tf-force-hover .collect-btn-cancel {
+.collect-btn-cancel:hover{
   background-color: #383838;
   transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px));
   box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0px #000000);
 }
 
-.collect-btn-cancel:active,
-.collect-btn-cancel.tf-force-active,
-body.tf-force-active .collect-btn-cancel {
+.collect-btn-cancel:active{
   transform: translate(0, 0);
   box-shadow: 0px 0px 0px #000000;
 }
@@ -792,17 +782,13 @@ body.tf-force-active .collect-btn-cancel {
               background-color var(--tf-anim-duration, 0.12s) ease;
 }
 
-.collect-btn-comments:hover,
-.collect-btn-comments.tf-force-hover,
-body.tf-force-hover .collect-btn-comments {
+.collect-btn-comments:hover{
   background-color: #383838;
   transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px));
   box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0px #000000);
 }
 
-.collect-btn-comments:active,
-.collect-btn-comments.tf-force-active,
-body.tf-force-active .collect-btn-comments {
+.collect-btn-comments:active{
   transform: translate(0, 0);
   box-shadow: 0px 0px 0px #000000;
 }

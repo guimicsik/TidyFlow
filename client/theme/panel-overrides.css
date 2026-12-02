@@ -1,0 +1,240 @@
+/* Estilos consolidados dos painéis */
+
+.folder-row { padding: 5px 7px 5px 7px; min-height: 40px; outline: none; box-shadow: 2px 2px 0px 0px #000000; color: #000000; border-color: #000000; }
+.folder-row:hover { background-color: #121214; color: #000000; border-color: #000000; }
+.folder-row:active { background-color: #121214; color: #000000; border-color: #000000; }
+#btnSelectAllTargets { color: #FFFFFF; }
+#btnSelectAllTargets:hover { background-color: #225CFF; }
+#btnSelectAllTargets:active { background-color: #225CFF; }
+#btnSelectNoneTargets { color: #FFFFFF; }
+#btnSelectNoneTargets:hover { background-color: #225CFF; }
+#btnSelectNoneTargets:active { background-color: #225CFF; }
+#btnExpandAllTargets { color: #FFFFFF; }
+#btnExpandAllTargets:hover { background-color: #225CFF; }
+#btnExpandAllTargets:active { background-color: #225CFF; }
+#btnCollapseAllTargets { color: #FFFFFF; }
+#btnCollapseAllTargets:hover { background-color: #225CFF; }
+#btnCollapseAllTargets:active { background-color: #225CFF; }
+#btnBrowseDest:hover { background-color: #225CFF; }
+#btnBrowseDest:active { background-color: #225CFF; }
+#btnCalculate { border-width: 2px; }
+#btnCalculate:hover { background-color: #225CFF; }
+#btnCalculate:active { background-color: #225CFF; }
+#btnCancel { border-width: 2px; }
+#btnCancel:hover { background-color: #DC2626; border-color: #000000; }
+#btnCancel:active { background-color: #DC2626; border-color: #000000; }
+.rule-tag--source { color: #000000; background-color: #ff7a05; }
+.rule-tag--source:hover { background-color: #ff7a05; }
+.rule-tag--source:active { background-color: #ff7a05; }
+#commentsModalBackdrop .tf-modal-card { border-color: #000000; background-color: #121214; color: #000000; }
+#commentsModalBackdrop .tf-modal-card:hover { border-color: #000000; background-color: #121214; color: #000000; }
+#commentsModalBackdrop .tf-modal-card:active { border-color: #000000; background-color: #121214; color: #000000; }
+#btnCommentsOk { color: #FFFFFF; background-color: #1D4ED8; border-color: #000000; }
+#btnCommentsOk:hover { color: #FFFFFF; background-color: #225CFF; border-color: #000000; }
+#btnCommentsOk:active { color: #FFFFFF; background-color: #2152E5; border-color: #000000; }
+#btnOrganize { color: #FFFFFF; font-size: 30.5px; font-weight: 900; padding: 6px 50px 6px 50px; background-color: #1D4ED8; line-height: 32px; border-color: #000000; }
+#btnOrganize:hover { color: #FFFFFF; background-color: #225CFF; border-color: #000000; }
+#btnOrganize:active { color: #FFFFFF; background-color: #2152E5; border-color: #000000; }
+#btnCancelSaveAs { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnCancelSaveAs:hover { background-color: #EF4444; color: #FFFFFF; border-color: #000000; }
+#btnCancelSaveAs:active { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnUnsavedCancel { background-color: #262626; color: #FFFFFF; border-color: #000000; }
+#btnUnsavedCancel:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnUnsavedCancel:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+.folder-rules-summary { font-size: 14px; border-radius: 4px; padding: 4px; background-color: #0D0D0E; }
+.editor-topbar .tf-select__trigger { color: #FFFFFF; background-color: #1D4ED8; }
+.editor-topbar .tf-select__trigger:hover { color: #FFFFFF; background-color: #2152E5; }
+.editor-topbar .tf-select__trigger:active { color: #FFFFFF; background-color: #2152E5; }
+#btnSaveAsPreset:hover { background-color: #225CFF; }
+#btnSaveAsPreset:active { background-color: #225CFF; }
+#btnResetDefault:hover { background-color: #225CFF; }
+#btnResetDefault:active { background-color: #225CFF; }
+#btnImportJson:hover { background-color: #225CFF; }
+#btnImportJson:active { background-color: #225CFF; }
+#btnExportJson:hover { background-color: #225CFF; }
+#btnExportJson:active { background-color: #225CFF; }
+#btnOpenPresetsFolder:hover { background-color: #225CFF; }
+#btnOpenPresetsFolder:active { background-color: #225CFF; }
+.tf-select__trigger { color: #FFFFFF; background-color: #1D4ED8; }
+.tf-select__trigger:hover { color: #FFFFFF; background-color: #225CFF; }
+.tf-select__trigger:active { color: #FFFFFF; background-color: #225CFF; }
+#btnCloseRulesModalX { border-width: 2px; border-radius: 6px; }
+#btnCloseRulesModalX:hover { background-color: #c12222; }
+#btnCancelRulesModal { border-radius: 6px; border-width: 2px; }
+#btnCancelRulesModal:hover { background-color: #c12222; }
+#btnRollback { color: #FFFFFF; padding: 0px 15px 0px 15px; grid-template-columns: repeat(1, minmax(0, 1fr)); min-height: 46px; line-height: 17px; letter-spacing: 0px; text-align: center; text-transform: none; font-weight: 900; font-size: 15px; width: 173px; background-color: #DC2626; }
+#btnRollback:hover { color: #FFFFFF; background-color: #EF4444; }
+#btnRollback:active { color: #FFFFFF; background-color: #DC2626; }
+.editor-workspace:active { color: #000000; }
+.editor-settings-toggles .tf-toggle .tf-toggle__face { border-radius: 6px; color: #FFFFFF; border-width: 2px; border-color: #52525B; background-color: #18181B; width: 142px; }
+.editor-settings-toggles .tf-toggle:hover .tf-toggle__face { color: #FFFFFF; border-width: 2px; background-color: #18181B; border-color: #52525B; }
+.editor-settings-toggles .tf-toggle:active .tf-toggle__face { color: #000000; border-width: 2px; background-color: #FCDD61; border-color: #000000; }
+.editor-settings-toggles .tf-toggle input:checked + .tf-toggle__face { color: #000000; border-width: 2px; font-weight: 700; background-color: #FACC15; border-color: #000000; }
+.editor-settings-toggles .tf-toggle:hover input:checked + .tf-toggle__face { background-color: #FCDD61; color: #000000; border-color: #000000; }
+.rule-tag--type { background-color: #1D4ED8; color: #FFFFFF; }
+.rule-tag--type:hover { background-color: #1D4ED8; color: #FFFFFF; }
+.rule-tag--type:active { background-color: #1D4ED8; color: #ffffff; }
+.rule-tag--rule { color: #000000; background-color: #A3E635; }
+.rule-tag--rule:hover { background-color: #A3E635; color: #000000; }
+.rule-tag--rule:active { background-color: #A3E635; color: #000000; }
+.rule-tag--fallback { background-color: #F97316; color: #000000; }
+.rule-tag--fallback:hover { background-color: #F97316; color: #000000; }
+.rule-tag--fallback:active { background-color: #F97316; color: #000000; }
+.toggles-grid .tf-toggle .tf-toggle__face { border-color: #52525B; border-width: 2px; border-radius: 6px; background-color: #27272A; color: #F4F4F5; font-weight: 800; }
+.toggles-grid .tf-toggle:hover .tf-toggle__face { border-color: #52525B; background-color: #3F3F46; color: #F4F4F5; }
+.toggles-grid .tf-toggle:active .tf-toggle__face { border-color: #52525B; background-color: #3F3F46; color: #F4F4F5; }
+.toggles-grid .tf-toggle input:checked + .tf-toggle__face { background-color: #4ADE80; color: #000000; border-color: #000000; }
+.toggles-grid .tf-toggle:hover input:checked + .tf-toggle__face { background-color: #34D399; color: #000000; border-color: #000000; }
+#btnCreateStructure { background-color: #E4E4E7; font-size: 14px; line-height: 15px; color: #000000; border-color: #000000; }
+#btnCreateStructure:hover { background-color: #F4F4F5; color: #000000; border-color: #000000; }
+#btnCreateStructure:active { background-color: #D4D4D8; color: #000000; border-color: #000000; }
+#btnMediaOnly { background-color: #E4E4E7; line-height: 15px; color: #000000; border-color: #000000; }
+#btnMediaOnly:hover { background-color: #F4F4F5; color: #000000; border-color: #000000; }
+#btnMediaOnly:active { background-color: #D4D4D8; color: #000000; border-color: #000000; }
+#btnOpenCollect { background-color: #E4E4E7; line-height: 15px; color: #000000; border-color: #000000; }
+#btnOpenCollect:hover { background-color: #F4F4F5; color: #000000; border-color: #000000; }
+#btnOpenCollect:active { background-color: #D4D4D8; color: #000000; border-color: #000000; }
+#btnCloseModal { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnCloseModal:hover { background-color: #EF4444; color: #FFFFFF; border-color: #000000; }
+#btnCloseModal:active { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+.editor-settings-bar { background-color: #18181B; }
+#badgeUnsaved { background-color: #F59E0B; color: #000000; border-color: #000000; }
+#badgeUnsaved:hover { background-color: #F59E0B; color: #000000; border-color: #000000; }
+#badgeUnsaved:active { background-color: #F59E0B; color: #000000; border-color: #000000; }
+#btnOpenPresetBuilder { border-color: #000000; }
+#btnOpenPresetBuilder:hover { background-color: #225CFF; border-color: #000000; }
+#btnOpenPresetBuilder:active { background-color: #225CFF; border-color: #000000; }
+#btnAddTopFolder { background-color: #1D4ED8; }
+#btnAddTopFolder:hover { background-color: #2152E5; }
+#btnAddTopFolder:active { background-color: #2152E5; }
+#btnFooterSave { background-color: #1D4ED8; }
+#btnFooterSave:hover { background-color: #2152E5; }
+#btnFooterSave:active { background-color: #2152E5; }
+#btnDeletePreset { background-color: #EF4444; }
+#btnDeletePreset:hover { background-color: #DC2626; }
+#btnDeletePreset:active { background-color: #DC2626; }
+.collect-check .toggle-slider { background-color: #262626; color: #FFFFFF; border-color: #000000; }
+.collect-check .toggle-slider:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+.collect-check .toggle-slider:active { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; }
+#tileTypeMainComp { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#tileTypeMainComp:hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileTypeMainComp:active { background-color: #4ADE80; color: #000000; border-color: #52525B; border-width: 2px; }
+#rulesModalBackdrop .tf-modal-card { background-color: #000000; color: #F4F4F5; border-color: #000000; border-radius: 6px; border-width: 2px; }
+#rulesModalBackdrop .tf-modal-card:hover { background-color: #000000; color: #F4F4F5; border-color: #000000; }
+#rulesModalBackdrop .tf-modal-card:active { background-color: #000000; color: #000000; border-color: #000000; }
+#tileTypeStillImages { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#tileTypeStillImages:hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileTypeStillImages:active { background-color: #4ADE80; color: #000000; border-color: #52525B; border-width: 2px; }
+#tileTypePreComps { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#tileTypePreComps:hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileTypePreComps:active { background-color: #4ADE80; color: #000000; border-color: #52525B; border-width: 2px; }
+#tileTypeAudios { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#tileTypeAudios:hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileTypeAudios:active { background-color: #4ADE80; color: #000000; border-color: #52525B; border-width: 2px; }
+#tileTypeDataFiles { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#tileTypeDataFiles:hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileTypeDataFiles:active { background-color: #4ADE80; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileTypeVideos { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#tileTypeVideos:hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileTypeVideos:active { background-color: #4ADE80; color: #000000; border-color: #52525B; border-width: 2px; }
+#tileTypeSolids { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#tileTypeSolids:hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileTypeSolids:active { background-color: #4ADE80; color: #000000; border-color: #52525B; border-width: 2px; }
+#rulesModalBackdrop .tf-toggle .tf-toggle__face { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#rulesModalBackdrop .tf-toggle:hover .tf-toggle__face { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#rulesModalBackdrop .tf-toggle:active .tf-toggle__face { background-color: #4ADE80; color: #000000; border-color: #52525B; border-width: 2px; }
+#rulesModalBackdrop .tf-toggle input:checked + .tf-toggle__face { background-color: #4ADE80; color: #000000; border-color: #000000; border-width: 2px; font-weight: 600; }
+#rulesModalBackdrop .tf-toggle:hover input:checked + .tf-toggle__face { background-color: #7DE8A6; color: #000000; border-color: #000000; }
+#tileRuleGroupByMainComp { background-color: #27272A; color: #F4F4F5; border-color: #52525B; border-radius: 6px; border-width: 2px; }
+#tileRuleGroupByMainComp:hover { background-color: #3F3F46; color: #F4F4F5; border-color: #52525B; border-width: 2px; }
+#tileRuleGroupByMainComp:active { background-color: #4ADE80; color: #000000; border-color: #52525B; border-width: 2px; }
+#btnAddNameTag { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; border-radius: 6px; border-width: 2px; }
+#btnAddNameTag:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnAddNameTag:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+#btnApplyRulesModal { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; border-radius: 6px; border-width: 2px; }
+#btnApplyRulesModal:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnApplyRulesModal:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+#btnComments:hover { background-color: #225CFF; }
+#btnComments:active { background-color: #225CFF; }
+.collect-box--options { background-color: #212121; color: #D4D4D4; border-color: #000000; }
+.collect-box--options:hover { background-color: #212121; color: #D4D4D4; border-color: #000000; }
+.collect-box--options:active { background-color: #212121; color: #D4D4D4; border-color: #000000; }
+#btnRollbackSaveAndContinue { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; }
+#btnRollbackSaveAndContinue:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnRollbackSaveAndContinue:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+#btnRollbackContinueWithoutSave { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnRollbackContinueWithoutSave:hover { background-color: #EF4444; color: #FFFFFF; border-color: #000000; }
+#btnRollbackContinueWithoutSave:active { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnConfirmSaveAs { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; }
+#btnConfirmSaveAs:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnConfirmSaveAs:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+#btnCancelConfirm { background-color: #262626; color: #F4F4F5; border-color: #000000; border-width: 2px; border-radius: 6px; }
+#btnCancelConfirm:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnCancelConfirm:active { background-color: #18181B; color: #E4E4E7; border-color: #000000; }
+#btnAcceptConfirm { border-width: 2px; border-radius: 6px; background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnAcceptConfirm:hover { background-color: #EF4444; color: #FFFFFF; border-color: #000000; }
+#btnAcceptConfirm:active { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#inpNewExtension { border-radius: 6px; border-width: 2px; background-color: #0D0D0E; border-color: #3F3F46; }
+#inpNewExtension:hover { border-color: #3F3F46; }
+#inpNewExtension:active { border-color: #3F3F46; }
+#inpNewNameTag { border-radius: 6px; border-width: 2px; background-color: #0D0D0E; border-color: #3F3F46; }
+#inpNewNameTag:hover { border-color: #3F3F46; }
+#inpNewNameTag:active { border-color: #3F3F46; }
+#lblSeparateAudioCategories .tf-toggle__face { background-color: #18181B; color: #FFFFFF; border-color: #52525B; border-width: 2px; border-radius: 6px; }
+#lblSeparateAudioCategories:hover .tf-toggle__face { background-color: #18181B; color: #FFFFFF; border-color: #52525B; }
+#lblSeparateAudioCategories:active .tf-toggle__face { background-color: #FCDD61; color: #000000; border-color: #000000; }
+#lblSeparateAudioCategories input:checked + .tf-toggle__face { background-color: #FACC15; color: #000000; border-color: #000000; }
+#lblSeparateAudioCategories:hover input:checked + .tf-toggle__face { background-color: #FCDD61; color: #000000; border-color: #000000; }
+#lblNumberAudioCategories .tf-toggle__face { background-color: #18181B; color: #FFFFFF; border-color: #52525B; border-width: 2px; border-radius: 6px; }
+#lblNumberAudioCategories:hover .tf-toggle__face { background-color: #18181B; color: #FFFFFF; border-color: #52525B; }
+#lblNumberAudioCategories:active .tf-toggle__face { background-color: #FCDD61; color: #000000; border-color: #000000; }
+#lblNumberAudioCategories input:checked + .tf-toggle__face { background-color: #FACC15; color: #000000; border-color: #000000; }
+#lblNumberAudioCategories:hover input:checked + .tf-toggle__face { background-color: #FCDD61; color: #000000; border-color: #000000; }
+#btnUnsavedDiscard { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnUnsavedDiscard:hover { background-color: #EF4444; color: #FFFFFF; border-color: #000000; }
+#btnUnsavedDiscard:active { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnUnsavedSaveClose { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; }
+#btnUnsavedSaveClose:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnUnsavedSaveClose:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+#btnReduceCancel { background-color: #262626; color: #FFFFFF; border-color: #000000; }
+#btnReduceCancel:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnReduceCancel:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+#btnReduceContinueWithoutSave { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnReduceContinueWithoutSave:hover { background-color: #EF4444; color: #FFFFFF; border-color: #000000; }
+#btnReduceContinueWithoutSave:active { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+#btnReduceSaveAndContinue { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; }
+#btnReduceSaveAndContinue:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnReduceSaveAndContinue:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+#btnCommentsCancel { background-color: #262626; color: #FFFFFF; border-color: #000000; }
+#btnCommentsCancel:hover { background-color: #EF4444; color: #FFFFFF; border-color: #000000; }
+#btnCommentsCancel:active { background-color: #DC2626; color: #FFFFFF; border-color: #000000; }
+.collect-tree-checkbox { background-color: #262626; color: #FFFFFF; border-color: #000000; }
+.collect-tree-checkbox:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+.collect-tree-checkbox:active { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; }
+#reduceModalBackdrop .tf-modal-card { background-color: #121214; color: #000000; border-color: #000000; }
+#reduceModalBackdrop .tf-modal-card:hover { background-color: #121214; color: #000000; border-color: #000000; }
+#reduceModalBackdrop .tf-modal-card:active { background-color: #121214; color: #000000; border-color: #000000; }
+#rollbackModalBackdrop .tf-modal-card { background-color: #121214; color: #000000; border-color: #000000; }
+#rollbackModalBackdrop .tf-modal-card:hover { background-color: #121214; color: #000000; border-color: #000000; }
+#rollbackModalBackdrop .tf-modal-card:active { background-color: #121214; color: #000000; border-color: #000000; }
+#btnCollect { background-color: #1D4ED8; color: #FFFFFF; border-color: #000000; }
+#btnCollect:hover { background-color: #225CFF; color: #FFFFFF; border-color: #000000; }
+#btnCollect:active { background-color: #2152E5; color: #FFFFFF; border-color: #000000; }
+.collect-box--targets { border-color: #000000; background-color: #212121; color: #D4D4D4; }
+.collect-box--targets:hover { border-color: #000000; background-color: #212121; color: #D4D4D4; }
+.collect-box--targets:active { border-color: #000000; background-color: #212121; color: #D4D4D4; }
+.collect-box--dest-disk { background-color: #212121; color: #D4D4D4; border-color: #000000; }
+.collect-box--dest-disk:hover { background-color: #212121; color: #D4D4D4; border-color: #000000; }
+.collect-box--dest-disk:active { background-color: #212121; color: #D4D4D4; border-color: #000000; }
+.editor-settings-toggles { width: 550px; }
+.collect-check > span:not(.toggle-slider):active { color: #F2F2F2; }
+.collect-disk-lbl { color: #F2F2F2; }
+.collect-disk-lbl:hover { color: #F2F2F2; }
+.collect-disk-lbl:active { color: #F2F2F2; }
+.collect-disk-grid:hover { color: #F2F2F2; }
+.collect-disk-grid:active { color: #F2F2F2; }
+#btnCheckUnused { background-color: #E4E4E7; color: #000000; border-color: #000000; font-weight: 800; line-height: 15px; }
+#btnCheckUnused:hover { background-color: #F4F4F5; color: #000000; border-color: #000000; }
+#btnCheckUnused:active { background-color: #D4D4D8; color: #000000; border-color: #000000; }
+#btnRollbackCancel:hover { background-color: #225CFF; }
+#btnRollbackCancel:active { background-color: #225CFF; }

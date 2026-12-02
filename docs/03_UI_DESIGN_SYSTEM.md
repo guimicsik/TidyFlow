@@ -21,7 +21,7 @@ No painel principal, os manifests definem tamanho inicial de `360 × 500 px` e m
 **Nunca recrie cores, bordas ou sombras locais nos CSS das janelas.**
 
 ### 2.1 Tokens do `:root` em `theme/tokens.css` (Design System Neo-Brutalista)
-- **Tipografia e Escalas:** `--tf-font-family` (Google Fonts: *Archivo*), `--tf-font-weight-bold` (`800`), `--tf-font-weight-medium` (`600`) + escalas de fonte (`--tf-font-size-hero`, `tile`, `toggle`, `rollback`, `preset-label`, `preset-select`, `modal-btn`).
+- **Tipografia e Escalas:** `--tf-font-family` (*Archivo* embutida localmente em `client/fonts/archivo/` — woff2 variável 100–900, normal + itálico, latin + latin-ext, licença OFL; importada no topo de `theme.css`, sem depender de internet. O `build_v1.ps1` copia `client/fonts` para o ZXP), `--tf-font-weight-bold` (`800`), `--tf-font-weight-medium` (`600`) + escalas de fonte (`--tf-font-size-hero`, `tile`, `toggle`, `rollback`, `preset-label`, `preset-select`, `modal-btn`).
 - **Paleta de Cores Editorial Monochrome + Electric Blue:**
   - Hero: `--tf-neo-hero-bg` (`#3B82F6`), `--tf-neo-hero-text` (`#FFFFFF`), `--tf-neo-hero-hover` (`#60A5FA`).
   - Tiles: `--tf-neo-tile-bg` (`#E4E4E7`), `--tf-neo-tile-text` (`#000000`), `--tf-neo-tile-hover` (`#F4F4F5`).

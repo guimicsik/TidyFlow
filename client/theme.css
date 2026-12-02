@@ -6,9 +6,10 @@
    Carregue SEMPRE antes de index.css / tree_editor.css / collect.css.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap');
+/* Archivo embutida localmente (antes vinha do Google Fonts e caia para Segoe UI sem internet) */
+@import url('fonts/archivo/archivo.css');
 @import url('theme/tokens.css');
-@import url('theme/studio-overrides.css');
+@import url('theme/panel-overrides.css');
 
 :root {
   /* 1. Tipografia & Pesos (Google Fonts: Archivo) */
@@ -229,7 +230,6 @@
   --tf-accent-hover: var(--tf-neo-primary-hover, #60A5FA);
   --tf-tile-radius: var(--tf-neo-radius, 6px);
 
-  /* Tokens Adicionados via Design Studio */
   --tf-editor-tree-gap: 4px;
   --tf-editor-tag-type-bg: #0000ff;
   --tf-editor-tag-type-text: #ffffff;
@@ -239,6 +239,15 @@
   --tf-editor-tag-fallback-text: #ffffff;
   --tf-editor-tag-name-bg: #ffffff;
   --tf-editor-tag-name-text: #000000;
+}
+
+/* Controles de formulario nao herdam a fonte por padrao no Chromium (caiam em Arial).
+   Seletor de baixa especificidade: classes que definem font-family proprio continuam valendo. */
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
 }
 
 
@@ -278,7 +287,6 @@
 /* ==========================================================================
    Ícones em Botões (.tf-btn-icon)
    ========================================================================== */
-/* Layout salvo pelo Studio; o rótulo continua disponível para acessibilidade. */
 button[data-tf-icon-size] > .tf-btn-icon,
 button[data-tf-icon-size] > svg {
   width: var(--tf-button-icon-size) !important;
@@ -400,17 +408,13 @@ button[data-tf-icon-position] > .tf-btn-icon {
     background-color 0.12s ease;
 }
 
-.tf-btn--hero:hover:not(:disabled),
-.tf-btn--hero.tf-force-hover:not(:disabled),
-body.tf-force-hover .tf-btn--hero:not(:disabled) {
+.tf-btn--hero:hover:not(:disabled){
   background-color: var(--tf-neo-hero-hover);
   transform: translate(var(--tf-neo-lift-hero), var(--tf-neo-lift-hero));
   box-shadow: var(--tf-neo-shadow-hero);
 }
 
-.tf-btn--hero:active:not(:disabled),
-.tf-btn--hero.tf-force-active:not(:disabled),
-body.tf-force-active .tf-btn--hero:not(:disabled) {
+.tf-btn--hero:active:not(:disabled){
   transform: translate(var(--tf-active-lift-hero, 0px), var(--tf-active-lift-hero, 0px));
   box-shadow: var(--tf-active-shadow-hero, 0px 0px 0px #000000);
 }
@@ -438,17 +442,13 @@ body.tf-force-active .tf-btn--hero:not(:disabled) {
     background-color 0.12s ease;
 }
 
-.tf-btn--tile:hover:not(:disabled),
-.tf-btn--tile.tf-force-hover:not(:disabled),
-body.tf-force-hover .tf-btn--tile:not(:disabled) {
+.tf-btn--tile:hover:not(:disabled){
   background-color: var(--tf-neo-tile-hover);
   transform: translate(var(--tf-neo-lift-tile), var(--tf-neo-lift-tile));
   box-shadow: var(--tf-neo-shadow-tile);
 }
 
-.tf-btn--tile:active:not(:disabled),
-.tf-btn--tile.tf-force-active:not(:disabled),
-body.tf-force-active .tf-btn--tile:not(:disabled) {
+.tf-btn--tile:active:not(:disabled){
   transform: translate(var(--tf-active-lift-tile, 0px), var(--tf-active-lift-tile, 0px));
   box-shadow: var(--tf-active-shadow-tile, 0px 0px 0px #000000);
 }
@@ -475,17 +475,13 @@ body.tf-force-active .tf-btn--tile:not(:disabled) {
     background-color 0.12s ease;
 }
 
-.tf-btn--tile-danger:hover:not(:disabled),
-.tf-btn--tile-danger.tf-force-hover:not(:disabled),
-body.tf-force-hover .tf-btn--tile-danger:not(:disabled) {
+.tf-btn--tile-danger:hover:not(:disabled){
   background-color: var(--tf-neo-danger-hover);
   transform: translate(var(--tf-neo-lift-tile), var(--tf-neo-lift-tile));
   box-shadow: var(--tf-neo-shadow-tile);
 }
 
-.tf-btn--tile-danger:active:not(:disabled),
-.tf-btn--tile-danger.tf-force-active:not(:disabled),
-body.tf-force-active .tf-btn--tile-danger:not(:disabled) {
+.tf-btn--tile-danger:active:not(:disabled){
   transform: translate(var(--tf-active-lift-tile, 0px), var(--tf-active-lift-tile, 0px));
   box-shadow: var(--tf-active-shadow-tile, 0px 0px 0px #000000);
 }
@@ -514,9 +510,7 @@ body.tf-force-active .tf-btn--tile-danger:not(:disabled) {
   color: var(--tf-neo-primary-text);
 }
 
-.tf-btn--primary:hover:not(:disabled),
-.tf-btn--primary.tf-force-hover:not(:disabled),
-body.tf-force-hover .tf-btn--primary:not(:disabled) {
+.tf-btn--primary:hover:not(:disabled){
   background-color: var(--tf-neo-primary-hover);
   transform: translate(var(--tf-neo-lift-mini), var(--tf-neo-lift-mini));
   box-shadow: var(--tf-neo-shadow-mini);
@@ -527,9 +521,7 @@ body.tf-force-hover .tf-btn--primary:not(:disabled) {
   color: var(--tf-neo-danger-text);
 }
 
-.tf-btn--destructive:hover:not(:disabled),
-.tf-btn--destructive.tf-force-hover:not(:disabled),
-body.tf-force-hover .tf-btn--destructive:not(:disabled) {
+.tf-btn--destructive:hover:not(:disabled){
   background-color: var(--tf-neo-danger-hover);
   transform: translate(var(--tf-neo-lift-mini), var(--tf-neo-lift-mini));
   box-shadow: var(--tf-neo-shadow-mini);
@@ -540,9 +532,7 @@ body.tf-force-hover .tf-btn--destructive:not(:disabled) {
   color: var(--tf-neo-success-text);
 }
 
-.tf-btn--success:hover:not(:disabled),
-.tf-btn--success.tf-force-hover:not(:disabled),
-body.tf-force-hover .tf-btn--success:not(:disabled) {
+.tf-btn--success:hover:not(:disabled){
   background-color: var(--tf-neo-success-hover, #26EBAB);
   transform: translate(var(--tf-neo-lift-mini), var(--tf-neo-lift-mini));
   box-shadow: var(--tf-neo-shadow-mini);
@@ -553,9 +543,7 @@ body.tf-force-hover .tf-btn--success:not(:disabled) {
   color: var(--tf-neo-warning-text);
 }
 
-.tf-btn--warning:hover:not(:disabled),
-.tf-btn--warning.tf-force-hover:not(:disabled),
-body.tf-force-hover .tf-btn--warning:not(:disabled) {
+.tf-btn--warning:hover:not(:disabled){
   background-color: var(--tf-neo-warning-hover, #FFC060);
   transform: translate(var(--tf-neo-lift-mini), var(--tf-neo-lift-mini));
   box-shadow: var(--tf-neo-shadow-mini);
@@ -566,29 +554,17 @@ body.tf-force-hover .tf-btn--warning:not(:disabled) {
   color: var(--tf-neo-ghost-text);
 }
 
-.tf-btn--ghost:hover:not(:disabled),
-.tf-btn--ghost.tf-force-hover:not(:disabled),
-body.tf-force-hover .tf-btn--ghost:not(:disabled) {
+.tf-btn--ghost:hover:not(:disabled){
   background-color: var(--tf-neo-ghost-hover);
   transform: translate(var(--tf-neo-lift-mini), var(--tf-neo-lift-mini));
   box-shadow: var(--tf-neo-shadow-mini);
 }
 
 .tf-btn--primary:active:not(:disabled),
-.tf-btn--primary.tf-force-active:not(:disabled),
-body.tf-force-active .tf-btn--primary:not(:disabled),
 .tf-btn--destructive:active:not(:disabled),
-.tf-btn--destructive.tf-force-active:not(:disabled),
-body.tf-force-active .tf-btn--destructive:not(:disabled),
 .tf-btn--success:active:not(:disabled),
-.tf-btn--success.tf-force-active:not(:disabled),
-body.tf-force-active .tf-btn--success:not(:disabled),
 .tf-btn--warning:active:not(:disabled),
-.tf-btn--warning.tf-force-active:not(:disabled),
-body.tf-force-active .tf-btn--warning:not(:disabled),
-.tf-btn--ghost:active:not(:disabled),
-.tf-btn--ghost.tf-force-active:not(:disabled),
-body.tf-force-active .tf-btn--ghost:not(:disabled) {
+.tf-btn--ghost:active:not(:disabled){
   transform: translate(0, 0);
   box-shadow: 0px 0px 0px #000000;
 }
@@ -661,17 +637,13 @@ body.tf-force-active .tf-btn--ghost:not(:disabled) {
     color 0.12s ease;
 }
 
-.tf-toggle:hover .tf-toggle__face,
-.tf-toggle.tf-force-hover .tf-toggle__face,
-body.tf-force-hover .tf-toggle .tf-toggle__face {
+.tf-toggle:hover .tf-toggle__face{
   background-color: var(--tf-neo-toggle-off-hover);
   transform: translate(var(--tf-neo-lift-tile), var(--tf-neo-lift-tile));
   box-shadow: var(--tf-neo-shadow-tile);
 }
 
-.tf-toggle:active .tf-toggle__face,
-.tf-toggle.tf-force-active .tf-toggle__face,
-body.tf-force-active .tf-toggle .tf-toggle__face {
+.tf-toggle:active .tf-toggle__face{
   transform: translate(0, 0);
   box-shadow: 0px 0px 0px #000000;
 }
@@ -684,9 +656,7 @@ body.tf-force-active .tf-toggle .tf-toggle__face {
 }
 
 .tf-toggle:hover input[type="checkbox"]:checked+.tf-toggle__face,
-.tf-toggle.active:hover .tf-toggle__face,
-body.tf-force-hover .tf-toggle input[type="checkbox"]:checked+.tf-toggle__face,
-body.tf-force-hover .tf-toggle.active .tf-toggle__face {
+.tf-toggle.active:hover .tf-toggle__face{
   background-color: var(--tf-neo-toggle-on-hover);
 }
 
@@ -1095,16 +1065,12 @@ input[type="checkbox"]:focus-visible+.toggle-slider {
     background-color var(--tf-anim-duration, 0.12s) ease !important;
 }
 
-.modal-footer-vertical .modal-btn:hover:not(:disabled),
-.modal-footer-vertical .modal-btn.tf-force-hover:not(:disabled),
-body.tf-force-hover .modal-footer-vertical .modal-btn:not(:disabled) {
+.modal-footer-vertical .modal-btn:hover:not(:disabled){
   transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px)) !important;
   box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0px #000000) !important;
 }
 
-.modal-footer-vertical .modal-btn:active:not(:disabled),
-.modal-footer-vertical .modal-btn.tf-force-active:not(:disabled),
-body.tf-force-active .modal-footer-vertical .modal-btn:not(:disabled) {
+.modal-footer-vertical .modal-btn:active:not(:disabled){
   transform: translate(0, 0) !important;
   box-shadow: 0px 0px 0px #000000 !important;
 }

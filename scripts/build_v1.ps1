@@ -46,34 +46,10 @@ Copy-Item -Path (Join-Path $ProjectRoot 'client\*.html') -Destination (Join-Path
 Copy-Item -Path (Join-Path $ProjectRoot 'client\*.css') -Destination (Join-Path $BundleDir 'client') -Force
 Copy-Item -Path (Join-Path $ProjectRoot 'client\*.js') -Destination (Join-Path $BundleDir 'client') -Force
 Copy-Item -Path (Join-Path $ProjectRoot 'client\presets\default_preset.json') -Destination (Join-Path $BundleDir 'client\presets\default_preset.json') -Force
-Copy-Item -Path (Join-Path $ProjectRoot 'client\theme\tokens.css') -Destination (Join-Path $BundleDir 'client\theme\tokens.css') -Force
+Copy-Item -Path (Join-Path $ProjectRoot 'client\theme\*.css') -Destination (Join-Path $BundleDir 'client\theme') -Force
+# Fonte Archivo embutida (woff2 + @font-face + licenca OFL), importada por theme.css
+Copy-Item -Path (Join-Path $ProjectRoot 'client\fonts') -Destination (Join-Path $BundleDir 'client') -Recurse -Force
 Copy-Item -Path (Join-Path $ProjectRoot 'host\*.jsx') -Destination (Join-Path $BundleDir 'host') -Force
-
-# Enxugar studio-overrides.css para producao: remove seletores .tf-force-* usados apenas no Design Studio
-$SrcOverrides = Join-Path $ProjectRoot 'client\theme\studio-overrides.css'
-$DstOverrides = Join-Path $BundleDir 'client\theme\studio-overrides.css'
-if (Test-Path -LiteralPath $SrcOverrides) {
-    $stripJs = @"
-const fs = require('fs');
-const src = fs.readFileSync(process.argv[1], 'utf8');
-const out = [];
-for (const rawLine of src.split(/\r?\n/)) {
-  const line = rawLine.trim();
-  if (!line || line.startsWith('/*')) continue;
-  const braceIdx = line.indexOf('{');
-  if (braceIdx === -1) { out.push(line); continue; }
-  const selPart = line.slice(0, braceIdx);
-  const bodyPart = line.slice(braceIdx);
-  const kept = selPart.split(',').map(s => s.trim()).filter(s => s && !s.includes('tf-force-'));
-  if (kept.length > 0) out.push(kept.join(', ') + ' ' + bodyPart);
-}
-fs.writeFileSync(process.argv[2], '/* TidyFlow Production Overrides */\n' + out.join('\n') + '\n', 'utf8');
-"@
-    & node -e $stripJs $SrcOverrides $DstOverrides
-    $origKb = [math]::Round((Get-Item -LiteralPath $SrcOverrides).Length / 1KB, 1)
-    $cleanKb = [math]::Round((Get-Item -LiteralPath $DstOverrides).Length / 1KB, 1)
-    Write-Host ("[OK] studio-overrides.css otimizado: {0} KB -> {1} KB" -f $origKb, $cleanKb) -ForegroundColor Green
-}
 
 foreach ($helperFile in @('resize_window.ps1', 'TidyFlowWinApi.dll')) {
     $srcHelper = Join-Path $ProjectRoot ("scripts\" + $helperFile)

@@ -152,19 +152,7 @@ body {
   background-color: var(--tf-toolbar-icon-active, #1e1e1e) !important;
 }
 
-.preset-icon-btn.tf-force-hover,
-body.tf-force-hover .preset-actions .preset-icon-btn {
-  background-color: var(--tf-toolbar-icon-hover, #3E84F6) !important;
-  transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px)) !important;
-  box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0px #000000) !important;
-}
 
-.preset-icon-btn.tf-force-active,
-body.tf-force-active .preset-actions .preset-icon-btn {
-  background-color: var(--tf-toolbar-icon-active, #1e1e1e) !important;
-  transform: translate(0, 0) !important;
-  box-shadow: 0px 0px 0px #000000 !important;
-}
 
 #btnCloseModal {
   background-color: var(--tf-btn-close-bg, #EF4444) !important;
@@ -181,19 +169,7 @@ body.tf-force-active .preset-actions .preset-icon-btn {
   background-color: var(--tf-btn-close-active, #B91C1C) !important;
 }
 
-#btnCloseModal.tf-force-hover,
-body.tf-force-hover #btnCloseModal {
-  background-color: var(--tf-btn-close-hover, #DC2626) !important;
-  transform: translate(var(--tf-neo-lift-tile, -2px), var(--tf-neo-lift-tile, -2px)) !important;
-  box-shadow: var(--tf-neo-shadow-tile, 3px 3px 0px #000000) !important;
-}
 
-#btnCloseModal.tf-force-active,
-body.tf-force-active #btnCloseModal {
-  background-color: var(--tf-btn-close-active, #B91C1C) !important;
-  transform: translate(0, 0) !important;
-  box-shadow: 0px 0px 0px #000000 !important;
-}
 
 .preset-icon-btn svg {
   display: block;
@@ -436,17 +412,13 @@ body.tf-force-active #btnCloseModal {
   user-select: none;
 }
 
-.prefix-preview:hover,
-.prefix-preview.tf-force-hover,
-body.tf-force-hover .prefix-preview {
+.prefix-preview:hover{
   background-color: var(--tf-editor-prefix-on-hover, #2152E5);
   transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px));
   box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0px #000000);
 }
 
-.prefix-preview:active,
-.prefix-preview.tf-force-active,
-body.tf-force-active .prefix-preview {
+.prefix-preview:active{
   background-color: var(--tf-editor-prefix-on-active, #1E40AF);
   transform: translate(0, 0);
   box-shadow: 0px 0px 0px #000000;
@@ -461,18 +433,14 @@ body.tf-force-active .prefix-preview {
   text-decoration: none;
 }
 
-.prefix-preview.prefix-off:hover,
-.prefix-preview.prefix-off.tf-force-hover,
-body.tf-force-hover .prefix-preview.prefix-off {
+.prefix-preview.prefix-off:hover{
   color: var(--tf-editor-prefix-off-text, #F4F4F5);
   background-color: var(--tf-editor-prefix-off-hover, #3F3F46);
   transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px));
   box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0px #000000);
 }
 
-.prefix-preview.prefix-off:active,
-.prefix-preview.prefix-off.tf-force-active,
-body.tf-force-active .prefix-preview.prefix-off {
+.prefix-preview.prefix-off:active{
   background-color: var(--tf-editor-prefix-off-active, #18181B);
   transform: translate(0, 0);
   box-shadow: 0px 0px 0px #000000;
@@ -588,17 +556,13 @@ body.tf-force-active .prefix-preview.prefix-off {
     border-color var(--tf-anim-duration, 0.12s) ease;
 }
 
-.row-btn:hover:not(:disabled),
-.row-btn.tf-force-hover:not(:disabled),
-body.tf-force-hover .row-btn:not(:disabled) {
+.row-btn:hover:not(:disabled){
   background-color: var(--tf-editor-row-btn-hover, #225CFF);
   transform: translate(var(--tf-neo-lift-mini, -2px), var(--tf-neo-lift-mini, -2px));
   box-shadow: var(--tf-neo-shadow-mini, 2px 2px 0 #000000);
 }
 
-.row-btn:active:not(:disabled),
-.row-btn.tf-force-active:not(:disabled),
-body.tf-force-active .row-btn:not(:disabled) {
+.row-btn:active:not(:disabled){
   background-color: var(--tf-editor-row-btn-active, #1E1E1E);
   transform: translate(0, 0);
   box-shadow: 0 0 0 var(--tf-neo-border-color, #000000);
@@ -873,11 +837,11 @@ body.tf-force-active .row-btn:not(:disabled) {
   color: #A1A1AA;
 }
 
-/* Seção 2: Grid 2 linhas (3 em cima + 2 centralizados embaixo, todos 148x42) */
+/* Seção 2: Grid 2 linhas (3 em cima + sobra alinhada à esquerda embaixo, todos 148x42) */
 .behavior-grid-v2 {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 6px;
 }
 

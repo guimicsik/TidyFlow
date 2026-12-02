@@ -4,54 +4,51 @@
 <head>
   <meta charset="UTF-8">
   <title>Project Manager (Collect Files)</title>
-  <!-- Google Fonts: Archivo (Neo-Brutalism Typography) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
+  <!-- Archivo (Neo-Brutalism Typography) embutida localmente: carregada via theme.css -> fonts/archivo/archivo.css -->
 
   <!-- Design system compartilhado (botões) — deve vir antes de collect.css -->
   <link rel="stylesheet" href="theme/tokens.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="collect.css">
+  <link rel="stylesheet" href="theme/figma-overrides.css">
 </head>
 
 <body>
-  <div class="collect-dialog" data-tf-design="collect-dialog" style="">
+  <div class="collect-dialog" data-tf-design="collect-dialog">
 
     <!-- Topo: Sequências (PPro) / Composições (AE) -->
 
 
     <!-- 2. Meio: Opções em Grade Ampla -->
     <fieldset class="collect-box collect-box--targets" data-tf-design="collect-targets-box">
-      <legend class="collect-legend st-text-box" data-tf-design="collect-targets-heading" style="">
-        <span id="lblTargetTitle" class="st-text-box" style="">Composições</span>
+      <legend class="collect-legend" data-tf-design="collect-targets-heading">
+        <span id="lblTargetTitle">Composições</span>
         <div class="collect-targets-actions">
           <button type="button" id="btnSelectAllTargets" class="collect-action-btn" title="Marcar todas"
-            aria-label="Marcar todas">
+ aria-label="Marcar todas">
             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3.5 8.5l3 3 6-6"></path>
             </svg>
           </button>
           <button type="button" id="btnSelectNoneTargets" class="collect-action-btn" title="Desmarcar todas"
-            aria-label="Desmarcar todas">
+ aria-label="Desmarcar todas">
             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 4l8 8M12 4l-8 8"></path>
             </svg>
           </button>
           <button type="button" id="btnExpandAllTargets" class="collect-action-btn" title="Expandir todas as pastas"
-            aria-label="Expandir todas as pastas">
+ aria-label="Expandir todas as pastas">
             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 6l4 4 4-4"></path>
             </svg>
           </button>
           <button type="button" id="btnCollapseAllTargets" class="collect-action-btn" title="Recolher todas as pastas"
-            aria-label="Recolher todas as pastas">
+ aria-label="Recolher todas as pastas">
             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 10l4-4 4 4"></path>
             </svg>
           </button>
@@ -64,20 +61,20 @@
       </div>
     </fieldset>
     <fieldset class="collect-box collect-box--options" data-tf-design="collect-options-box">
-      <legend class="collect-legend st-text-box" data-tf-design="collect-options-heading" style="">Opções</legend>
-      <div class="collect-options-grid st-section-group" data-tf-design="collect-options-grid">
+      <legend class="collect-legend" data-tf-design="collect-options-heading">Opções</legend>
+      <div class="collect-options-grid" data-tf-design="collect-options-grid">
 
         <div class="collect-check" id="rowExcludeUnused">
           <input type="checkbox" id="chkExcludeUnused" checked="">
           <label class="toggle-slider" for="chkExcludeUnused" data-tf-design="collect-exclude-unused-toggle"></label>
-          <span class="st-text-box" data-tf-design="collect-exclude-unused-label">Excluir mídias não usadas</span>
+          <span data-tf-design="collect-exclude-unused-label">Excluir mídias não usadas</span>
         </div>
 
         <!-- Exclusivo Premiere Pro: Áudio Conform -->
         <div class="collect-check is-ppro-only" id="rowAudioConform">
           <input type="checkbox" id="chkAudioConform">
           <label class="toggle-slider" for="chkAudioConform" data-tf-design="collect-audio-conform-toggle"></label>
-          <span class="st-text-box" data-tf-design="collect-audio-conform-label">Incluir arquivos de conformidade de
+          <span>Incluir arquivos de conformidade de
             áudio</span>
         </div>
 
@@ -85,40 +82,40 @@
         <div class="collect-check is-ppro-only" id="rowPreviewFiles">
           <input type="checkbox" id="chkPreviewFiles">
           <label class="toggle-slider" for="chkPreviewFiles" data-tf-design="collect-preview-files-toggle"></label>
-          <span class="st-text-box" data-tf-design="collect-preview-files-label">Incluir arquivos de Preview</span>
+          <span>Incluir arquivos de Preview</span>
         </div>
 
         <!-- Renomear Arquivo no Disco para o Nome do Clipe -->
         <div class="collect-check" id="rowRenameClipNames">
           <input type="checkbox" id="chkRenameClipNames">
           <label class="toggle-slider" for="chkRenameClipNames" data-tf-design="collect-rename-toggle"></label>
-          <span class="st-text-box" data-tf-design="collect-rename-label">Renomear mídias com o nome do clipe</span>
+          <span data-tf-design="collect-rename-label">Renomear mídias com o nome do clipe</span>
         </div>
 
         <!-- Exclusivo After Effects: Proxy -->
         <div class="collect-check is-ae-only" id="rowObeyProxy">
           <input type="checkbox" id="chkObeyProxy">
           <label class="toggle-slider" for="chkObeyProxy" data-tf-design="collect-proxy-toggle"></label>
-          <span class="st-text-box" data-tf-design="collect-proxy-label">Obedecer configurações de proxy</span>
+          <span data-tf-design="collect-proxy-label">Obedecer configurações de proxy</span>
         </div>
 
         <div class="collect-check" id="rowReportOnly">
           <input type="checkbox" id="chkReportOnly">
           <label class="toggle-slider" for="chkReportOnly" data-tf-design="collect-report-toggle"></label>
-          <span class="st-text-box" data-tf-design="collect-report-label">Gerar apenas relatório</span>
+          <span data-tf-design="collect-report-label">Gerar apenas relatório</span>
         </div>
 
         <div class="collect-check" id="rowReveal">
           <input type="checkbox" id="chkReveal" checked="">
           <label class="toggle-slider" for="chkReveal" data-tf-design="collect-reveal-toggle"></label>
-          <span class="st-text-box" data-tf-design="collect-reveal-label">Mostrar o projeto no Explorer ao
+          <span data-tf-design="collect-reveal-label">Mostrar o projeto no Explorer ao
             terminar</span>
         </div>
 
         <div class="collect-check" id="rowOpenCollected">
           <input type="checkbox" id="chkOpenCollected">
           <label class="toggle-slider" for="chkOpenCollected" data-tf-design="collect-open-project-toggle"></label>
-          <span class="st-text-box" data-tf-design="collect-open-project-label">Abrir o projeto ao terminar</span>
+          <span data-tf-design="collect-open-project-label">Abrir o projeto ao terminar</span>
         </div>
 
       </div>
@@ -126,16 +123,16 @@
 
     <!-- 3. Base: Caminho de Destino e Espaço em Disco (Juntos no mesmo bloco) -->
     <fieldset class="collect-box collect-box--dest-disk" data-tf-design="collect-destination-box">
-      <legend class="collect-legend st-text-box" data-tf-design="collect-destination-heading" style="">Destino e Espaço
+      <legend class="collect-legend" data-tf-design="collect-destination-heading">Destino e Espaço
         em Disco</legend>
 
       <!-- Caminho de Destino -->
       <div class="collect-dest-row" data-tf-design="collect-destination-row">
         <input type="text" id="inpDestPath" class="collect-text collect-text--dest" readonly=""
-          placeholder="Selecione a pasta de destino...">
+ placeholder="Selecione a pasta de destino...">
         <button type="button" id="btnBrowseDest" class="collect-btn-browse"><span class="tf-btn-icon"><svg
-              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
-              stroke-linejoin="round">
+ viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+ stroke-linejoin="round">
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
             </svg></span> </button>
       </div>
@@ -143,17 +140,17 @@
       <!-- Espaço em Disco -->
       <div class="collect-disk-grid" data-tf-design="collect-disk-grid">
         <div class="collect-disk-row">
-          <span class="collect-disk-lbl st-text-box" data-tf-design="collect-disk-available-label">Espaço em disco
+          <span class="collect-disk-lbl" data-tf-design="collect-disk-available-label">Espaço em disco
             disponível:</span>
           <span id="valDiskAvailable" class="collect-disk-val">--</span>
         </div>
         <div class="collect-disk-row">
-          <span class="collect-disk-lbl st-text-box" data-tf-design="collect-original-size-label">Tamanho do projeto
+          <span class="collect-disk-lbl" data-tf-design="collect-original-size-label">Tamanho do projeto
             original:</span>
           <span id="valOriginalSize" class="collect-disk-val">--</span>
         </div>
         <div class="collect-disk-row collect-disk-row--est">
-          <span class="collect-disk-lbl st-text-box" data-tf-design="collect-result-size-label">Tamanho resultante
+          <span class="collect-disk-lbl" data-tf-design="collect-result-size-label">Tamanho resultante
             (estimado):</span>
           <div class="collect-disk-est-val-box">
             <span id="valResultingSize" class="collect-disk-val">--</span>
@@ -186,14 +183,14 @@
       <div class="collect-footer-actions">
 
         <button type="button" id="btnCancel" class="collect-btn-cancel">Cancelar</button><button type="button"
-          id="btnCollect" class="collect-btn-ok">Collect</button>
+ id="btnCollect" class="collect-btn-ok">Collect</button>
       </div>
     </div>
   </div>
 
   <!-- Modal de Comentários (gravados no Report.txt) -->
   <div id="commentsBackdrop" class="collect-modal-backdrop" role="dialog" aria-modal="true"
-    aria-labelledby="commentsTitle">
+ aria-labelledby="commentsTitle">
     <div class="collect-modal-card" data-tf-design="collect-comments-modal-card">
       <div id="commentsTitle" class="collect-modal-title">Comentários</div>
       <p class="collect-modal-text" data-tf-design="collect-comments-description">Os comentários são gravados no

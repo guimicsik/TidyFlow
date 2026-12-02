@@ -423,8 +423,7 @@
   }
 
   function syncAudioSubToggleState() {
-    var isStudioPreview = !window.__adobe_cep__ && window.parent !== window;
-    if (!isPPro && !isStudioPreview) {
+    if (!isPPro) {
       if (chkSeparateAudioCategories) chkSeparateAudioCategories.disabled = true;
       if (chkNumberAudioCategories) chkNumberAudioCategories.disabled = true;
       if (lblSeparateAudioCategories) {
@@ -440,11 +439,6 @@
     if (chkSeparateAudioCategories) chkSeparateAudioCategories.disabled = false;
     if (lblSeparateAudioCategories) lblSeparateAudioCategories.classList.remove("is-disabled");
     if (!chkNumberAudioCategories) return;
-    if (isStudioPreview) {
-      chkNumberAudioCategories.disabled = false;
-      if (lblNumberAudioCategories) lblNumberAudioCategories.classList.remove("is-disabled");
-      return;
-    }
     var espOn = chkSeparateAudioCategories ? Boolean(chkSeparateAudioCategories.checked) : true;
     chkNumberAudioCategories.disabled = !espOn;
     if (lblNumberAudioCategories) {

@@ -16,7 +16,6 @@ Este arquivo define as regras e restrições obrigatórias para qualquer agente 
      - [`docs/04_COLLECT_FILES_SPEC.md`](docs/04_COLLECT_FILES_SPEC.md) — Especificação técnica do Collect Files (AE `.aepx` e PPro `.prproj`).
      - [`docs/05_ROADMAP_COLLECT_V2.md`](docs/05_ROADMAP_COLLECT_V2.md) — Plano técnico das próximas fases do Collect V2.
      - [`docs/06_HISTORICO_E_TESTES.md`](docs/06_HISTORICO_E_TESTES.md) — Suíte `npm test` e armadilhas técnicas já resolvidas.
-     - [`docs/07_DESIGN_STUDIO.md`](docs/07_DESIGN_STUDIO.md) — Editor visual localhost (`tools/studio/`) e sincronização bidirecional de design.
   3. Ao ler arquivos de código grandes (`aeft_organizer.jsx`, `ppro_organizer.jsx`, `tree_editor.js`, `PresetManager.js`, `CollectEngine.js`), use a tabela de linhas de `docs/01_ARQUITETURA_E_HOSTS.md` e passe `StartLine` e `EndLine` no `read_file`.
 - **Atualização da Documentação:** Caso uma mudança altere contratos, IDs ou arquitetura, atualize apenas o módulo correspondente em `docs/` (e o `MANIFESTO_MESTRE.md` se afetar contratos globais).
 
