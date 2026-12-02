@@ -7,10 +7,10 @@
 | Extensão ID | Arquivos | Geometria | Tipo | Porta Debug (AE / PPro) |
 | :--- | :--- | :--- | :--- | :--- |
 | `com.tidyflow` | `client/index.html`, `index.css`, `main.js` | `360 × 500 px` (mín. `320 × 80 px`, largura máxima livre) | `Panel` | `8088` / `8090` |
-| `com.tidyflow.editor` | `client/tree_editor.html`, `tree_editor.css`, `tree_editor.js` | `800 × 750 px` | `Modeless` | `8089` / `8091` |
+| `com.tidyflow.editor` | `client/tree_editor.html`, `tree_editor.css`, `tree_editor.js` | `800 × 750 px` (mín. `640 × 500 px`; `MaxSize` de 4096 é obrigatório: sem ele a janela `Modeless` não cresce além do tamanho inicial) | `Modeless` | `8089` / `8091` |
 | `com.tidyflow.collect` | `client/collect.html`, `collect.css`, `collect.js` | `600 × 750 px` | `Modeless` | `8093` / `8094` |
 
-> **Não volte Builder/Collect para `Panel`:** ao fechar no X uma janela `Panel`, o `CEPHtmlEngine` crashava em `libcef.dll` e o After Effects travava ~6 s. Com `Modeless`, o Collect fechou sem crash.
+> **Travamento ao fechar (em investigação):** às vezes o `CEPHtmlEngine` crasha em `libcef.dll` ao fechar uma janela e o After Effects trava ~6 s. Acontece em `Panel` e também em `Modeless`; a suspeita atual é o `resize_window.ps1`.
 
 ---
 
@@ -67,7 +67,7 @@ No painel principal, os manifests definem tamanho inicial de `360 × 500 px` e m
 - **Modais e Rodapé:**
   - Rodapé: `#appFooter`, `#appFooterCopyright` (`v1.0.0 · © 2026 GUIMICSIK`, estático sem clique), `#btnUpdateBadge`, `#btnOpenSettings` (ícone de engrenagem à direita).
   - Rollback: `#rollbackModalBackdrop`, `#btnRollbackSaveAndContinue`, `#btnRollbackContinueWithoutSave`, `#btnRollbackCancel`.
-  - Configurações & Atualizações: `#settingsModalBackdrop`, `#settingsLangSelect`, `#aboutVersionBadge`, `#aboutCopyrightText`, `#settingsCreditsText`, `#aboutUpdateStatus`, `#aboutReleaseNotes`, `#updateProgressWrap`, `#updateProgressBar`, `#btnCheckUpdate`, `#btnInstallUpdate`, `#btnOpenWebsite`, `#btnCloseSettings`, `#btnSaveSettings`.
+  - Configurações & Atualizações: `#settingsModalBackdrop`, `#settingsLangSelect`, `#aboutVersionBadge`, `#settingsCreditsText` (link para `websiteUrl`), `#aboutUpdateStatus`, `#aboutReleaseNotes`, `#updateProgressWrap`, `#updateProgressBar`, `#btnCheckUpdate`, `#btnInstallUpdate`, `#btnCloseSettings`, `#btnSaveSettings`.
 
 ### 3.2 Preset Builder (`client/tree_editor.html`)
 - **Barra Superior (Linha Única com Ícones) e Toggles (`.tf-toggle.editor-setting-toggle`):** `#presetSelect`, `#badgeBuiltIn`, `#badgeUnsaved`, `#btnDeletePreset`, `#btnSaveAsPreset`, `#btnResetDefault`, `#btnImportJson`, `#btnExportJson`, `#btnOpenPresetsFolder` (todos estilizados com `.preset-icon-btn`), `#chkUsePrefixNumbering`, `#chkGroupBySourceFolder` (*Pasta de origem*, com suporte a estado `.partial`), `#chkSeparateAudioCategories` (*Categorias de Áudio ESP*, desabilitado no AE), `#chkNumberAudioCategories` (*Numerar ESP*, desabilitado no AE).

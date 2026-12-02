@@ -1619,6 +1619,8 @@
   /* ---------- Inicialização e Isolamento por Host ---------- */
 
   function triggerWin32Resize(width, height) {
+    // TESTE: resize_window.ps1 desligado (suspeita de crash do CEP ao fechar a janela)
+    return;
     try {
       var req = (window.cep_node && window.cep_node.require) ? window.cep_node.require
         : (typeof require === "function" ? require : null);

@@ -11,26 +11,98 @@
 </head>
 
 <body>
-<!-- Barra de Seleção de Preset e Abertura do Preset Builder -->
+  <!-- Barra de Seleção de Preset e Abertura do Preset Builder -->
   <div class="preset-bar" data-tf-design="main-preset-bar">
     <span class="preset-bar-label" data-tf-design="main-preset-label" data-i18n="main.preset_label">Preset</span>
-    <select id="presetSelect" title="Selecionar Preset de Estrutura de Pastas" data-i18n-title="main.preset_select_title"><option value="Default Clean">[Default]</option></select>
-    <button type="button" id="btnOpenPresetBuilder" class="tf-btn tf-btn--ghost tf-btn--mini" title="Abrir Editor de Estrutura de Pastas, Labels e Filtros" data-i18n-title="main.preset_builder_title" style="font-size: 9px; --tf-button-icon-size: 18px;" data-tf-icon-size="custom"><span class="tf-btn-icon"><svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_34_26288)"><path d="M11.25 9C11.25 10.2426 10.2426 11.25 9 11.25C7.75736 11.25 6.75 10.2426 6.75 9C6.75 7.75736 7.75736 6.75 9 6.75C10.2426 6.75 11.25 7.75736 11.25 9Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#E4E4E7"/><path d="M14.55 11.25C14.4502 11.4762 14.4204 11.7271 14.4645 11.9704C14.5086 12.2137 14.6246 12.4382 14.7975 12.615L14.8425 12.66C15.124 12.9415 15.2821 13.3232 15.2821 13.7213C15.2821 14.1193 15.124 14.501 14.8425 14.7825C14.561 15.064 14.1793 15.2221 13.7812 15.2221C13.3832 15.2221 13.0015 15.064 12.72 14.7825L12.675 14.7375C12.4982 14.5646 12.2737 14.4486 12.0304 14.4045C11.7871 14.3604 11.5362 14.3902 11.31 14.49C11.0882 14.5851 10.899 14.7429 10.7657 14.9442C10.6325 15.1454 10.561 15.3812 10.56 15.6225V15.75C10.56 16.1478 10.402 16.5294 10.1207 16.8107C9.83936 17.092 9.45782 17.25 9.06 17.25C8.66218 17.25 8.28064 17.092 7.99934 16.8107C7.71804 16.5294 7.56 16.1478 7.56 15.75V15.6825C7.55419 15.4343 7.47384 15.1935 7.32938 14.9915C7.18493 14.7896 6.98305 14.6357 6.75 14.55C6.52379 14.4502 6.27286 14.4204 6.02956 14.4645C5.78626 14.5086 5.56176 14.6246 5.385 14.7975L5.34 14.8425C5.05854 15.124 4.6768 15.2821 4.27875 15.2821C3.8807 15.2821 3.49896 15.124 3.2175 14.8425C2.93604 14.561 2.77792 14.1793 2.77792 13.7812C2.77792 13.3832 2.93604 13.0015 3.2175 12.72L3.2625 12.675C3.4354 12.4982 3.55139 12.2737 3.5955 12.0304C3.63962 11.7871 3.60984 11.5362 3.51 11.31C3.41493 11.0882 3.25707 10.899 3.05585 10.7657C2.85463 10.6325 2.61884 10.561 2.3775 10.56H2.25C1.85218 10.56 1.47064 10.402 1.18934 10.1207C0.908035 9.83936 0.75 9.45782 0.75 9.06C0.75 8.66218 0.908035 8.28064 1.18934 7.99934C1.47064 7.71804 1.85218 7.56 2.25 7.56H2.3175C2.56575 7.55419 2.8065 7.47384 3.00847 7.32938C3.21045 7.18493 3.36429 6.98305 3.45 6.75C3.54984 6.52379 3.57962 6.27286 3.5355 6.02956C3.49139 5.78626 3.3754 5.56176 3.2025 5.385L3.1575 5.34C2.87604 5.05854 2.71792 4.6768 2.71792 4.27875C2.71792 3.8807 2.87604 3.49896 3.1575 3.2175C3.43896 2.93604 3.8207 2.77792 4.21875 2.77792C4.6168 2.77792 4.99854 2.93604 5.28 3.2175L5.325 3.2625C5.50176 3.4354 5.72626 3.55139 5.96956 3.5955C6.21285 3.63962 6.46379 3.60984 6.69 3.51H6.75C6.97183 3.41493 7.16101 3.25707 7.29427 3.05585C7.42753 2.85463 7.49904 2.61884 7.5 2.3775V2.25C7.5 1.85218 7.65804 1.47064 7.93934 1.18934C8.22064 0.908035 8.60218 0.75 9 0.75C9.39782 0.75 9.77936 0.908035 10.0607 1.18934C10.342 1.47064 10.5 1.85218 10.5 2.25V2.3175C10.501 2.55884 10.5725 2.79463 10.7057 2.99585C10.839 3.19707 11.0282 3.35493 11.25 3.45C11.4762 3.54984 11.7271 3.57962 11.9704 3.5355C12.2137 3.49139 12.4382 3.3754 12.615 3.2025L12.66 3.1575C12.9415 2.87604 13.3232 2.71792 13.7213 2.71792C13.9183 2.71792 14.1135 2.75674 14.2956 2.83216C14.4777 2.90758 14.6431 3.01813 14.7825 3.1575C14.9219 3.29687 15.0324 3.46232 15.1078 3.64441C15.1833 3.8265 15.2221 4.02166 15.2221 4.21875C15.2221 4.41584 15.1833 4.611 15.1078 4.79309C15.0324 4.97518 14.9219 5.14063 14.7825 5.28L14.7375 5.325C14.5646 5.50176 14.4486 5.72626 14.4045 5.96956C14.3604 6.21285 14.3902 6.46379 14.49 6.69V6.75C14.5851 6.97183 14.7429 7.16101 14.9442 7.29427C15.1454 7.42753 15.3812 7.49904 15.6225 7.5H15.75C16.1478 7.5 16.5294 7.65804 16.8107 7.93934C17.092 8.22064 17.25 8.60218 17.25 9C17.25 9.39782 17.092 9.77936 16.8107 10.0607C16.5294 10.342 16.1478 10.5 15.75 10.5H15.6825C15.4412 10.501 15.2054 10.5725 15.0042 10.7057C14.8029 10.839 14.6451 11.0282 14.55 11.25Z" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#E4E4E7"/></g><defs><clipPath id="clip0_34_26288"><rect width="18" height="18" fill="white"/></clipPath></defs></svg></span> </button>
+    <select id="presetSelect" title="Selecionar Preset de Estrutura de Pastas"
+      data-i18n-title="main.preset_select_title">
+      <option value="Default Clean">[Default]</option>
+    </select>
+    <button type="button" id="btnOpenPresetBuilder" class="tf-btn tf-btn--ghost tf-btn--mini"
+      title="Abrir Editor de Estrutura de Pastas, Labels e Filtros" data-i18n-title="main.preset_builder_title"
+      style="font-size: 9px; --tf-button-icon-size: 18px;" data-tf-icon-size="custom"><span class="tf-btn-icon"><svg
+          viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#clip0_34_26288)">
+            <path
+              d="M11.25 9C11.25 10.2426 10.2426 11.25 9 11.25C7.75736 11.25 6.75 10.2426 6.75 9C6.75 7.75736 7.75736 6.75 9 6.75C10.2426 6.75 11.25 7.75736 11.25 9Z"
+              stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#E4E4E7" />
+            <path
+              d="M14.55 11.25C14.4502 11.4762 14.4204 11.7271 14.4645 11.9704C14.5086 12.2137 14.6246 12.4382 14.7975 12.615L14.8425 12.66C15.124 12.9415 15.2821 13.3232 15.2821 13.7213C15.2821 14.1193 15.124 14.501 14.8425 14.7825C14.561 15.064 14.1793 15.2221 13.7812 15.2221C13.3832 15.2221 13.0015 15.064 12.72 14.7825L12.675 14.7375C12.4982 14.5646 12.2737 14.4486 12.0304 14.4045C11.7871 14.3604 11.5362 14.3902 11.31 14.49C11.0882 14.5851 10.899 14.7429 10.7657 14.9442C10.6325 15.1454 10.561 15.3812 10.56 15.6225V15.75C10.56 16.1478 10.402 16.5294 10.1207 16.8107C9.83936 17.092 9.45782 17.25 9.06 17.25C8.66218 17.25 8.28064 17.092 7.99934 16.8107C7.71804 16.5294 7.56 16.1478 7.56 15.75V15.6825C7.55419 15.4343 7.47384 15.1935 7.32938 14.9915C7.18493 14.7896 6.98305 14.6357 6.75 14.55C6.52379 14.4502 6.27286 14.4204 6.02956 14.4645C5.78626 14.5086 5.56176 14.6246 5.385 14.7975L5.34 14.8425C5.05854 15.124 4.6768 15.2821 4.27875 15.2821C3.8807 15.2821 3.49896 15.124 3.2175 14.8425C2.93604 14.561 2.77792 14.1793 2.77792 13.7812C2.77792 13.3832 2.93604 13.0015 3.2175 12.72L3.2625 12.675C3.4354 12.4982 3.55139 12.2737 3.5955 12.0304C3.63962 11.7871 3.60984 11.5362 3.51 11.31C3.41493 11.0882 3.25707 10.899 3.05585 10.7657C2.85463 10.6325 2.61884 10.561 2.3775 10.56H2.25C1.85218 10.56 1.47064 10.402 1.18934 10.1207C0.908035 9.83936 0.75 9.45782 0.75 9.06C0.75 8.66218 0.908035 8.28064 1.18934 7.99934C1.47064 7.71804 1.85218 7.56 2.25 7.56H2.3175C2.56575 7.55419 2.8065 7.47384 3.00847 7.32938C3.21045 7.18493 3.36429 6.98305 3.45 6.75C3.54984 6.52379 3.57962 6.27286 3.5355 6.02956C3.49139 5.78626 3.3754 5.56176 3.2025 5.385L3.1575 5.34C2.87604 5.05854 2.71792 4.6768 2.71792 4.27875C2.71792 3.8807 2.87604 3.49896 3.1575 3.2175C3.43896 2.93604 3.8207 2.77792 4.21875 2.77792C4.6168 2.77792 4.99854 2.93604 5.28 3.2175L5.325 3.2625C5.50176 3.4354 5.72626 3.55139 5.96956 3.5955C6.21285 3.63962 6.46379 3.60984 6.69 3.51H6.75C6.97183 3.41493 7.16101 3.25707 7.29427 3.05585C7.42753 2.85463 7.49904 2.61884 7.5 2.3775V2.25C7.5 1.85218 7.65804 1.47064 7.93934 1.18934C8.22064 0.908035 8.60218 0.75 9 0.75C9.39782 0.75 9.77936 0.908035 10.0607 1.18934C10.342 1.47064 10.5 1.85218 10.5 2.25V2.3175C10.501 2.55884 10.5725 2.79463 10.7057 2.99585C10.839 3.19707 11.0282 3.35493 11.25 3.45C11.4762 3.54984 11.7271 3.57962 11.9704 3.5355C12.2137 3.49139 12.4382 3.3754 12.615 3.2025L12.66 3.1575C12.9415 2.87604 13.3232 2.71792 13.7213 2.71792C13.9183 2.71792 14.1135 2.75674 14.2956 2.83216C14.4777 2.90758 14.6431 3.01813 14.7825 3.1575C14.9219 3.29687 15.0324 3.46232 15.1078 3.64441C15.1833 3.8265 15.2221 4.02166 15.2221 4.21875C15.2221 4.41584 15.1833 4.611 15.1078 4.79309C15.0324 4.97518 14.9219 5.14063 14.7825 5.28L14.7375 5.325C14.5646 5.50176 14.4486 5.72626 14.4045 5.96956C14.3604 6.21285 14.3902 6.46379 14.49 6.69V6.75C14.5851 6.97183 14.7429 7.16101 14.9442 7.29427C15.1454 7.42753 15.3812 7.49904 15.6225 7.5H15.75C16.1478 7.5 16.5294 7.65804 16.8107 7.93934C17.092 8.22064 17.25 8.60218 17.25 9C17.25 9.39782 17.092 9.77936 16.8107 10.0607C16.5294 10.342 16.1478 10.5 15.75 10.5H15.6825C15.4412 10.501 15.2054 10.5725 15.0042 10.7057C14.8029 10.839 14.6451 11.0282 14.55 11.25Z"
+              stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="#E4E4E7" />
+          </g>
+          <defs>
+            <clipPath id="clip0_34_26288">
+              <rect width="18" height="18" fill="white" />
+            </clipPath>
+          </defs>
+        </svg></span> </button>
   </div>
 
   <div class="field-group" data-tf-design="main-action-section">
-    <p id="noticeText" class="notice-text" data-i18n="main.notice_ae">Selecione as composições no painel antes de organizar.</p>
+    <p id="noticeText" class="notice-text" data-i18n="main.notice_ae">Selecione as composições no painel antes de
+      organizar.</p>
 
     <!-- Botão Hero Principal: 100% de largura -->
-    <button type="button" id="btnOrganize" class="tf-btn tf-btn--hero" data-tf-icon-position="left" data-tf-icon-size="custom" style="--tf-button-icon-size: 62px;"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.3333 10.3333H23.25L31 18.0833H51.6667C53.037 18.0833 54.3511 18.6277 55.3201 19.5966C56.289 20.5656 56.8333 21.8797 56.8333 23.25V46.5C56.8333 47.8703 56.289 49.1844 55.3201 50.1534C54.3511 51.1223 53.037 51.6667 51.6667 51.6667H10.3333C8.96305 51.6667 7.64889 51.1223 6.67995 50.1534C5.71101 49.1844 5.16667 47.8703 5.16667 46.5V15.5C5.16667 14.1297 5.71101 12.8156 6.67995 11.8466C7.64889 10.8777 8.96305 10.3333 10.3333 10.3333Z" stroke-width="6.45833" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg></span><span class="tf-btn-label">
-      <span class="btn-tile-label" data-tf-design="main-organize-label" data-i18n="main.organize" data-fit-text>Organizar Projeto</span>
-    </span></button>
+    <button type="button" id="btnOrganize" class="tf-btn tf-btn--hero" data-tf-icon-position="left"
+      data-tf-icon-size="custom" style="--tf-button-icon-size: 62px;"><span class="tf-btn-icon" aria-hidden="true"><svg
+          viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M10.3333 10.3333H23.25L31 18.0833H51.6667C53.037 18.0833 54.3511 18.6277 55.3201 19.5966C56.289 20.5656 56.8333 21.8797 56.8333 23.25V46.5C56.8333 47.8703 56.289 49.1844 55.3201 50.1534C54.3511 51.1223 53.037 51.6667 51.6667 51.6667H10.3333C8.96305 51.6667 7.64889 51.1223 6.67995 50.1534C5.71101 49.1844 5.16667 47.8703 5.16667 46.5V15.5C5.16667 14.1297 5.71101 12.8156 6.67995 11.8466C7.64889 10.8777 8.96305 10.3333 10.3333 10.3333Z"
+            stroke-width="6.45833" stroke-linecap="round" stroke-linejoin="round" stroke="white" />
+        </svg></span><span class="tf-btn-label">
+        <span class="btn-tile-label" data-tf-design="main-organize-label" data-i18n="main.organize"
+          data-fit-text>Organizar Projeto</span>
+      </span></button>
 
     <!-- Grade Secundária: 3 botões em colunas iguais (Fixo) -->
     <div class="actions-grid-secondary" data-tf-design="main-action-grid">
-      <button type="button" id="btnCreateStructure" class="tf-btn tf-btn--tile" title="Cria a estrutura de pastas vazia do preset selecionado" data-i18n-title="main.create_folders_title" data-tf-icon-mode="both" data-tf-icon-size="custom" style="--tf-button-icon-size: 36px;" data-tf-icon-position="top"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M33 28.5C33 29.2956 32.6839 30.0587 32.1213 30.6213C31.5587 31.1839 30.7956 31.5 30 31.5H6C5.20435 31.5 4.44129 31.1839 3.87868 30.6213C3.31607 30.0587 3 29.2956 3 28.5V7.5C3 6.70435 3.31607 5.94129 3.87868 5.37868C4.44129 4.81607 5.20435 4.5 6 4.5H13.5L16.5 9H30C30.7956 9 31.5587 9.31607 32.1213 9.87868C32.6839 10.4413 33 11.2044 33 12V28.5Z" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M18 16.5V25.5" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M13.5 21H22.5" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg></span><span class="tf-btn-label"><span class="btn-tile-label" data-tf-design="main-create-label"><span data-i18n="main.create_folders" data-fit-group="main-tiles">Criar pastas</span></span></span></button><button type="button" id="btnMediaOnly" class="tf-btn tf-btn--tile" title="Organiza todas as mídias do projeto nas pastas do preset selecionado" data-i18n-title="main.org_media_title" data-tf-icon-mode="both" data-tf-icon-size="custom" style="--tf-button-icon-size: 29px;" data-tf-icon-position="top"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.05084 2.41667H23.9492C25.404 2.41667 26.5833 3.59603 26.5833 5.05084V23.9492C26.5833 25.404 25.404 26.5833 23.9492 26.5833H5.05084C3.59603 26.5833 2.41667 25.404 2.41667 23.9492V5.05084C2.41667 3.59603 3.59603 2.41667 5.05084 2.41667Z" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M8.45833 2.41667V26.5833" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M20.5417 2.41667V26.5833" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M2.41667 14.5H26.5833" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg></span><span class="tf-btn-label"><span class="btn-tile-label" data-tf-design="main-media-label"><span data-i18n="main.org_media" data-fit-group="main-tiles">Org. Mídias</span></span></span></button><button type="button" id="btnOpenCollect" class="tf-btn tf-btn--tile" title="Abrir a janela de Collect Files (Project Manager)" data-i18n-title="main.collect_files_title" data-tf-icon-mode="both" data-tf-icon-size="custom" style="--tf-button-icon-size: 32px;" data-tf-icon-position="top"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4H13.3333V13.3333H4V4Z" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M18.6667 4H28V13.3333H18.6667V4Z" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M18.6667 18.6667H28V28H18.6667V18.6667Z" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M8.66666 13.3333V23.3333H18.6667" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg></span><span class="tf-btn-label"><span class="btn-tile-label" data-tf-design="main-collect-label"><span data-i18n="main.collect_files" data-fit-group="main-tiles">Collect Files</span></span></span></button>
+      <button type="button" id="btnCreateStructure" class="tf-btn tf-btn--tile"
+        title="Cria a estrutura de pastas vazia do preset selecionado" data-i18n-title="main.create_folders_title"
+        data-tf-icon-mode="both" data-tf-icon-size="custom" style="--tf-button-icon-size: 36px;"
+        data-tf-icon-position="top"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M33 28.5C33 29.2956 32.6839 30.0587 32.1213 30.6213C31.5587 31.1839 30.7956 31.5 30 31.5H6C5.20435 31.5 4.44129 31.1839 3.87868 30.6213C3.31607 30.0587 3 29.2956 3 28.5V7.5C3 6.70435 3.31607 5.94129 3.87868 5.37868C4.44129 4.81607 5.20435 4.5 6 4.5H13.5L16.5 9H30C30.7956 9 31.5587 9.31607 32.1213 9.87868C32.6839 10.4413 33 11.2044 33 12V28.5Z"
+              stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black" />
+            <path d="M18 16.5V25.5" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"
+              stroke="black" />
+            <path d="M13.5 21H22.5" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"
+              stroke="black" />
+          </svg></span><span class="tf-btn-label"><span class="btn-tile-label" data-tf-design="main-create-label"><span
+              data-i18n="main.create_folders" data-fit-group="main-tiles">Criar
+              pastas</span></span></span></button><button type="button" id="btnMediaOnly" class="tf-btn tf-btn--tile"
+        title="Organiza todas as mídias do projeto nas pastas do preset selecionado"
+        data-i18n-title="main.org_media_title" data-tf-icon-mode="both" data-tf-icon-size="custom"
+        style="--tf-button-icon-size: 29px;" data-tf-icon-position="top"><span class="tf-btn-icon"
+          aria-hidden="true"><svg viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M5.05084 2.41667H23.9492C25.404 2.41667 26.5833 3.59603 26.5833 5.05084V23.9492C26.5833 25.404 25.404 26.5833 23.9492 26.5833H5.05084C3.59603 26.5833 2.41667 25.404 2.41667 23.9492V5.05084C2.41667 3.59603 3.59603 2.41667 5.05084 2.41667Z"
+              stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black" />
+            <path d="M8.45833 2.41667V26.5833" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"
+              stroke="black" />
+            <path d="M20.5417 2.41667V26.5833" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"
+              stroke="black" />
+            <path d="M2.41667 14.5H26.5833" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"
+              stroke="black" />
+          </svg></span><span class="tf-btn-label"><span class="btn-tile-label" data-tf-design="main-media-label"><span
+              data-i18n="main.org_media" data-fit-group="main-tiles">Org. Mídias</span></span></span></button><button
+        type="button" id="btnOpenCollect" class="tf-btn tf-btn--tile"
+        title="Abrir a janela de Collect Files (Project Manager)" data-i18n-title="main.collect_files_title"
+        data-tf-icon-mode="both" data-tf-icon-size="custom" style="--tf-button-icon-size: 32px;"
+        data-tf-icon-position="top"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4H13.3333V13.3333H4V4Z" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"
+              stroke="black" />
+            <path d="M18.6667 4H28V13.3333H18.6667V4Z" stroke-width="2.08333" stroke-linecap="round"
+              stroke-linejoin="round" stroke="black" />
+            <path d="M18.6667 18.6667H28V28H18.6667V18.6667Z" stroke-width="2.08333" stroke-linecap="round"
+              stroke-linejoin="round" stroke="black" />
+            <path d="M8.66666 13.3333V23.3333H18.6667" stroke-width="2.08333" stroke-linecap="round"
+              stroke-linejoin="round" stroke="black" />
+          </svg></span><span class="tf-btn-label"><span class="btn-tile-label" data-tf-design="main-collect-label"><span
+              data-i18n="main.collect_files" data-fit-group="main-tiles">Collect Files</span></span></span></button>
 
-      
+
     </div>
   </div>
 
@@ -39,22 +111,57 @@
     <div class="toggles-grid toggles-grid-top" data-tf-design="main-toggles-grid">
 
 
-      <label class="tf-toggle" title="Salvar projeto antes de fazer esse ajuste" data-i18n-title="main.save_before_title" data-tf-design="main-save-toggle">
+      <label class="tf-toggle" title="Salvar projeto antes de fazer esse ajuste"
+        data-i18n-title="main.save_before_title" data-tf-design="main-save-toggle">
         <input type="checkbox" id="chkSaveProject" checked="">
-        <span class="tf-toggle__face" data-tf-design="main-save-toggle-label" data-i18n="main.save_before" data-fit-group="main-toggles">Salvar antes<br>de organizar</span>
-      </label><label class="tf-toggle" title="Deletar pastas que ficarem vazias após a organização" data-i18n-title="main.delete_empty_title" data-tf-design="main-empty-toggle">
+        <span class="tf-toggle__face" data-tf-design="main-save-toggle-label" data-i18n="main.save_before"
+          data-fit-group="main-toggles">Salvar antes<br>de organizar</span>
+      </label><label class="tf-toggle" title="Deletar pastas que ficarem vazias após a organização"
+        data-i18n-title="main.delete_empty_title" data-tf-design="main-empty-toggle">
         <input type="checkbox" id="chkDeleteEmptyFolders" checked="">
-        <span class="tf-toggle__face" data-tf-design="main-empty-toggle-label" data-i18n="main.delete_empty" data-fit-group="main-toggles">Excluir pastas<br>vazias</span>
-      </label><button type="button" id="btnCheckUnused" class="tf-btn tf-btn--tile" title="Identifica mídias e composições fora da pasta de Output que não estão sendo usadas e move para 'Nunca Usadas'" data-i18n-title="main.check_unused_title" data-tf-icon-mode="both" data-tf-icon-size="custom" style="--tf-button-icon-size: 30px;" data-tf-icon-position="top" data-tf-design="main-check-unused-btn"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 2.5L2.5 8.75L15 15L27.5 8.75L15 2.5Z" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M2.5 21.25L15 27.5L27.5 21.25" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/><path d="M2.5 15L15 21.25L27.5 15" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg></span><span class="tf-btn-label"><span class="btn-tile-label" data-tf-design="main-check-unused-label"><span data-i18n="main.check_unused" data-fit-group="main-tiles">Verificar Arqv.</span></span></span></button>
+        <span class="tf-toggle__face" data-tf-design="main-empty-toggle-label" data-i18n="main.delete_empty"
+          data-fit-group="main-toggles">Excluir pastas<br>vazias</span>
+      </label><button type="button" id="btnCheckUnused" class="tf-btn tf-btn--tile"
+        title="Identifica mídias e composições fora da pasta de Output que não estão sendo usadas e move para 'Nunca Usadas'"
+        data-i18n-title="main.check_unused_title" data-tf-icon-mode="both" data-tf-icon-size="custom"
+        style="--tf-button-icon-size: 30px;" data-tf-icon-position="top" data-tf-design="main-check-unused-btn"><span
+          class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 30 30" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 2.5L2.5 8.75L15 15L27.5 8.75L15 2.5Z" stroke-width="2.08333" stroke-linecap="round"
+              stroke-linejoin="round" stroke="black" />
+            <path d="M2.5 21.25L15 27.5L27.5 21.25" stroke-width="2.08333" stroke-linecap="round"
+              stroke-linejoin="round" stroke="black" />
+            <path d="M2.5 15L15 21.25L27.5 15" stroke-width="2.08333" stroke-linecap="round" stroke-linejoin="round"
+              stroke="black" />
+          </svg></span><span class="tf-btn-label"><span class="btn-tile-label"
+            data-tf-design="main-check-unused-label"><span data-i18n="main.check_unused"
+              data-fit-group="main-tiles">Verificar Arqv.</span></span></span></button>
 
-      
-    </div><div class="rollback-row" data-tf-design="main-rollback-row">
-      <button type="button" id="btnRollback" class="tf-btn tf-btn--tile-danger" title="Desorganiza o projeto de volta como estava antes de apertar o botão de organizar" data-i18n-title="main.rollback_title" style="letter-spacing: 0px; --tf-button-icon-size: 33px;" data-tf-icon-size="custom"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 31 33" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_34_26342)"><path d="M1.34613 12.5553C1.93955 12.0608 2.80119 12.1556 3.27067 12.767L4.83569 14.8051C5.88304 8.06485 11.8557 3.25676 18.435 3.98022C25.1993 4.72401 30.0432 11.0327 29.2544 18.0712C28.4656 25.1096 22.3428 30.2125 15.5785 29.4687C14.8269 29.386 14.2887 28.6851 14.3764 27.903C14.464 27.121 15.1443 26.554 15.8959 26.6366C21.157 27.2151 25.9192 23.2463 26.5327 17.7719C27.1462 12.2976 23.3787 7.39077 18.1177 6.81227C13.0518 6.25523 8.44835 9.91444 7.56607 15.0743L9.5112 13.4532C10.1046 12.9586 10.9663 13.0534 11.4357 13.6648C11.9052 14.2762 11.8047 15.1728 11.2113 15.6673L6.65269 19.4665C6.36772 19.704 6.00487 19.8151 5.64394 19.7754C5.28302 19.7357 4.95361 19.5485 4.72816 19.2549L1.12171 14.5579C0.652238 13.9465 0.752724 13.0499 1.34613 12.5553Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/></g><defs><clipPath id="clip0_34_26342"><rect width="31" height="33" fill="white"/></clipPath></defs></svg></span>
-        <span class="btn-tile-label" data-tf-design="main-rollback-label"><span data-i18n="main.rollback" data-fit-text>Desorganizar Projeto</span></span>
+
+    </div>
+    <div class="rollback-row" data-tf-design="main-rollback-row">
+      <button type="button" id="btnRollback" class="tf-btn tf-btn--tile-danger"
+        title="Desorganiza o projeto de volta como estava antes de apertar o botão de organizar"
+        data-i18n-title="main.rollback_title" style="letter-spacing: 0px; --tf-button-icon-size: 33px;"
+        data-tf-icon-size="custom"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 31 33" fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_34_26342)">
+              <path
+                d="M1.34613 12.5553C1.93955 12.0608 2.80119 12.1556 3.27067 12.767L4.83569 14.8051C5.88304 8.06485 11.8557 3.25676 18.435 3.98022C25.1993 4.72401 30.0432 11.0327 29.2544 18.0712C28.4656 25.1096 22.3428 30.2125 15.5785 29.4687C14.8269 29.386 14.2887 28.6851 14.3764 27.903C14.464 27.121 15.1443 26.554 15.8959 26.6366C21.157 27.2151 25.9192 23.2463 26.5327 17.7719C27.1462 12.2976 23.3787 7.39077 18.1177 6.81227C13.0518 6.25523 8.44835 9.91444 7.56607 15.0743L9.5112 13.4532C10.1046 12.9586 10.9663 13.0534 11.4357 13.6648C11.9052 14.2762 11.8047 15.1728 11.2113 15.6673L6.65269 19.4665C6.36772 19.704 6.00487 19.8151 5.64394 19.7754C5.28302 19.7357 4.95361 19.5485 4.72816 19.2549L1.12171 14.5579C0.652238 13.9465 0.752724 13.0499 1.34613 12.5553Z"
+                fill-rule="evenodd" clip-rule="evenodd" fill="white" />
+            </g>
+            <defs>
+              <clipPath id="clip0_34_26342">
+                <rect width="31" height="33" fill="white" />
+              </clipPath>
+            </defs>
+          </svg></span>
+        <span class="btn-tile-label" data-tf-design="main-rollback-label"><span data-i18n="main.rollback"
+            data-fit-text>Desorganizar Projeto</span></span>
       </button>
     </div>
 
-    
+
   </div>
   <div id="statusMsg"></div>
 
@@ -62,11 +169,16 @@
   <footer id="appFooter" class="app-footer">
     <span id="appFooterCopyright" class="app-footer-text">v1.0.0 · © 2026 GUIMICSIK</span>
     <div class="app-footer-actions">
-      <button type="button" id="btnUpdateBadge" class="update-badge" hidden title="Clique para ver e instalar a nova versão" data-i18n-title="main.update_badge_title"></button>
-      <button type="button" id="btnOpenSettings" class="app-footer-gear-btn" title="Configurações" data-i18n-title="main.settings_title" aria-label="Configurações">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button type="button" id="btnUpdateBadge" class="update-badge" hidden
+        title="Clique para ver e instalar a nova versão" data-i18n-title="main.update_badge_title"></button>
+      <button type="button" id="btnOpenSettings" class="app-footer-gear-btn" title="Configurações"
+        data-i18n-title="main.settings_title" aria-label="Configurações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
         </svg>
       </button>
     </div>
@@ -74,61 +186,71 @@
 
   <!-- Modal de Confirmação de Rollback -->
   <div id="rollbackModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true"
- aria-labelledby="rollbackModalTitle">
+    aria-labelledby="rollbackModalTitle">
     <div class="modal-card" data-tf-design="main-rollback-modal-card">
-        <div class="modal-header">
-          <span class="modal-title" id="rollbackModalTitle" data-i18n="rollback.title">Confirmar Rollback</span>
-        </div>
-        <div class="modal-body">
-          <p class="modal-text" id="lblRollbackText" data-i18n="rollback.text">Deseja salvar o projeto antes de continuar?</p>
-          <p class="modal-subtext" id="lblRollbackSubtext" data-i18n="rollback.subtext">O projeto será desorganizado, as pastas novas deletadas e os arquivos espalhados no projeto</p>
-        </div>
-        <div class="modal-footer modal-footer--3btns">
-          <button type="button" id="btnRollbackCancel" class="tf-btn tf-btn--ghost tf-btn--sm"><span data-i18n="rollback.cancel">Cancelar</span></button>
-          <button type="button" id="btnRollbackContinueWithoutSave" class="tf-btn tf-btn--warning tf-btn--sm"><span data-i18n="rollback.continue_no_save">Continuar sem Salvar</span></button><button type="button" id="btnRollbackSaveAndContinue" class="tf-btn tf-btn--primary tf-btn--sm"><span data-i18n="rollback.save_and_continue">Salvar e Continuar</span></button>
-          
-        </div>
+      <div class="modal-header">
+        <span class="modal-title" id="rollbackModalTitle" data-i18n="rollback.title">Confirmar Rollback</span>
       </div>
+      <div class="modal-body">
+        <p class="modal-text" id="lblRollbackText" data-i18n="rollback.text">Deseja salvar o projeto antes de continuar?
+        </p>
+        <p class="modal-subtext" id="lblRollbackSubtext" data-i18n="rollback.subtext">O projeto será desorganizado, as
+          pastas novas deletadas e os arquivos espalhados no projeto</p>
+      </div>
+      <div class="modal-footer modal-footer--3btns">
+        <button type="button" id="btnRollbackCancel" class="tf-btn tf-btn--ghost tf-btn--sm"><span
+            data-i18n="rollback.cancel">Cancelar</span></button>
+        <button type="button" id="btnRollbackContinueWithoutSave" class="tf-btn tf-btn--warning tf-btn--sm"><span
+            data-i18n="rollback.continue_no_save">Continuar sem Salvar</span></button><button type="button"
+          id="btnRollbackSaveAndContinue" class="tf-btn tf-btn--primary tf-btn--sm"><span
+            data-i18n="rollback.save_and_continue">Salvar e Continuar</span></button>
+
+      </div>
+    </div>
   </div>
 
   <!-- Modal de Configurações, Atualizações & Sobre -->
   <div id="settingsModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true"
- aria-labelledby="settingsModalTitle">
-    <div class="modal-card about-modal-card">
-      <div class="modal-header about-modal-header">
+    aria-labelledby="settingsModalTitle">
+    <div class="modal-card about-modal-card" data-tf-design="settings-modal-card">
+      <div class="modal-header about-modal-header" data-tf-design="settings-modal-header">
         <span class="modal-title" id="settingsModalTitle" data-i18n="settings.title">Configurações</span>
         <span class="about-version-pill" id="aboutVersionBadge">v1.0.0</span>
       </div>
-      <div class="modal-body">
-        <div class="settings-lang-row">
-          <label for="settingsLangSelect" class="settings-lang-label" data-i18n="settings.lang_label">Idioma</label>
+      <div class="modal-body" data-tf-design="settings-modal-body">
+        <div class="settings-lang-row" data-tf-design="settings-lang-row">
+          <label for="settingsLangSelect" class="settings-lang-label" data-tf-design="settings-lang-label"
+            data-i18n="settings.lang_label">Idioma</label>
           <select id="settingsLangSelect">
             <option value="auto" data-i18n="settings.lang_auto">Automático (App)</option>
             <option value="pt-BR">Português (BR)</option>
             <option value="en-US">English (US)</option>
           </select>
         </div>
-        <div class="about-update-box">
-          <p class="about-update-status" id="aboutUpdateStatus" data-i18n="settings.update_idle">Clique em verificar para checar novas versões.</p>
+        <div class="about-update-box" data-tf-design="settings-update-box">
+          <p class="about-update-status" id="aboutUpdateStatus" data-i18n="settings.update_idle">Clique em verificar
+            para checar novas versões.</p>
           <p class="about-release-notes" id="aboutReleaseNotes" hidden></p>
-          <button type="button" id="btnInstallUpdate" class="tf-btn tf-btn--primary tf-btn--sm about-install-btn" hidden><span data-i18n="settings.btn_install">Baixar e instalar</span></button>
+          <button type="button" id="btnInstallUpdate" class="tf-btn tf-btn--primary tf-btn--sm about-install-btn"
+            hidden><span data-i18n="settings.btn_install">Baixar e instalar</span></button>
           <div class="update-progress" id="updateProgressWrap" hidden>
             <div class="update-progress-bar" id="updateProgressBar"></div>
           </div>
-          <div class="settings-update-actions">
-            <button type="button" id="btnCheckUpdate" class="tf-btn tf-btn--ghost tf-btn--xs"><span data-i18n="settings.btn_check">Verificar atualização</span></button>
+          <div class="settings-update-actions" data-tf-design="settings-update-actions">
+            <button type="button" id="btnCheckUpdate" class="tf-btn tf-btn--ghost tf-btn--xs"><span
+                data-i18n="settings.btn_check">Verificar atualização</span></button>
           </div>
         </div>
-        <div class="settings-about-section">
-          <p class="about-copyright" id="aboutCopyrightText" data-i18n="settings.copyright_notice">© 2026 GUIMICSIK. Todos os direitos reservados.</p>
-          <p class="settings-credits" id="settingsCreditsText" data-i18n="settings.credits">Obrigado por usar o TidyFlow!</p>
+        <div class="settings-about-section" data-tf-design="settings-about-section">
+          <a href="#" class="settings-credits" id="settingsCreditsText" data-i18n="settings.credits">Obrigado por usar o TidyFlow!</a>
         </div>
       </div>
-      <div class="modal-footer about-modal-footer">
-        <button type="button" id="btnOpenWebsite" class="tf-btn tf-btn--ghost tf-btn--sm"><span data-i18n="settings.btn_website">Acessar site</span></button>
-        <div class="settings-footer-actions">
-          <button type="button" id="btnCloseSettings" class="tf-btn tf-btn--ghost tf-btn--sm"><span data-i18n="settings.btn_close">Fechar</span></button>
-          <button type="button" id="btnSaveSettings" class="tf-btn tf-btn--primary tf-btn--sm"><span data-i18n="settings.btn_save">Salvar</span></button>
+      <div class="modal-footer about-modal-footer" data-tf-design="settings-modal-footer">
+        <div class="settings-footer-actions" data-tf-design="settings-footer-actions">
+          <button type="button" id="btnCloseSettings" class="tf-btn tf-btn--ghost tf-btn--sm"><span
+              data-i18n="settings.btn_close">Fechar</span></button>
+          <button type="button" id="btnSaveSettings" class="tf-btn tf-btn--primary tf-btn--sm"><span
+              data-i18n="settings.btn_save">Salvar</span></button>
         </div>
       </div>
     </div>

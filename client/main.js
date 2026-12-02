@@ -285,6 +285,8 @@
   }
 
   function triggerCollectWindowResize(width, height) {
+    // TESTE: resize_window.ps1 desligado (suspeita de crash do CEP ao fechar a janela)
+    return;
     saveMainPanelRect();
     try {
       var req = (window.cep_node && window.cep_node.require) ? window.cep_node.require
@@ -805,7 +807,7 @@
     saveMainPanelRect();
   });
   enforcePanelMinWidth();
-  triggerCollectWindowResize(600, 750);
+  saveMainPanelRect();
 
   // Garantir que a versão mais recente de host/organizer.jsx + motor AEFT/PPRO esteja avaliada ao inicializar
   loadOrReloadHostScripts();
@@ -818,7 +820,6 @@
   var settingsModalBackdrop = document.getElementById("settingsModalBackdrop");
   var settingsLangSelect = document.getElementById("settingsLangSelect");
   var aboutVersionBadge = document.getElementById("aboutVersionBadge");
-  var aboutCopyrightText = document.getElementById("aboutCopyrightText");
   var settingsCreditsText = document.getElementById("settingsCreditsText");
   var aboutUpdateStatus = document.getElementById("aboutUpdateStatus");
   var aboutReleaseNotes = document.getElementById("aboutReleaseNotes");
@@ -826,7 +827,6 @@
   var updateProgressBar = document.getElementById("updateProgressBar");
   var btnCheckUpdate = document.getElementById("btnCheckUpdate");
   var btnInstallUpdate = document.getElementById("btnInstallUpdate");
-  var btnOpenWebsite = document.getElementById("btnOpenWebsite");
   var btnCloseSettings = document.getElementById("btnCloseSettings");
   var btnSaveSettings = document.getElementById("btnSaveSettings");
 
@@ -848,8 +848,12 @@
   if (aboutVersionBadge) {
     aboutVersionBadge.textContent = "v" + appMeta.version;
   }
-  if (btnOpenWebsite) {
-    btnOpenWebsite.hidden = !appMeta.websiteUrl;
+  if (settingsCreditsText) {
+    if (appMeta.websiteUrl) {
+      settingsCreditsText.setAttribute("href", appMeta.websiteUrl);
+    } else {
+      settingsCreditsText.removeAttribute("href");
+    }
   }
   if (settingsLangSelect && i18n) {
     settingsLangSelect.value = i18n.getPreference(csInterface);
@@ -889,7 +893,8 @@
     settingsModalBackdrop.classList.remove("open");
   }
 
-  function openWebsite() {
+  function openWebsite(e) {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
     var url = appMeta.websiteUrl;
     if (!url) return;
     try {
@@ -1014,11 +1019,11 @@
           var pathMod = req("path");
           var cp = req("child_process");
           if (process.platform === "win32") {
-            cp.execFile("explorer.exe", ["/select,", err.fallbackPath], function () {});
+            cp.execFile("explorer.exe", ["/select,", err.fallbackPath], function () { });
           } else if (process.platform === "darwin") {
-            cp.execFile("open", ["-R", err.fallbackPath], function () {});
+            cp.execFile("open", ["-R", err.fallbackPath], function () { });
           } else {
-            cp.execFile("xdg-open", [pathMod.dirname(err.fallbackPath)], function () {});
+            cp.execFile("xdg-open", [pathMod.dirname(err.fallbackPath)], function () { });
           }
         } catch (eOpen) { }
       }
@@ -1029,7 +1034,7 @@
   if (btnUpdateBadge) btnUpdateBadge.addEventListener("click", openSettingsModal);
   if (btnCloseSettings) btnCloseSettings.addEventListener("click", closeSettingsModal);
   if (btnSaveSettings) btnSaveSettings.addEventListener("click", saveAndCloseSettings);
-  if (btnOpenWebsite) btnOpenWebsite.addEventListener("click", openWebsite);
+  if (settingsCreditsText) settingsCreditsText.addEventListener("click", openWebsite);
   if (btnCheckUpdate) btnCheckUpdate.addEventListener("click", function () { runUpdateCheck(true); });
   if (btnInstallUpdate) btnInstallUpdate.addEventListener("click", runUpdateInstall);
   if (settingsModalBackdrop) {

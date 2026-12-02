@@ -299,7 +299,9 @@ body {
 }
 
 .settings-update-actions {
-  margin-top: 8px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .settings-lang-row {
@@ -324,7 +326,6 @@ body {
 
 .settings-lang-row .tf-select-trigger,
 #btnSaveSettings,
-#btnOpenWebsite.tf-btn--primary,
 .about-version-pill,
 .about-install-btn {
   background-color: #1D4ED8;
@@ -337,14 +338,12 @@ body {
 
 .settings-lang-row .tf-select-trigger:hover,
 #btnSaveSettings:hover:not(:disabled),
-#btnOpenWebsite.tf-btn--primary:hover:not(:disabled),
 .about-install-btn:hover:not(:disabled) {
   background-color: #225CFF;
   color: #FFFFFF;
 }
 
-#btnCheckUpdate:hover:not(:disabled),
-#btnOpenWebsite.tf-btn--ghost:hover:not(:disabled) {
+#btnCheckUpdate:hover:not(:disabled) {
   background-color: #225CFF;
   color: #FFFFFF;
   border-color: #000000;
@@ -363,18 +362,29 @@ body {
 }
 
 .settings-about-section {
-  margin-top: 10px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .settings-credits {
   font-size: 11px;
   color: #d4d4d8;
-  margin-top: 4px;
+  margin: 0;
   line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: default;
 }
 
-.about-modal-footer {
-  justify-content: space-between;
+.settings-credits[href] {
+  cursor: pointer;
+}
+
+.settings-credits[href]:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
 }
 
 .settings-footer-actions {
@@ -469,7 +479,7 @@ body {
 .about-modal-footer {
   display: flex;
   flex-wrap: nowrap;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
 }

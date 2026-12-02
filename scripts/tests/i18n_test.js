@@ -28,8 +28,8 @@ test("i18n/TEXTOS.md faz parse sem chaves duplicadas, vazias ou variáveis diver
 });
 
 test("client/i18n_strings.js está sincronizado com i18n/TEXTOS.md", function () {
-  var expected = builder.build({ dryRun: true }).content;
-  var actual = fs.readFileSync(builder.OUTPUT_JS, "utf8");
+  var expected = builder.build({ dryRun: true }).content.replace(/\r\n/g, "\n");
+  var actual = fs.readFileSync(builder.OUTPUT_JS, "utf8").replace(/\r\n/g, "\n");
   assert.eq(actual, expected, "client/i18n_strings.js está desatualizado — rode `npm run i18n`");
 });
 

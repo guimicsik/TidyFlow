@@ -8,7 +8,7 @@
     copyrightNotice: "© 2026 GUIMICSIK. Todos os direitos reservados.",
     credits: "Obrigado por usar o TidyFlow!",
     // Substitua pela URL pública do seu site quando finalizar
-    websiteUrl: "https://guimicsik.com",
+    websiteUrl: "guimicsik.com",
     // Preencha com a URL pública do latest.json (ex: "https://guimicsik.com/tidyflow/latest.json")
     updateManifestUrl: ""
   };
