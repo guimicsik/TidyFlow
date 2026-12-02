@@ -7,8 +7,10 @@
 | Extensão ID | Arquivos | Geometria | Tipo | Porta Debug (AE / PPro) |
 | :--- | :--- | :--- | :--- | :--- |
 | `com.tidyflow` | `client/index.html`, `index.css`, `main.js` | `360 × 500 px` (mín. `320 × 80 px`, largura máxima livre) | `Panel` | `8088` / `8090` |
-| `com.tidyflow.editor` | `client/tree_editor.html`, `tree_editor.css`, `tree_editor.js` | `740 × 640 px` | `Modeless` | `8089` / `8091` |
+| `com.tidyflow.editor` | `client/tree_editor.html`, `tree_editor.css`, `tree_editor.js` | `800 × 750 px` | `Modeless` | `8089` / `8091` |
 | `com.tidyflow.collect` | `client/collect.html`, `collect.css`, `collect.js` | `600 × 750 px` | `Modeless` | `8093` / `8094` |
+
+> **Não volte Builder/Collect para `Panel`:** ao fechar no X uma janela `Panel`, o `CEPHtmlEngine` crashava em `libcef.dll` e o After Effects travava ~6 s. Com `Modeless`, o Collect fechou sem crash.
 
 ---
 

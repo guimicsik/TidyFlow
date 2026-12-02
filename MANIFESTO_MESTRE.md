@@ -29,8 +29,8 @@ Leia **exclusivamente** o módulo necessário para a tarefa atual:
 - **Bundle ID:** `com.tidyflow` (compatível com After Effects `AEFT [16.0,99.9]` e Premiere Pro `PPRO [22.0,99.9]`).
 - **Janelas Registradas (`CSXS/manifest.xml`):**
   - `com.tidyflow` — Painel Principal (`client/index.html`, inicial `360×500 px`, mínimo `320×80 px`, expansão livre sem `<MaxSize>`).
-  - `com.tidyflow.editor` — Preset Builder (`client/tree_editor.html`, Modeless `740×640 px`).
-  - `com.tidyflow.collect` — Collect Files (`client/collect.html`, Modeless `390×460 px`).
+  - `com.tidyflow.editor` — Preset Builder (`client/tree_editor.html`, Modeless `800×750 px`).
+  - `com.tidyflow.collect` — Collect Files (`client/collect.html`, Modeless `600×750 px`).
 - **Canais CSEvent:**
   - `com.tidyflow.presetsUpdated` (disparado ao salvar/excluir/importar presets; sincroniza painel e editor).
   - `com.tidyflow.langChanged` (disparado ao trocar idioma em Configurações; atualiza as 3 janelas em tempo real).

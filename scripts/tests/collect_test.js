@@ -275,6 +275,16 @@ test("manifest registra com.tidyflow.collect apontando para collect.html", funct
   assert.includes(read(".debug"), 'Extension Id="com.tidyflow.collect"');
 });
 
+test("Builder e Collect são Modeless (Panel crasha o CEP ao fechar e trava o AE)", function () {
+  ["CSXS/manifest.xml", "CSXS/manifest.dev.xml"].forEach(function (file) {
+    var xml = read(file);
+    ["com.tidyflow.editor", "com.tidyflow.collect"].forEach(function (id) {
+      var block = xml.split('<Extension Id="' + id + '">')[1].split("</Extension>")[0];
+      assert.includes(block, "<Type>Modeless</Type>");
+    });
+  });
+});
+
 test("collect.js só usa IDs presentes em collect.html", function () {
   var html = read("client/collect.html");
   var js = read("client/collect.js");

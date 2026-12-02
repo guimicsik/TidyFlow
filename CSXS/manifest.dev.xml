@@ -65,7 +65,7 @@
           <AutoVisible>true</AutoVisible>
         </Lifecycle>
         <UI>
-          <Type>Panel</Type>
+          <Type>Modeless</Type>
           <Menu>TidyFlow - Preset Builder (dev)</Menu>
           <Geometry>
             <Size>
