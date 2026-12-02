@@ -100,19 +100,19 @@
           <AutoVisible>true</AutoVisible>
         </Lifecycle>
         <UI>
-          <Type>Panel</Type>
+          <Type>Modeless</Type>
           <Menu>TidyFlow - Collect Files</Menu>
           <Geometry>
             <Size>
-              <Height>700</Height>
+              <Height>750</Height>
               <Width>600</Width>
             </Size>
             <MinSize>
-              <Height>700</Height>
+              <Height>750</Height>
               <Width>600</Width>
             </MinSize>
             <MaxSize>
-              <Height>700</Height>
+              <Height>750</Height>
               <Width>600</Width>
             </MaxSize>
           </Geometry>
