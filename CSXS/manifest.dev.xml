@@ -38,17 +38,13 @@
           <Menu>TidyFlow (dev)</Menu>
           <Geometry>
             <Size>
-              <Height>460</Height>
+              <Height>500</Height>
               <Width>360</Width>
             </Size>
             <MinSize>
-              <Height>460</Height>
-              <Width>360</Width>
+              <Height>80</Height>
+              <Width>320</Width>
             </MinSize>
-            <MaxSize>
-              <Height>460</Height>
-              <Width>360</Width>
-            </MaxSize>
           </Geometry>
         </UI>
       </DispatchInfo>

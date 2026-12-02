@@ -40,23 +40,10 @@
   var activePreset = presetManager.getActivePreset();
 
   function loadOrReloadHostScripts(callback) {
-    try {
-      if (window.__adobe_cep__) {
-        var extPath = csInterface.getSystemPath(SystemPath.EXTENSION);
-        var hostDir = (extPath + "/host").replace(/\\/g, "/");
-        var routerPath = hostDir + "/organizer.jsx";
-        var scriptCmd =
-          '$.evalFile("' +
-          routerPath +
-          '"); if ($.global.organizerLoadEngine) { $.global.organizerLoadEngine("' +
-          hostDir +
-          '"); }';
-        csInterface.evalScript(scriptCmd, function (res) {
-          if (typeof callback === "function") callback(res);
-        });
-        return;
-      }
-    } catch (e) { }
+    if (window.TidyFlowShared) {
+      window.TidyFlowShared.loadOrReloadHostScripts(csInterface, callback);
+      return;
+    }
     if (typeof callback === "function") callback();
   }
 
@@ -109,155 +96,10 @@
     } catch (e) { }
   }
 
-  // Dropdown Customizado Neo-Brutalista (Inspirado em neobrutalism.dev/docs/select)
   function setupNeoSelect(selectEl) {
-    if (!selectEl) return;
-    if (selectEl.__neoSelect) {
-      selectEl.__neoSelect.update();
-      return;
+    if (window.TidyFlowShared) {
+      window.TidyFlowShared.setupNeoSelect(selectEl, "main-preset");
     }
-
-    // Se já estiver dentro de um wrapper antigo ou órfão, desenrola e remove elementos mortos
-    var existingWrapper = selectEl.closest ? selectEl.closest(".tf-select-wrapper") : null;
-    if (existingWrapper) {
-      var deadElements = existingWrapper.querySelectorAll(".tf-select-trigger, .tf-select-menu");
-      for (var d = 0; d < deadElements.length; d++) {
-        if (deadElements[d].parentNode) {
-          deadElements[d].parentNode.removeChild(deadElements[d]);
-        }
-      }
-      var parentEl = existingWrapper.parentNode;
-      if (parentEl) {
-        parentEl.insertBefore(selectEl, existingWrapper);
-        parentEl.removeChild(existingWrapper);
-      }
-      selectEl.style.display = "";
-    }
-
-    var wrapper = document.createElement("div");
-    wrapper.className = "tf-select-wrapper";
-    selectEl.parentNode.insertBefore(wrapper, selectEl);
-    wrapper.appendChild(selectEl);
-
-    selectEl.style.display = "none";
-
-    var trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.className = "tf-select-trigger";
-    trigger.setAttribute("data-tf-design", "main-preset-trigger");
-    trigger.title = selectEl.title || "Selecionar Preset";
-    trigger.innerHTML =
-      '<span class="tf-select-value"></span>' +
-      '<svg class="tf-select-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M4 6l4 4 4-4"/>' +
-      '</svg>';
-
-    var menu = document.createElement("div");
-    menu.className = "tf-select-menu";
-
-    wrapper.appendChild(trigger);
-    wrapper.appendChild(menu);
-
-    function updateFromSelect() {
-      if (selectEl.selectedIndex < 0 && selectEl.options.length > 0) {
-        selectEl.selectedIndex = 0;
-      }
-      var selectedOpt = selectEl.options[selectEl.selectedIndex];
-      var valSpan = trigger.querySelector(".tf-select-value");
-      if (valSpan) {
-        valSpan.textContent = selectedOpt ? selectedOpt.textContent : "";
-      }
-      trigger.disabled = !!selectEl.disabled;
-
-      menu.innerHTML = "";
-      for (var i = 0; i < selectEl.options.length; i++) {
-        (function (opt) {
-          var item = document.createElement("div");
-          item.className = "tf-select-item" + (opt.selected ? " is-selected" : "");
-          item.setAttribute("data-tf-design", "main-preset-option");
-
-          var labelSpan = document.createElement("span");
-          labelSpan.textContent = opt.textContent;
-          item.appendChild(labelSpan);
-
-          if (opt.selected) {
-            var checkSpan = document.createElement("span");
-            checkSpan.className = "tf-select-item-check";
-            checkSpan.textContent = "✓";
-            item.appendChild(checkSpan);
-          }
-
-          item.addEventListener("click", function (e) {
-            e.stopPropagation();
-            closeMenu();
-            if (selectEl.value !== opt.value) {
-              selectEl.value = opt.value;
-              var changeEv;
-              if (typeof Event === "function") {
-                changeEv = new Event("change", { bubbles: true });
-              } else {
-                changeEv = document.createEvent("Event");
-                changeEv.initEvent("change", true, true);
-              }
-              selectEl.dispatchEvent(changeEv);
-            }
-            updateFromSelect();
-          });
-          menu.appendChild(item);
-        })(selectEl.options[i]);
-      }
-    }
-
-    function openMenu() {
-      if (selectEl.disabled) return;
-      var allOpen = document.querySelectorAll(".tf-select-menu.is-open");
-      for (var j = 0; j < allOpen.length; j++) {
-        allOpen[j].classList.remove("is-open");
-      }
-      var allTriggers = document.querySelectorAll(".tf-select-trigger.is-open");
-      for (var k = 0; k < allTriggers.length; k++) {
-        allTriggers[k].classList.remove("is-open");
-      }
-      menu.classList.add("is-open");
-      trigger.classList.add("is-open");
-    }
-
-    function closeMenu() {
-      menu.classList.remove("is-open");
-      trigger.classList.remove("is-open");
-    }
-
-    trigger.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (selectEl.disabled) return;
-      if (menu.classList.contains("is-open")) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    document.addEventListener("click", function (e) {
-      if (!wrapper.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" || e.keyCode === 27) {
-        closeMenu();
-      }
-    });
-
-    if (typeof MutationObserver !== "undefined") {
-      var observer = new MutationObserver(function () {
-        updateFromSelect();
-      });
-      observer.observe(selectEl, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
-    }
-
-    updateFromSelect();
-    selectEl.__neoSelect = { update: updateFromSelect, close: closeMenu };
   }
 
   // Reduzir o projeto remove itens (acao destrutiva). Sempre que estiver ativo, o
@@ -274,7 +116,7 @@
       for (var i = 0; i < list.length; i++) {
         var opt = document.createElement("option");
         opt.value = list[i].presetName;
-        opt.textContent = list[i].presetName + (list[i].isBuiltIn ? " (Default)" : "");
+        opt.textContent = list[i].isBuiltIn ? "[Default]" : list[i].presetName;
         if (list[i].presetName === activePreset.presetName) {
           opt.selected = true;
         }
@@ -903,44 +745,219 @@
     }
   });
 
-  var mainResizeTimer = null;
-  function lockMainFloatingWindow() {
-    saveMainPanelRect();
+  var PANEL_MIN_WIDTH = 320;
+  var lastEnforcedResizeAt = 0;
+
+  function enforcePanelMinWidth() {
     try {
-      var req = (window.cep_node && window.cep_node.require) ? window.cep_node.require
-        : (typeof require === "function" ? require : null);
-      if (!req || req("os").platform() !== "win32") return;
-      var extPath = csInterface.getSystemPath(SystemPath.EXTENSION);
-      if (!extPath) return;
-      var cleanExt = extPath.replace(/^file:\/\/\/?/i, "").replace(/^[\\\/]([a-zA-Z]:)/, "$1").replace(/\//g, "\\");
-      var script = req("path").join(cleanExt, "scripts", "resize_window.ps1");
-      var manifest = req("fs").readFileSync(req("path").join(cleanExt, "CSXS", "manifest.xml"), "utf8");
-      var xml = new DOMParser().parseFromString(manifest, "application/xml");
-      var extensions = xml.getElementsByTagName("Extension");
-      var width = 0;
-      var height = 0;
-      for (var i = 0; i < extensions.length; i++) {
-        if (extensions[i].getAttribute("Id") !== "com.tidyflow") continue;
-        var sizes = extensions[i].getElementsByTagName("Size");
-        if (!sizes.length) continue;
-        width = parseInt(sizes[0].getElementsByTagName("Width")[0].textContent, 10);
-        height = parseInt(sizes[0].getElementsByTagName("Height")[0].textContent, 10);
-        break;
+      var w = window.innerWidth || document.documentElement.clientWidth || 0;
+      var h = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (w > 0 && w < PANEL_MIN_WIDTH && window.__adobe_cep__ && typeof csInterface.resizeContent === "function") {
+        var now = Date.now();
+        if (now - lastEnforcedResizeAt > 120) {
+          lastEnforcedResizeAt = now;
+          csInterface.resizeContent(PANEL_MIN_WIDTH, Math.max(80, h));
+        }
       }
-      if (!(width >= 280 && width <= 3840 && height >= 240 && height <= 2160)) return;
-      req("child_process").execFile("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", script, "-MainPanel", "-Width", String(width), "-Height", String(height)], { timeout: 4000, windowsHide: true }, function () {});
-    } catch (e) { }
+    } catch (eMinW) { }
   }
 
   window.addEventListener("resize", function () {
+    enforcePanelMinWidth();
     saveMainPanelRect();
-    if (mainResizeTimer) clearTimeout(mainResizeTimer);
-    mainResizeTimer = setTimeout(lockMainFloatingWindow, 300);
   });
-  setTimeout(lockMainFloatingWindow, 500);
+  enforcePanelMinWidth();
   triggerCollectWindowResize(600, 750);
 
   // Garantir que a versão mais recente de host/organizer.jsx + motor AEFT/PPRO esteja avaliada ao inicializar
   loadOrReloadHostScripts();
   syncPresetsAndToggles();
+
+  // ===== RODAPÉ DE DIREITOS AUTORAIS, MODAL SOBRE & AUTO-UPDATE =====
+  var btnOpenAbout = document.getElementById("btnOpenAbout");
+  var btnUpdateBadge = document.getElementById("btnUpdateBadge");
+  var aboutModalBackdrop = document.getElementById("aboutModalBackdrop");
+  var aboutVersionBadge = document.getElementById("aboutVersionBadge");
+  var aboutCopyrightText = document.getElementById("aboutCopyrightText");
+  var aboutUpdateStatus = document.getElementById("aboutUpdateStatus");
+  var aboutReleaseNotes = document.getElementById("aboutReleaseNotes");
+  var updateProgressWrap = document.getElementById("updateProgressWrap");
+  var updateProgressBar = document.getElementById("updateProgressBar");
+  var btnCheckUpdate = document.getElementById("btnCheckUpdate");
+  var btnInstallUpdate = document.getElementById("btnInstallUpdate");
+  var btnCloseAbout = document.getElementById("btnCloseAbout");
+
+  var appMeta = window.AppMeta || {
+    productName: "TidyFlow",
+    version: "1.0.0",
+    copyright: "© 2026 GUIMICSIK",
+    copyrightNotice: "© 2026 GUIMICSIK. Todos os direitos reservados.",
+    websiteUrl: "",
+    updateManifestUrl: ""
+  };
+  var pendingUpdateManifest = null;
+  var isUpdating = false;
+
+  if (btnOpenAbout) {
+    btnOpenAbout.textContent = "v" + appMeta.version + " · " + appMeta.copyright;
+  }
+  if (aboutVersionBadge) {
+    aboutVersionBadge.textContent = "v" + appMeta.version;
+  }
+  if (aboutCopyrightText) {
+    aboutCopyrightText.textContent = appMeta.copyrightNotice;
+  }
+
+  function openAboutModal() {
+    if (!aboutModalBackdrop) return;
+    aboutModalBackdrop.classList.add("open");
+    if (!pendingUpdateManifest && !appMeta.updateManifestUrl && aboutUpdateStatus) {
+      aboutUpdateStatus.textContent = "Canal de atualizações será ativado quando o site for configurado.";
+    }
+  }
+
+  function closeAboutModal() {
+    if (!aboutModalBackdrop || isUpdating) return;
+    aboutModalBackdrop.classList.remove("open");
+  }
+
+  function renderUpdateCheckResult(res, isManual) {
+    if (!res) return;
+    if (res.status === "update_available" && res.manifest) {
+      pendingUpdateManifest = res.manifest;
+      if (btnUpdateBadge) {
+        btnUpdateBadge.textContent = "Nova v" + res.manifest.version;
+        btnUpdateBadge.hidden = false;
+      }
+      if (aboutUpdateStatus) {
+        aboutUpdateStatus.textContent = "Nova versão v" + res.manifest.version + " disponível!";
+      }
+      if (aboutReleaseNotes) {
+        aboutReleaseNotes.textContent = res.manifest.releaseNotes || "";
+        aboutReleaseNotes.hidden = !res.manifest.releaseNotes;
+      }
+      if (btnInstallUpdate) btnInstallUpdate.hidden = false;
+      return;
+    }
+
+    if (!isManual) return;
+
+    if (res.status === "unconfigured") {
+      if (aboutUpdateStatus) {
+        aboutUpdateStatus.textContent = "Canal de atualizações será ativado quando o site for configurado.";
+      }
+      if (btnInstallUpdate) btnInstallUpdate.hidden = true;
+    } else if (res.status === "up_to_date") {
+      if (aboutUpdateStatus) {
+        aboutUpdateStatus.textContent = "Você já está na versão mais recente (v" + appMeta.version + ").";
+      }
+      if (aboutReleaseNotes) aboutReleaseNotes.hidden = true;
+      if (btnInstallUpdate) btnInstallUpdate.hidden = true;
+    } else if (res.status === "error") {
+      if (aboutUpdateStatus) {
+        aboutUpdateStatus.textContent = "Não foi possível verificar agora: " + (res.error || "sem conexão.");
+      }
+    }
+  }
+
+  function runUpdateCheck(force) {
+    if (!window.UpdateManager) return;
+    if (force && aboutUpdateStatus) {
+      aboutUpdateStatus.textContent = "Verificando atualizações...";
+    }
+    if (force && btnCheckUpdate) btnCheckUpdate.disabled = true;
+
+    window.UpdateManager.checkForUpdates({ force: !!force, meta: appMeta })
+      .then(function (res) {
+        if (force && btnCheckUpdate) btnCheckUpdate.disabled = false;
+        renderUpdateCheckResult(res, !!force);
+      })
+      .catch(function () {
+        if (force && btnCheckUpdate) btnCheckUpdate.disabled = false;
+      });
+  }
+
+  function runUpdateInstall() {
+    if (!window.UpdateManager || !pendingUpdateManifest || isUpdating) return;
+    isUpdating = true;
+    if (btnInstallUpdate) btnInstallUpdate.disabled = true;
+    if (btnCheckUpdate) btnCheckUpdate.disabled = true;
+    if (btnCloseAbout) btnCloseAbout.disabled = true;
+    if (updateProgressWrap) updateProgressWrap.hidden = false;
+    if (updateProgressBar) updateProgressBar.style.width = "10%";
+
+    var extPath = "";
+    try {
+      extPath = csInterface.getSystemPath(SystemPath.EXTENSION) || "";
+      extPath = extPath.replace(/^file:\/\/\/?/i, "").replace(/^[\\\/]([a-zA-Z]:)/, "$1");
+    } catch (e) { }
+
+    window.UpdateManager.downloadAndInstall(pendingUpdateManifest, extPath, {
+      onProgress: function (stage, pct) {
+        if (!aboutUpdateStatus) return;
+        if (stage === "downloading") {
+          aboutUpdateStatus.textContent = pct >= 0 ? ("Baixando atualização... " + pct + "%") : "Baixando atualização...";
+          if (updateProgressBar) updateProgressBar.style.width = (pct >= 0 ? Math.max(10, pct) : 45) + "%";
+        } else if (stage === "verifying") {
+          aboutUpdateStatus.textContent = "Verificando assinatura SHA-256...";
+          if (updateProgressBar) updateProgressBar.style.width = "100%";
+        } else if (stage === "extracting") {
+          aboutUpdateStatus.textContent = "Preparando arquivos do pacote...";
+        } else if (stage === "installing") {
+          aboutUpdateStatus.textContent = "Instalando (confirme a permissão do sistema se solicitado)...";
+        }
+      }
+    }).then(function (result) {
+      isUpdating = false;
+      if (btnCloseAbout) btnCloseAbout.disabled = false;
+      if (btnInstallUpdate) btnInstallUpdate.hidden = true;
+      if (btnUpdateBadge) btnUpdateBadge.hidden = true;
+      if (aboutUpdateStatus) {
+        aboutUpdateStatus.textContent =
+          "v" + result.version + " instalada! Reinicie o " + hostAppName + " para aplicar.";
+      }
+    }).catch(function (err) {
+      isUpdating = false;
+      if (btnInstallUpdate) btnInstallUpdate.disabled = false;
+      if (btnCheckUpdate) btnCheckUpdate.disabled = false;
+      if (btnCloseAbout) btnCloseAbout.disabled = false;
+      if (updateProgressWrap) updateProgressWrap.hidden = true;
+      if (aboutUpdateStatus) {
+        aboutUpdateStatus.textContent = (err && err.message) || "Erro ao instalar atualização.";
+      }
+      if (err && err.fallbackPath) {
+        try {
+          var req = (window.cep_node && window.cep_node.require) ? window.cep_node.require : require;
+          var pathMod = req("path");
+          var cp = req("child_process");
+          if (process.platform === "win32") {
+            cp.execFile("explorer.exe", ["/select,", err.fallbackPath], function () {});
+          } else if (process.platform === "darwin") {
+            cp.execFile("open", ["-R", err.fallbackPath], function () {});
+          } else {
+            cp.execFile("xdg-open", [pathMod.dirname(err.fallbackPath)], function () {});
+          }
+        } catch (eOpen) { }
+      }
+    });
+  }
+
+  if (btnOpenAbout) btnOpenAbout.addEventListener("click", openAboutModal);
+  if (btnUpdateBadge) btnUpdateBadge.addEventListener("click", openAboutModal);
+  if (btnCloseAbout) btnCloseAbout.addEventListener("click", closeAboutModal);
+  if (btnCheckUpdate) btnCheckUpdate.addEventListener("click", function () { runUpdateCheck(true); });
+  if (btnInstallUpdate) btnInstallUpdate.addEventListener("click", runUpdateInstall);
+  if (aboutModalBackdrop) {
+    aboutModalBackdrop.addEventListener("click", function (e) {
+      if (e.target === aboutModalBackdrop) closeAboutModal();
+    });
+  }
+  window.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.keyCode === 27) && aboutModalBackdrop && aboutModalBackdrop.classList.contains("open")) {
+      closeAboutModal();
+    }
+  });
+
+  // Checagem silenciosa em background (respeita cooldown de 12h e não faz rede se URL estiver vazia)
+  setTimeout(function () { runUpdateCheck(false); }, 1500);
 })();

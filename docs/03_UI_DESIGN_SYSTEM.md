@@ -6,7 +6,7 @@
 
 | Extensão ID | Arquivos | Geometria | Tipo | Porta Debug (AE / PPro) |
 | :--- | :--- | :--- | :--- | :--- |
-| `com.tidyflow` | `client/index.html`, `index.css`, `main.js` | `360 × 400 px` (fixo) | `Panel` | `8088` / `8090` |
+| `com.tidyflow` | `client/index.html`, `index.css`, `main.js` | `360 × 500 px` (mín. `320 × 80 px`, largura máxima livre) | `Panel` | `8088` / `8090` |
 | `com.tidyflow.editor` | `client/tree_editor.html`, `tree_editor.css`, `tree_editor.js` | `740 × 640 px` | `Modeless` | `8089` / `8091` |
 | `com.tidyflow.collect` | `client/collect.html`, `collect.css`, `collect.js` | `600 × 750 px` | `Modeless` | `8093` / `8094` |
 
@@ -14,16 +14,9 @@
 
 ## 2. Arquitetura CSS em Camadas (`client/theme.css` + `client/theme/`)
 
-No painel principal, os manifests definem tamanho inicial, mínimo e máximo de 360 × 400 px. No Windows, `scripts/resize_window.ps1 -MainPanel` também fixa a janela flutuante identificada pela posição e pelo único CEF; painéis encaixados continuam sob controle do host. As grades mantêm três colunas iguais.
+No painel principal, os manifests definem tamanho inicial de `360 × 500 px` e mínimo travado em `320 × 80 px`, sem `<MaxSize>` (permitindo estender livremente). No CSS, `body` impõe `min-width: 320px` (com `overflow-x: auto` no `html`) e `main.js` reforça `csInterface.resizeContent` quando o viewport fica abaixo de `320 px`. As grades mantêm três colunas iguais.
 
-`client/theme.css` atua como **ponto de entrada unificado** via `@import` e é carregado **antes** do CSS de cada janela. Ele agrega os módulos especializados dentro de `client/theme/`:
-- `client/theme/tokens.css` — Tokens globais (`:root`): fontes, cores, física mecânica, tamanhos e aliases.
-- `client/theme/buttons.css` — Botões base (`.tf-btn`), variantes de cor e modificadores de tamanho (`--sm`, `--xs`, `--mini`).
-- `client/theme/tiles.css` — Tiles do painel principal (`.tf-btn--hero`, `.tf-btn--tile`, `.tf-btn--tile-danger`, `.btn-tile-label`).
-- `client/theme/toggles.css` — Toggles em tile (`.tf-toggle`) e switches/checkboxes vetoriais (`.tf-checkbox`, `.toggle-slider`).
-- `client/theme/select.css` — Dropdown customizado (`.tf-select-wrapper`, `.tf-select-trigger`, `.tf-select-menu`).
-- `client/theme/badges.css` — Badges e tags (`.tf-badge`).
-- `client/theme/modals.css` — Modais e caixas de diálogo (`.modal-backdrop`, `.modal-card`, alert dialog).
+`client/theme.css` atua como **ponto de entrada unificado** e é carregado **antes** do CSS de cada janela. Ele importa os tokens (`client/theme/tokens.css`) e overrides individuais do Design Studio (`client/theme/studio-overrides.css`), e concentra as classes de componentes reutilizáveis (`.tf-btn*`, `.tf-toggle*`, `.tf-checkbox`, `.tf-select-*`, `.tf-badge`, `.modal-*`).
 
 **Nunca recrie cores, bordas ou sombras locais nos CSS das janelas.**
 
@@ -69,8 +62,10 @@ No painel principal, os manifests definem tamanho inicial, mínimo e máximo de 
 ### 3.1 Painel Principal (`client/index.html`)
 - **Preset e Ações:** `#presetSelect`, `#btnOpenPresetBuilder`, `#btnOrganize`, `#btnCreateStructure`, `#btnMediaOnly` (*Organizar Mídias*), `#btnOpenCollect` (*Collect Files*), `#btnCheckUnused` (*Verificar Mídias/Comps*, estilo `.tf-btn--tile` na 3ª linha), `#btnRollback` (*Desorganizar Projeto, centralizado em `.rollback-row` no mesmo tamanho dos outros tiles*).
 - **Toggles Rápidos:** `#chkSaveProject`, `#chkDeleteEmptyFolders`. *(Numeração sequencial e Pasta de origem vivem no Preset Builder; redução de projeto vive no Collect Files).*
-- **Modais de Confirmação:**
+- **Modais e Rodapé:**
+  - Rodapé: `#appFooter`, `#btnOpenAbout` (`v1.0.0 · © 2026 GUIMICSIK`), `#btnUpdateBadge`.
   - Rollback: `#rollbackModalBackdrop`, `#btnRollbackSaveAndContinue`, `#btnRollbackContinueWithoutSave`, `#btnRollbackCancel`.
+  - Sobre & Atualizações: `#aboutModalBackdrop`, `#aboutVersionBadge`, `#aboutCopyrightText`, `#aboutUpdateStatus`, `#aboutReleaseNotes`, `#updateProgressWrap`, `#updateProgressBar`, `#btnCheckUpdate`, `#btnInstallUpdate`, `#btnCloseAbout`.
 
 ### 3.2 Preset Builder (`client/tree_editor.html`)
 - **Barra Superior (Linha Única com Ícones) e Toggles (`.tf-toggle.editor-setting-toggle`):** `#presetSelect`, `#badgeBuiltIn`, `#badgeUnsaved`, `#btnDeletePreset`, `#btnSaveAsPreset`, `#btnResetDefault`, `#btnImportJson`, `#btnExportJson`, `#btnOpenPresetsFolder` (todos estilizados com `.preset-icon-btn`), `#chkUsePrefixNumbering`, `#chkGroupBySourceFolder` (*Pasta de origem*, com suporte a estado `.partial`), `#chkSeparateAudioCategories` (*Categorias de Áudio ESP*, desabilitado no AE), `#chkNumberAudioCategories` (*Numerar ESP*, desabilitado no AE).

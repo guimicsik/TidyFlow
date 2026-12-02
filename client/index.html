@@ -4,14 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <title>TidyFlow</title>
-  <!-- Google Fonts: Archivo (Neo-Brutalism Typography) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
-
   <!-- Design system compartilhado (botões/toggles) — deve vir antes de index.css -->
-  <link rel="stylesheet" href="theme/tokens.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="index.css">
 </head>
@@ -20,7 +13,7 @@
 <!-- Barra de Seleção de Preset e Abertura do Preset Builder -->
   <div class="preset-bar" data-tf-design="main-preset-bar">
     <span class="preset-bar-label st-text-box" data-tf-design="main-preset-label">Preset</span>
-    <select id="presetSelect" title="Selecionar Preset de Estrutura de Pastas" style=""><option value="Default Clean">Default Clean (Default)</option><option value="Motion Design Copy">Motion Design Copy</option></select>
+    <select id="presetSelect" title="Selecionar Preset de Estrutura de Pastas"><option value="Default Clean">[Default]</option></select>
     <button type="button" id="btnOpenPresetBuilder" class="tf-btn tf-btn--ghost tf-btn--mini" title="Abrir Editor de Estrutura de Pastas, Labels e Filtros" style="font-size: 9px;"><span class="tf-btn-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></span> </button>
   </div>
 
@@ -28,7 +21,7 @@
     <p id="noticeText" class="notice-text st-text-box">Selecione as composições no painel antes de organizar.</p>
 
     <!-- Botão Hero Principal: 100% de largura -->
-    <button type="button" id="btnOrganize" class="tf-btn tf-btn--hero" data-tf-icon-position="left" data-tf-icon-size="custom" style="--tf-button-icon-size: 62px;"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path></svg></span><span class="tf-btn-label">
+    <button type="button" id="btnOrganize" class="tf-btn tf-btn--hero" data-tf-icon-position="left" data-tf-icon-size="custom" style="--tf-button-icon-size: 62px;"><span class="tf-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path></svg></span><span class="tf-btn-label">
       <span class="btn-tile-label st-text-box" data-tf-design="main-organize-label">Organizar Projeto</span>
     </span></button>
 
@@ -64,6 +57,12 @@
   </div>
   <div id="statusMsg"></div>
 
+  <!-- Rodapé discreto: versão, direitos autorais e aviso de atualização -->
+  <footer id="appFooter" class="app-footer">
+    <button type="button" id="btnOpenAbout" class="app-footer-btn" title="Sobre o TidyFlow e atualizações">v1.0.0 · © 2026 GUIMICSIK</button>
+    <button type="button" id="btnUpdateBadge" class="update-badge" hidden title="Clique para ver e instalar a nova versão"></button>
+  </footer>
+
   <!-- Modal de Confirmação de Rollback -->
   <div id="rollbackModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true"
     aria-labelledby="rollbackModalTitle">
@@ -73,7 +72,7 @@
         </div>
         <div class="modal-body">
           <p class="modal-text" id="lblRollbackText">Deseja salvar o projeto antes de continuar?</p>
-          <p class="modal-subtext" id="lblRollbackSubtext">O projeto será desorganizado, as pastas novas deletadas e os arquvios espalhados no projeto</p>
+          <p class="modal-subtext" id="lblRollbackSubtext">O projeto será desorganizado, as pastas novas deletadas e os arquivos espalhados no projeto</p>
         </div>
         <div class="modal-footer modal-footer--3btns">
           <button type="button" id="btnRollbackCancel" class="tf-btn tf-btn--ghost tf-btn--sm"><span>Cancelar</span></button>
@@ -83,35 +82,38 @@
       </div>
   </div>
 
-  <!-- Modal de Confirmação de Redução de Projeto -->
-  <div id="reduceModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true"
-    aria-labelledby="reduceModalTitle">
-    <div class="modal-card" data-tf-design="main-reduce-modal-card">
-      <div class="modal-header">
-        <span id="reduceModalTitle" class="modal-title">⚠️ Confirmar Redução</span>
+  <!-- Modal Sobre & Atualizações -->
+  <div id="aboutModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="aboutModalTitle">
+    <div class="modal-card about-modal-card">
+      <div class="modal-header about-modal-header">
+        <span class="modal-title" id="aboutModalTitle">TidyFlow</span>
+        <span class="about-version-pill" id="aboutVersionBadge">v1.0.0</span>
       </div>
       <div class="modal-body">
-        <p class="modal-text" data-tf-design="main-reduce-question">Deseja salvar o projeto antes de continuar?</p>
-        <p id="reduceModalSubtext" class="modal-subtext">O projeto será reduzido apenas com as dependências da
-          composição selecionada. Itens não utilizados serão removidos.</p>
+        <p class="about-copyright" id="aboutCopyrightText">© 2026 GUIMICSIK. Todos os direitos reservados.</p>
+        <div class="about-update-box">
+          <p class="about-update-status" id="aboutUpdateStatus">Clique em verificar para checar novas versões.</p>
+          <p class="about-release-notes" id="aboutReleaseNotes" hidden></p>
+          <button type="button" id="btnInstallUpdate" class="tf-btn tf-btn--primary tf-btn--sm about-install-btn" hidden><span>Baixar e instalar</span></button>
+          <div class="update-progress" id="updateProgressWrap" hidden>
+            <div class="update-progress-bar" id="updateProgressBar"></div>
+          </div>
+        </div>
       </div>
-      <div class="modal-footer modal-footer--3btns">
-        <button type="button" id="btnReduceCancel" class="tf-btn tf-btn--ghost modal-btn">
-          Cancelar
-        </button>
-        <button type="button" id="btnReduceContinueWithoutSave" class="tf-btn tf-btn--warning modal-btn">
-          Continuar sem Salvar
-        </button>
-        <button type="button" id="btnReduceSaveAndContinue" class="tf-btn tf-btn--primary modal-btn">
-          Salvar e Continuar
-        </button>
+      <div class="modal-footer about-modal-footer">
+        <button type="button" id="btnCheckUpdate" class="tf-btn tf-btn--ghost tf-btn--sm"><span>Verificar atualização</span></button>
+        <button type="button" id="btnCloseAbout" class="tf-btn tf-btn--ghost tf-btn--sm"><span>Fechar</span></button>
       </div>
     </div>
   </div>
 
   <script src="CSInterface.js"></script>
+  <script src="AppMeta.js"></script>
   <script src="OrgLog.js"></script>
   <script src="PresetManager.js"></script>
+  <script src="cep_shared.js"></script>
+  <script src="UpdateManager.js"></script>
   <script src="main.js"></script>
 </body>
 

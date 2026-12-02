@@ -141,19 +141,35 @@
         : (typeof require === "function" ? require : null);
       if (!req || !valDiskAvailable) return;
       var cp = req("child_process");
-      var m = /^([a-zA-Z]):/.exec(targetPath);
-      var driveLetter = m ? m[1] : "C";
-      var cmd = 'powershell -NoProfile -Command "(Get-Volume -DriveLetter ' + driveLetter + ').SizeRemaining"';
-      cp.exec(cmd, { timeout: 3000 }, function (err, stdout) {
-        if (!err && stdout) {
-          var num = parseInt(stdout.trim(), 10);
-          if (!isNaN(num) && num > 0) {
-            valDiskAvailable.textContent = CollectEngine.formatBytes(num);
-            return;
+      var isWin = req("os").platform() === "win32";
+      if (isWin) {
+        var m = /^([a-zA-Z]):/.exec(targetPath);
+        var driveLetter = m ? m[1] : "C";
+        var cmd = 'powershell -NoProfile -Command "(Get-Volume -DriveLetter ' + driveLetter + ').SizeRemaining"';
+        cp.exec(cmd, { timeout: 3000 }, function (err, stdout) {
+          if (!err && stdout) {
+            var num = parseInt(stdout.trim(), 10);
+            if (!isNaN(num) && num > 0) {
+              valDiskAvailable.textContent = CollectEngine.formatBytes(num);
+              return;
+            }
           }
-        }
-        valDiskAvailable.textContent = "--";
-      });
+          valDiskAvailable.textContent = "--";
+        });
+      } else {
+        cp.execFile("df", ["-k", targetPath || "/"], { timeout: 3000 }, function (err, stdout) {
+          if (!err && stdout) {
+            var lines = stdout.trim().split(/\r?\n/);
+            var cols = lines.length > 1 ? lines[lines.length - 1].trim().split(/\s+/) : [];
+            var availKb = parseInt(cols[3], 10);
+            if (!isNaN(availKb) && availKb > 0) {
+              valDiskAvailable.textContent = CollectEngine.formatBytes(availKb * 1024);
+              return;
+            }
+          }
+          valDiskAvailable.textContent = "--";
+        });
+      }
     } catch (eFallback) {
       if (valDiskAvailable) valDiskAvailable.textContent = "--";
     }
@@ -875,10 +891,16 @@
     try {
       var req = (window.cep_node && window.cep_node.require) ? window.cep_node.require
         : (typeof require === "function" ? require : null);
-      if (req) {
+      if (req && folderPath) {
         var cp = req("child_process");
-        var winPath = String(folderPath || "").replace(/\//g, "\\");
-        cp.exec('explorer.exe "' + winPath + '"');
+        var platform = req("os").platform();
+        if (platform === "win32") {
+          cp.execFile("explorer.exe", [String(folderPath).replace(/\//g, "\\")], function () {});
+        } else if (platform === "darwin") {
+          cp.execFile("open", [String(folderPath)], function () {});
+        } else {
+          cp.execFile("xdg-open", [String(folderPath)], function () {});
+        }
       }
     } catch (eExp) { }
   }

@@ -14,7 +14,8 @@ var suites = [
   "./rules_matcher_test.js",
   "./ppro_audio_classifier_test.js",
   "./ppro_organize_audio_test.js",
-  "./collect_test.js"
+  "./collect_test.js",
+  "./update_manager_test.js"
 ];
 
 var total = 0;

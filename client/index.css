@@ -9,7 +9,7 @@ html {
   width: 100%;
   height: 100%;
   background-color: var(--tf-bg-app, #171717);
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: auto;
 }
 
@@ -19,10 +19,12 @@ body {
   font-family: var(--tf-font-family, "Segoe UI", sans-serif);
   font-size: 16px;
   padding: var(--tf-panel-padding, 14px);
+  padding-bottom: 42px;
   display: flex;
   flex-direction: column;
   gap: var(--tf-section-gap, 11px);
   width: 100%;
+  min-width: 320px;
   margin: 0;
 }
 
@@ -206,4 +208,158 @@ body {
 #rollbackModalBackdrop .modal-card {
   max-width: 346px;
   width: 100%;
+}
+
+/* ===== RODAPÉ FIXO DE DIREITOS AUTORAIS & MODAL SOBRE/ATUALIZAÇÕES ===== */
+.app-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px var(--tf-panel-padding, 14px);
+  background-color: var(--tf-bg-app, #171717);
+  border-top: 1px solid #262626;
+}
+
+.app-footer-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--tf-font-family);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: #737373;
+  cursor: pointer;
+  transition: color 0.12s ease;
+}
+
+.app-footer-btn:hover {
+  color: #e4e4e7;
+}
+
+.update-badge {
+  background-color: var(--tf-neo-primary-bg, #3B82F6);
+  color: var(--tf-neo-primary-text, #FFFFFF);
+  border: 1.5px solid var(--tf-neo-border-color, #000000);
+  border-radius: var(--tf-neo-radius-sm, 4px);
+  padding: 2px 7px;
+  font-family: var(--tf-font-family);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 0.12s cubic-bezier(0.2, 0, 0, 1),
+    background-color 0.12s ease;
+}
+
+.update-badge:hover {
+  background-color: var(--tf-neo-primary-hover, #60A5FA);
+  transform: translate(-1px, -1px);
+  box-shadow: 2px 2px 0px #000000;
+}
+
+#aboutModalBackdrop {
+  padding: 6px;
+}
+
+#aboutModalBackdrop [hidden],
+.app-footer [hidden] {
+  display: none !important;
+}
+
+.about-modal-card {
+  max-width: 346px;
+  width: 100%;
+}
+
+.about-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.about-version-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--tf-neo-radius-sm, 4px);
+  background-color: var(--tf-neo-primary-bg, #3B82F6);
+  color: var(--tf-neo-primary-text, #FFFFFF);
+  border: 1.5px solid var(--tf-neo-border-color, #000000);
+}
+
+.about-copyright {
+  font-size: 11px;
+  color: #a3a3a3;
+  margin-bottom: 10px;
+}
+
+.about-update-box {
+  background-color: #171717;
+  border: 1.5px solid #000000;
+  border-radius: var(--tf-neo-radius-sm, 4px);
+  padding: 8px 10px;
+}
+
+.about-update-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e4e4e7;
+  line-height: 1.4;
+}
+
+.about-release-notes {
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: #a3a3a3;
+  line-height: 1.4;
+  white-space: pre-line;
+  max-height: 84px;
+  overflow-y: auto;
+}
+
+.about-install-btn {
+  margin-top: 8px;
+  width: 100%;
+  background-color: var(--tf-neo-primary-bg, #3B82F6);
+  color: var(--tf-neo-primary-text, #FFFFFF);
+}
+
+.about-install-btn:hover:not(:disabled) {
+  background-color: var(--tf-neo-primary-hover, #60A5FA);
+}
+
+.about-install-btn:active:not(:disabled) {
+  background-color: var(--tf-neo-hero-active, #2563EB);
+}
+
+.update-progress {
+  margin-top: 8px;
+  height: 8px;
+  background-color: #262626;
+  border: 1.5px solid #000000;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.update-progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--tf-neo-primary-bg, #3B82F6);
+  transition: width 0.15s ease;
+}
+
+.about-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
 }

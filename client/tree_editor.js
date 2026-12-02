@@ -108,6 +108,7 @@
   var btnImportJson = document.getElementById("btnImportJson");
   var btnExportJson = document.getElementById("btnExportJson");
   var btnOpenPresetsFolder = document.getElementById("btnOpenPresetsFolder");
+  var btnRenamePreset = document.getElementById("btnRenamePreset");
   var btnDeletePreset = document.getElementById("btnDeletePreset");
   var hiddenFileInput = document.getElementById("hiddenFileInput");
 
@@ -592,153 +593,9 @@
 
   // Dropdown Customizado Neo-Brutalista (Inspirado em neobrutalism.dev/docs/select)
   function setupNeoSelect(selectEl) {
-    if (!selectEl) return;
-    if (selectEl.__neoSelect) {
-      selectEl.__neoSelect.update();
-      return;
+    if (window.TidyFlowShared) {
+      window.TidyFlowShared.setupNeoSelect(selectEl, "editor-preset");
     }
-
-    // Se já estiver dentro de um wrapper antigo ou órfão, desenrola e remove elementos mortos
-    var existingWrapper = selectEl.closest ? selectEl.closest(".tf-select-wrapper") : null;
-    if (existingWrapper) {
-      var deadElements = existingWrapper.querySelectorAll(".tf-select-trigger, .tf-select-menu");
-      for (var d = 0; d < deadElements.length; d++) {
-        if (deadElements[d].parentNode) {
-          deadElements[d].parentNode.removeChild(deadElements[d]);
-        }
-      }
-      var parentEl = existingWrapper.parentNode;
-      if (parentEl) {
-        parentEl.insertBefore(selectEl, existingWrapper);
-        parentEl.removeChild(existingWrapper);
-      }
-      selectEl.style.display = "";
-    }
-
-    var wrapper = document.createElement("div");
-    wrapper.className = "tf-select-wrapper";
-    selectEl.parentNode.insertBefore(wrapper, selectEl);
-    wrapper.appendChild(selectEl);
-
-    selectEl.style.display = "none";
-
-    var trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.className = "tf-select-trigger";
-    trigger.setAttribute("data-tf-design", "editor-preset-trigger");
-    trigger.title = selectEl.title || "Selecionar Preset";
-    trigger.innerHTML =
-      '<span class="tf-select-value"></span>' +
-      '<svg class="tf-select-chevron" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
-      '<path d="M4 6l4 4 4-4"/>' +
-      '</svg>';
-
-    var menu = document.createElement("div");
-    menu.className = "tf-select-menu";
-
-    wrapper.appendChild(trigger);
-    wrapper.appendChild(menu);
-
-    function updateFromSelect() {
-      if (selectEl.selectedIndex < 0 && selectEl.options.length > 0) {
-        selectEl.selectedIndex = 0;
-      }
-      var selectedOpt = selectEl.options[selectEl.selectedIndex];
-      var valSpan = trigger.querySelector(".tf-select-value");
-      if (valSpan) {
-        valSpan.textContent = selectedOpt ? selectedOpt.textContent : "";
-      }
-      trigger.disabled = !!selectEl.disabled;
-
-      menu.innerHTML = "";
-      for (var i = 0; i < selectEl.options.length; i++) {
-        (function (opt) {
-          var item = document.createElement("div");
-          item.className = "tf-select-item" + (opt.selected ? " is-selected" : "");
-          item.setAttribute("data-tf-design", "editor-preset-option");
-
-          var labelSpan = document.createElement("span");
-          labelSpan.textContent = opt.textContent;
-          item.appendChild(labelSpan);
-
-          if (opt.selected) {
-            var checkSpan = document.createElement("span");
-            checkSpan.className = "tf-select-item-check";
-            checkSpan.textContent = "✓";
-            item.appendChild(checkSpan);
-          }
-
-          item.addEventListener("click", function (e) {
-            e.stopPropagation();
-            closeMenu();
-            if (selectEl.value !== opt.value) {
-              selectEl.value = opt.value;
-              var changeEv;
-              if (typeof Event === "function") {
-                changeEv = new Event("change", { bubbles: true });
-              } else {
-                changeEv = document.createEvent("Event");
-                changeEv.initEvent("change", true, true);
-              }
-              selectEl.dispatchEvent(changeEv);
-            }
-            updateFromSelect();
-          });
-          menu.appendChild(item);
-        })(selectEl.options[i]);
-      }
-    }
-
-    function openMenu() {
-      if (selectEl.disabled) return;
-      var allOpen = document.querySelectorAll(".tf-select-menu.is-open");
-      for (var j = 0; j < allOpen.length; j++) {
-        allOpen[j].classList.remove("is-open");
-      }
-      var allTriggers = document.querySelectorAll(".tf-select-trigger.is-open");
-      for (var k = 0; k < allTriggers.length; k++) {
-        allTriggers[k].classList.remove("is-open");
-      }
-      menu.classList.add("is-open");
-      trigger.classList.add("is-open");
-    }
-
-    function closeMenu() {
-      menu.classList.remove("is-open");
-      trigger.classList.remove("is-open");
-    }
-
-    trigger.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (selectEl.disabled) return;
-      if (menu.classList.contains("is-open")) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    });
-
-    document.addEventListener("click", function (e) {
-      if (!wrapper.contains(e.target)) {
-        closeMenu();
-      }
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" || e.keyCode === 27) {
-        closeMenu();
-      }
-    });
-
-    if (typeof MutationObserver !== "undefined") {
-      var observer = new MutationObserver(function () {
-        updateFromSelect();
-      });
-      observer.observe(selectEl, { childList: true, subtree: true, attributes: true, attributeFilter: ["disabled"] });
-    }
-
-    updateFromSelect();
-    selectEl.__neoSelect = { update: updateFromSelect, close: closeMenu };
   }
 
   function refreshPresetSelectDropdown(selectedName) {
@@ -747,7 +604,7 @@
     for (var i = 0; i < list.length; i++) {
       var opt = document.createElement("option");
       opt.value = list[i].presetName;
-      opt.textContent = list[i].presetName + (list[i].isBuiltIn ? " (Default)" : "");
+      opt.textContent = list[i].isBuiltIn ? "[Default]" : list[i].presetName;
       if (list[i].presetName === selectedName) {
         opt.selected = true;
       }
@@ -763,6 +620,9 @@
     var isDefault = (currentPreset.presetName === PresetManager.DEFAULT_PRESET_NAME || currentPreset.isBuiltIn);
     if (badgeBuiltIn) {
       badgeBuiltIn.style.display = isDefault ? "inline-block" : "none";
+    }
+    if (btnRenamePreset) {
+      btnRenamePreset.disabled = isDefault;
     }
     if (btnDeletePreset) {
       btnDeletePreset.disabled = isDefault;
@@ -1733,9 +1593,33 @@
     if (typeof cb === "function") cb();
   });
 
-  // Modal Salvar Como Novo
+  // Modal Salvar Como Novo / Renomear Preset
+  var saveAsModalMode = "saveAs";
+  var lblSaveAsTitle = document.getElementById("lblSaveAsTitle");
+  var lblSaveAsInstruction = document.getElementById("lblSaveAsInstruction");
+
   function openSaveAsModal(defaultSuggestedName) {
+    saveAsModalMode = "saveAs";
+    if (lblSaveAsTitle) lblSaveAsTitle.textContent = "Salvar Como Novo Preset";
+    if (lblSaveAsInstruction) lblSaveAsInstruction.textContent = "Digite o nome do novo perfil (ex: Motion Design, VFX Pipeline):";
+    if (btnConfirmSaveAs) btnConfirmSaveAs.innerHTML = "<span>Salvar</span>";
     inpSaveAsName.value = defaultSuggestedName || "";
+    saveAsModalBackdrop.classList.add("open");
+    setTimeout(function () {
+      inpSaveAsName.focus();
+      inpSaveAsName.select();
+    }, 40);
+  }
+
+  function openRenamePresetModal() {
+    if (!currentPreset || currentPreset.presetName === PresetManager.DEFAULT_PRESET_NAME || currentPreset.isBuiltIn) {
+      return;
+    }
+    saveAsModalMode = "rename";
+    if (lblSaveAsTitle) lblSaveAsTitle.textContent = "Renomear Preset";
+    if (lblSaveAsInstruction) lblSaveAsInstruction.textContent = "Digite o novo nome para o preset '" + currentPreset.presetName + "':";
+    if (btnConfirmSaveAs) btnConfirmSaveAs.innerHTML = "<span>Renomear</span>";
+    inpSaveAsName.value = currentPreset.presetName;
     saveAsModalBackdrop.classList.add("open");
     setTimeout(function () {
       inpSaveAsName.focus();
@@ -1755,11 +1639,36 @@
   function executeSaveAs() {
     var newName = inpSaveAsName.value.trim();
     if (!newName) {
-      setStatus("Digite um nome válido para o novo preset.", "warning");
+      setStatus("Digite um nome válido para o preset.", "warning");
       return;
     }
-    if (newName.toLowerCase() === PresetManager.DEFAULT_PRESET_NAME.toLowerCase()) {
+    if (newName.toLowerCase() === PresetManager.DEFAULT_PRESET_NAME.toLowerCase() || newName.toLowerCase() === "[default]") {
       setStatus("Escolha um nome diferente do preset padrão de fábrica.", "warning");
+      return;
+    }
+
+    if (saveAsModalMode === "rename") {
+      var oldName = currentPreset ? currentPreset.presetName : "";
+      if (!oldName || oldName === PresetManager.DEFAULT_PRESET_NAME || currentPreset.isBuiltIn) {
+        closeSaveAsModal();
+        return;
+      }
+      if (newName === oldName) {
+        closeSaveAsModal();
+        return;
+      }
+      var renameWillOverwrite = (newName.toLowerCase() !== oldName.toLowerCase()) && presetManager.presetExists(newName);
+      if (renameWillOverwrite) {
+        openConfirmModal(
+          "Sobrescrever preset",
+          "Já existe um preset chamado '" + newName + "'. Deseja substituí-lo ao renomear '" + oldName + "'?",
+          function () {
+            doRenamePreset(oldName, newName);
+          }
+        );
+        return;
+      }
+      doRenamePreset(oldName, newName);
       return;
     }
 
@@ -1780,6 +1689,31 @@
     }
 
     doSaveAs(newName);
+  }
+
+  function doRenamePreset(oldName, newName) {
+    currentPreset.presetName = newName;
+    currentPreset.isBuiltIn = false;
+    currentPreset = presetManager.savePreset(currentPreset);
+    if (reportSaveError()) {
+      currentPreset.presetName = oldName;
+      return;
+    }
+    if (oldName.toLowerCase() !== newName.toLowerCase()) {
+      try {
+        presetManager.deletePreset(oldName);
+      } catch (eDelOld) { }
+    }
+    presetManager.setActivePresetName(currentPreset.presetName);
+    closeSaveAsModal();
+    loadSelectedPresetIntoEditor(currentPreset.presetName);
+    setStatus("Preset renomeado para '" + currentPreset.presetName + "'.", "success");
+    reportSaveWarning();
+    try {
+      if (window.parent && window.parent !== window && typeof window.parent.onPresetBuilderUpdated === "function") {
+        window.parent.onPresetBuilderUpdated(currentPreset.presetName);
+      }
+    } catch (eSyncRename) { }
   }
 
   function doSaveAs(newName) {
@@ -1977,7 +1911,7 @@
   btnResetDefault.addEventListener("click", function () {
     openConfirmModal(
       "Restaurar Padrão de Fábrica",
-      "Deseja restaurar e carregar o preset 'Default Clean' original de fábrica?",
+      "Deseja restaurar e carregar o preset '[Default]' original de fábrica?",
       function () {
         var resetted = presetManager.resetDefaultPreset();
         presetManager.setActivePresetName(resetted.presetName);
@@ -1986,6 +1920,12 @@
       }
     );
   });
+
+  if (btnRenamePreset) {
+    btnRenamePreset.addEventListener("click", function () {
+      openRenamePresetModal();
+    });
+  }
 
   btnDeletePreset.addEventListener("click", function () {
     if (!currentPreset || currentPreset.presetName === PresetManager.DEFAULT_PRESET_NAME) {
@@ -2178,23 +2118,10 @@
   });
 
   function loadOrReloadHostScripts(callback) {
-    try {
-      if (window.__adobe_cep__) {
-        var extPath = csInterface.getSystemPath(SystemPath.EXTENSION);
-        var hostDir = (extPath + "/host").replace(/\\/g, "/");
-        var routerPath = hostDir + "/organizer.jsx";
-        var scriptCmd =
-          '$.evalFile("' +
-          routerPath +
-          '"); if ($.global.organizerLoadEngine) { $.global.organizerLoadEngine("' +
-          hostDir +
-          '"); }';
-        csInterface.evalScript(scriptCmd, function (res) {
-          if (typeof callback === "function") callback(res);
-        });
-        return;
-      }
-    } catch (e) { }
+    if (window.TidyFlowShared) {
+      window.TidyFlowShared.loadOrReloadHostScripts(csInterface, callback);
+      return;
+    }
     if (typeof callback === "function") callback();
   }
 
